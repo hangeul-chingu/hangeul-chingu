@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "607";
+const APP_VERSION = "608";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -13568,6 +13568,7 @@ function SelfStudySection({ user, onGoWrite, onGoSpeak }) { // ✅ V607: onGoSpe
   const [progs, setProgs] = useState({});
   const [loadErrs, setLoadErrs] = useState({}); // ✅ V575: 기록을 읽지 못했을 때 '불러오는 중...'에서 멈추지 않게
   const [retryN, setRetryN] = useState(0);
+  const [packsOpen, setPacksOpen] = useState(false); // ✅ V608: 꾸러미 목록은 처음엔 접어 두고 버튼으로 펼친다(화면이 길어지는 것을 줄임). 열어 둔 꾸러미 화면(open)과는 별개
   useEffect(() => {
     if (!user || !user.uid) return;
     setLoadErrs({});
@@ -13583,7 +13584,11 @@ function SelfStudySection({ user, onGoWrite, onGoSpeak }) { // ✅ V607: onGoSpe
       <div style={{ background: "#fff", border: "1px solid #D6E4F5", borderRadius: 14, padding: "14px 16px" }}>
         <div style={{ fontSize: 15, fontWeight: 800, color: "#1F4E79" }}>🎎 한국문화로 배우는 한국어 <span style={{ fontSize: 11, fontWeight: 700, color: "#2E75B6" }}>혼자 하기</span></div>
         <div style={{ fontSize: 12, color: "#777", marginTop: 4, lineHeight: 1.6 }}>선생님 없이도 하루 한 단계씩, 한국 문화 속 표현을 내 말로 만들어 봐요.</div>
-        {SELF_PACKS.map(p => {
+        <button type="button" aria-expanded={packsOpen} onClick={() => setPacksOpen(x => !x)}
+          style={{ marginTop: 10, width: "100%", background: packsOpen ? "#EBF3FB" : "#2E75B6", color: packsOpen ? "#1F4E79" : "#fff", border: "none", borderRadius: 10, padding: "10px 12px", fontWeight: 800, cursor: "pointer" }}>
+          {packsOpen ? "꾸러미 목록 접기 ▲" : "꾸러미 " + SELF_PACKS.length + "개 보기 ▼"}
+        </button>
+        {packsOpen && SELF_PACKS.map(p => {
           const pr = progs[p.id]; const done = pr && Array.isArray(pr.days) ? pr.days.filter(d => d && d.doneAtMs).length : 0;
           return (
             <div key={p.id} style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 10, background: "#EBF3FB", borderRadius: 10, padding: "10px 12px" }}>
@@ -13595,7 +13600,7 @@ function SelfStudySection({ user, onGoWrite, onGoSpeak }) { // ✅ V607: onGoSpe
             </div>
           );
         })}
-        {typeof onGoWrite === "function" && (
+        {packsOpen && typeof onGoWrite === "function" && (
           <button type="button" onClick={onGoWrite} style={{ marginTop: 10, width: "100%", background: "#fff", border: "1px dashed #2E75B6", color: "#2E75B6", borderRadius: 10, padding: "8px 12px", fontWeight: 700, cursor: "pointer" }}>✍️ 배운 표현으로 글 써 보기 (선택)</button>
         )}
       </div>
