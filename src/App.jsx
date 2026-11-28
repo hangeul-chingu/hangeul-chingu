@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "608";
+const APP_VERSION = "609";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -13484,23 +13484,56 @@ function videoSafeId(v) { return v && v.host === "drive" && /^[A-Za-z0-9_-]{20,}
 function videoEmbedUrl(v) { const id = videoSafeId(v); return id ? "https://drive.google.com/file/d/" + id + "/preview" : null; }
 function videoOpenUrl(v) { const id = videoSafeId(v); return id ? "https://drive.google.com/file/d/" + id + "/view" : null; }
 
+// ✅ V609: 영상 창의 [말해 보기]가 프리토킹 내용 영역으로 실제로 데려다 주도록 한다.
+//   탭 상태만 바꾸면(기본 탭이 이미 '프리토킹') 화면이 영상 목록 위치에 그대로 남기 때문에, 탭 내용 영역(#hc-tab-content)으로 스크롤하고 초점을 옮긴다.
+//   '동작 줄이기' 설정을 쓰는 기기에서는 부드러운 이동 없이 바로 이동한다.
+function hcScrollToTabContent() {
+  setTimeout(() => {
+    try {
+      const el = document.getElementById("hc-tab-content");
+      if (!el) return;
+      const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      if (typeof el.focus === "function") el.focus({ preventScroll: true });
+    } catch (e) {}
+  }, 60);
+}
+
 function VideoLearnSection({ onGoSpeak }) {
   const [expanded, setExpanded] = useState(false);
   const [level, setLevel] = useState(VIDEO_LEVELS[0].key);
   const [playing, setPlaying] = useState(null); // 지금 보고 있는 영상(VIDEO_LESSONS의 한 항목) 또는 null
   const openerRef = useRef(null);
   const closeBtnRef = useRef(null);
+  const dialogRef = useRef(null); // ✅ V609: 영상 창 안에서만 Tab 초점이 돌게 하려고 창 자체를 기억
+  const restoreRef = useRef(true); // ✅ V609: 닫을 때 눌렀던 [보기]로 초점을 돌려줄지(말해 보기로 나갈 때는 false)
   const closePlayer = (restoreFocus) => {
+    restoreRef.current = restoreFocus !== false; // 초점 복귀는 창이 사라진 뒤(아래 효과 정리 단계)에 한다 — 창이 떠 있는 동안 돌려주면 초점 가두기가 도로 닫기 버튼으로 끌어당김
     setPlaying(null);
-    if (restoreFocus !== false) { try { openerRef.current && openerRef.current.focus && openerRef.current.focus(); } catch (e) {} }
   };
   useEffect(() => {
     if (!playing) return;
     try { closeBtnRef.current && closeBtnRef.current.focus(); } catch (e) {}
     const onKey = (e) => { if (e.key === "Escape") closePlayer(); };
+    // ✅ V609: 영상(iframe) 속에서 Tab으로 빠져나오는 등 창 밖으로 초점이 나가면 닫기 버튼으로 되돌린다(뒤쪽 화면으로 초점이 새지 않게)
+    const onFocusIn = (e) => { const d = dialogRef.current; if (d && e.target && !d.contains(e.target)) { try { closeBtnRef.current && closeBtnRef.current.focus(); } catch (er) {} } };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("focusin", onFocusIn);
+    return () => {
+      window.removeEventListener("keydown", onKey); document.removeEventListener("focusin", onFocusIn);
+      if (restoreRef.current) { try { openerRef.current && openerRef.current.focus && openerRef.current.focus(); } catch (er) {} } // 창이 닫힌 뒤 눌렀던 [보기]로 초점 복귀
+    };
   }, [playing]);
+  // ✅ V609: 창 안의 마지막 항목에서 Tab → 첫 항목, 첫 항목에서 Shift+Tab → 마지막 항목(창 안에서 돌게 함)
+  const onDialogKeyDown = (e) => {
+    if (e.key !== "Tab") return;
+    const d = dialogRef.current; if (!d) return;
+    const f = Array.prototype.slice.call(d.querySelectorAll("button, a[href], iframe")).filter(x => !x.disabled);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
   const list = VIDEO_LESSONS.filter(v => v.level === level).sort((a, b) => a.no - b.no);
   const embed = playing ? videoEmbedUrl(playing) : null;
   const openUrl = playing ? videoOpenUrl(playing) : null;
@@ -13508,6 +13541,7 @@ function VideoLearnSection({ onGoSpeak }) {
     <div style={{ marginTop: 10, background: "#fff", border: "1px solid #D6E4F5", borderRadius: 14, padding: "14px 16px" }}>
       <div style={{ fontSize: 15, fontWeight: 800, color: "#1F4E79" }}>🎬 영상으로 배우기 <span style={{ fontSize: 11, fontWeight: 700, color: "#2E75B6" }}>골라서 보기</span></div>
       <div style={{ fontSize: 12, color: "#777", marginTop: 4, lineHeight: 1.6 }}>헷갈리는 표현을 짧은 영상으로 살펴봐요. 보고 싶은 것만 골라서, 몇 번이든 다시 봐도 돼요.</div>
+      <div style={{ fontSize: 11, color: "#999", marginTop: 4, lineHeight: 1.6 }}>영상은 Google Drive에서 재생돼요. 재생하는 동안 기기가 Google 서버와 직접 연결돼요.</div>{/* ✅ V609 */}
       <button type="button" aria-expanded={expanded} onClick={() => setExpanded(x => !x)}
         style={{ marginTop: 10, width: "100%", background: expanded ? "#EBF3FB" : "#2E75B6", color: expanded ? "#1F4E79" : "#fff", border: "none", borderRadius: 10, padding: "10px 12px", fontWeight: 800, cursor: "pointer" }}>
         {expanded ? "영상 목록 접기 ▲" : "영상 " + VIDEO_LESSONS.length + "편 보기 ▼"}
@@ -13532,9 +13566,9 @@ function VideoLearnSection({ onGoSpeak }) {
         </div>
       )}
       {playing && (
-        <div role="dialog" aria-modal="true" aria-label={"영상 " + playing.no + "번 " + playing.expr}
+        <div role="dialog" aria-modal="true" aria-label={"영상 " + playing.no + "번 " + playing.expr} ref={dialogRef} onKeyDown={onDialogKeyDown}
           onClick={(e) => { if (e.target === e.currentTarget) closePlayer(); }}
-          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.88)", zIndex: 3200, display: "flex", alignItems: "center", justifyContent: "center", padding: 12, boxSizing: "border-box" }}>
+          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.88)", zIndex: 9000, /* ✅ V609: 둘러보기 하단 배너(8888)보다 위, 앱의 9999·10000대 알림창보다는 아래 */ display: "flex", alignItems: "center", justifyContent: "center", padding: 12, boxSizing: "border-box" }}>
           <div style={{ width: "100%", maxWidth: 720, maxHeight: "100%", overflowY: "auto", background: "#fff", borderRadius: 14 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", background: "linear-gradient(135deg,#2E75B6,#1A3A5C)", color: "#fff" }}>
               <div style={{ flex: 1, fontSize: 14, fontWeight: 800, lineHeight: 1.4, wordBreak: "keep-all" }}>🎬 {playing.no}. {playing.expr}</div>
@@ -42632,7 +42666,7 @@ export default function App() {
           ✅ V517: 완료 여부 반영 — 남은 과제가 있으면 파란 배너(남은 개수), 모두 끝냈으면
           초록 "과제 모두 완료!" 배너(숨기지 않음: 성취감 표시, 구글 클래스룸 '완료' 칸과 같은 원칙) */}
       {renderAssignmentBanner()}
-      <SelfStudySection user={user} onGoWrite={() => setTab("write")} onGoSpeak={() => setTab("speak")} />{/* ✅ V572 독학 코너 / V607 영상→프리토킹 이동 */}
+      <SelfStudySection user={user} onGoWrite={() => setTab("write")} onGoSpeak={() => { setTab("speak"); hcScrollToTabContent(); }} />{/* ✅ V572 독학 코너 / V607 영상→프리토킹 이동 */}
 
       {/* ✅ V514: 학습자 과제 모달 */}
       {showAssignmentModal && (
@@ -42655,7 +42689,7 @@ export default function App() {
         if (ea.type === "VOCAB_SET") return <VocabSessionScreen key={ea.id} assignment={ea} teacherId={assignTeacherId} user={user} prog={myEssaySubs[ea.id]} onClose={() => setOpenEssayId(null)} />; /* ✅ V536 */ if (ea.type === "PRON_SET") return <PronSessionScreen key={ea.id} assignment={ea} teacherId={assignTeacherId} user={user} prog={myEssaySubs[ea.id]} onClose={() => setOpenEssayId(null)} />; /* ✅ V539 */ if (ea.type === "SPEAK_TASK") return <SpeakAssignmentScreen key={ea.id} assignment={ea} teacherId={assignTeacherId} user={user} sub={myEssaySubs[ea.id]} fb={myEssayFb[ea.id]} onClose={() => setOpenEssayId(null)} />; /* ✅ V540 */ return <EssayAssignmentScreen key={ea.id} assignment={ea} teacherId={assignTeacherId} user={user} sub={myEssaySubs[ea.id]} fb={myEssayFb[ea.id]} onClose={() => setOpenEssayId(null)} />;
       })()}
 
-      <div style={{maxWidth:600,margin:"0 auto",padding:`12px 12px ${browseMode?"150px":"80px"}`,boxSizing:"border-box"}}>
+      <div id="hc-tab-content" tabIndex={-1} style={{maxWidth:600,margin:"0 auto",padding:`12px 12px ${browseMode?"150px":"80px"}`,boxSizing:"border-box",outline:"none"}}>{/* ✅ V609: 영상 창 [말해 보기]가 이 영역으로 이동 */}
         {ttsHint&&<div style={{background:"#FFF8E1",border:"1px solid #FFD93D",borderRadius:12,padding:"10px 14px",marginBottom:8,fontSize:13,color:"#5D4037",textAlign:"center"}}>🔇 소리를 들으려면 화면을 터치한 뒤 스피커를 눌러주세요</div>}
         {tab==="speak"&&<SpeakTab level={level} uid={user.uid} unlock={unlock} speaking={speaking} speak={speak} begReady={begReady} browseMode={browseMode} midLevel={midLevel} reviewModule={reviewModule} reviewNonce={reviewNonce}/>}
         {tab==="write"&&((level==="beg" && !midLevel)
