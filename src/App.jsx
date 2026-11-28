@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "606";
+const APP_VERSION = "607";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -13452,8 +13452,116 @@ const SELF_PACKS = [
  }
 ]; // ✅ V572: 한국문화로 배우는 한국어 독학 꾸러미(내장). 꾸러미 02·03은 같은 형식으로 추가
 
+// ✅ V607: 영상으로 배우기 — 중급 학습 영상 20편을 앱 안의 창에서 바로 본다(구글 드라이브 '보기 전용' 영상을 창 안에 끼워 재생).
+//   · 영상 목록은 아래 VIDEO_LESSONS 한 곳에서만 관리한다. 영상을 늘릴 때는 이 목록에 한 줄만 더한다(level·no·expr·host·id).
+//   · 시청 시간·완료 여부·5문장 과제를 기록하거나 채점하지 않는다. 영상은 필수가 아니고, 대화 내용도 저장하지 않는다.
+//   · 영상 창을 닫는 것과 다른 화면으로 가는 것은 다르다 — 창을 닫아도 앱의 다른 화면·입력·녹음 상태는 그대로 둔다.
+const VIDEO_LEVELS = [{ key: "mid", label: "중급" }];
+const VIDEO_LESSONS = [
+  { level: "mid", no: 1,  expr: "-자마자 / -는 대로",                     host: "drive", id: "1xfTADJsVkBPgBYVSSHqYJRImZUlUhFHe" },
+  { level: "mid", no: 2,  expr: "-아/어서 · -(으)니까 · -기 때문에",      host: "drive", id: "1YS8nrqvQ44evxLYxzJMzSJXp67gy5P5g" },
+  { level: "mid", no: 3,  expr: "-느라고 · -는 바람에 · -는 통에 · 탓에", host: "drive", id: "1RIL14tyq_mf1F0qJPEVsqyyJRxQSkoGc" },
+  { level: "mid", no: 4,  expr: "-더니 / -았/었더니 / -(으)니",           host: "drive", id: "1wRvQjou_GasqpBkPeh-9qVgkJbOo1vaf" },
+  { level: "mid", no: 5,  expr: "-는데 / -지만 / -(으)니까",              host: "drive", id: "1GplReutQ2ljoZVY0dXnSoTnTnMtMDOUY" },
+  { level: "mid", no: 6,  expr: "열다·열리다 / 보다·보이다",              host: "drive", id: "1wqyIFYaHJo7H9Me7WVOB5qF8COnMii5m" },
+  { level: "mid", no: 7,  expr: "-고 / -아/어서",                         host: "drive", id: "1_c44_hpPMCOs1VOxovKtcSzd9s4CfQ2k" },
+  { level: "mid", no: 8,  expr: "-아/어지다 / -게 되다",                  host: "drive", id: "1ETE4Ke4iAqntjxNVceLiUfy9CVIYgFrs" },
+  { level: "mid", no: 9,  expr: "에 / 에서",                              host: "drive", id: "1cuRypLn-lnYAZJ_VvPrcdsLggzzk2eZZ" },
+  { level: "mid", no: 10, expr: "-(으)려고 / -도록",                      host: "drive", id: "13bks_JyE4qEodntiWN6iGaNDQJUNk4rX" },
+  { level: "mid", no: 11, expr: "이/가 · 은/는",                          host: "drive", id: "1KCYGXhQm3ujkmLG5Uly1sfUvkARY-PKO" },
+  { level: "mid", no: 12, expr: "관형사형",                               host: "drive", id: "10pLcJKCiLkDM5NGE566Pej2qb1J-Ol58" },
+  { level: "mid", no: 13, expr: "-다가 / -았/었다가 / -는 길에",          host: "drive", id: "116q3_G6rf3QqQyCM2RcvhMACIh3jlGLK" },
+  { level: "mid", no: 14, expr: "양보 표현",                              host: "drive", id: "1GzKcIYXeAqlzApt5gA0H6tsGt7_AOgy7" },
+  { level: "mid", no: 15, expr: "-거든요 / -잖아요",                      host: "drive", id: "1KV_p8C3mYVITt27RFiroXn6_QPaGMUzp" },
+  { level: "mid", no: 16, expr: "추측 표현",                              host: "drive", id: "16a89GwsxFUBhOvM5xnr1pjiXadfUpePS" },
+  { level: "mid", no: 17, expr: "-고 있다 / -아/어 있다",                 host: "drive", id: "1wqa9Y9Y9qZd6S7sDVVICngy7f7HYVKuj" },
+  { level: "mid", no: 18, expr: "주체 높임",                              host: "drive", id: "1RQcR_lEK6xiCMu-oFE2A2gKGRqKO8bcI" },
+  { level: "mid", no: 19, expr: "놓다 / 두다",                            host: "drive", id: "1LOMEjGAI_Msc3rfLqTS1EiTtOKvyJc12" },
+  { level: "mid", no: 20, expr: "남겨두다 / 버리다",                      host: "drive", id: "1zcsuhRd19C0RpdPd8hTpNM1k3BSGZvhs" },
+];
+// 영상 주소는 목록의 id가 올바른 모양일 때만 만든다(그 밖의 값은 null → 화면에 '준비 중' 안내)
+function videoSafeId(v) { return v && v.host === "drive" && /^[A-Za-z0-9_-]{20,}$/.test(String(v.id || "")) ? String(v.id) : null; }
+function videoEmbedUrl(v) { const id = videoSafeId(v); return id ? "https://drive.google.com/file/d/" + id + "/preview" : null; }
+function videoOpenUrl(v) { const id = videoSafeId(v); return id ? "https://drive.google.com/file/d/" + id + "/view" : null; }
+
+function VideoLearnSection({ onGoSpeak }) {
+  const [expanded, setExpanded] = useState(false);
+  const [level, setLevel] = useState(VIDEO_LEVELS[0].key);
+  const [playing, setPlaying] = useState(null); // 지금 보고 있는 영상(VIDEO_LESSONS의 한 항목) 또는 null
+  const openerRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const closePlayer = (restoreFocus) => {
+    setPlaying(null);
+    if (restoreFocus !== false) { try { openerRef.current && openerRef.current.focus && openerRef.current.focus(); } catch (e) {} }
+  };
+  useEffect(() => {
+    if (!playing) return;
+    try { closeBtnRef.current && closeBtnRef.current.focus(); } catch (e) {}
+    const onKey = (e) => { if (e.key === "Escape") closePlayer(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [playing]);
+  const list = VIDEO_LESSONS.filter(v => v.level === level).sort((a, b) => a.no - b.no);
+  const embed = playing ? videoEmbedUrl(playing) : null;
+  const openUrl = playing ? videoOpenUrl(playing) : null;
+  return (
+    <div style={{ marginTop: 10, background: "#fff", border: "1px solid #D6E4F5", borderRadius: 14, padding: "14px 16px" }}>
+      <div style={{ fontSize: 15, fontWeight: 800, color: "#1F4E79" }}>🎬 영상으로 배우기 <span style={{ fontSize: 11, fontWeight: 700, color: "#2E75B6" }}>골라서 보기</span></div>
+      <div style={{ fontSize: 12, color: "#777", marginTop: 4, lineHeight: 1.6 }}>헷갈리는 표현을 짧은 영상으로 살펴봐요. 보고 싶은 것만 골라서, 몇 번이든 다시 봐도 돼요.</div>
+      <button type="button" aria-expanded={expanded} onClick={() => setExpanded(x => !x)}
+        style={{ marginTop: 10, width: "100%", background: expanded ? "#EBF3FB" : "#2E75B6", color: expanded ? "#1F4E79" : "#fff", border: "none", borderRadius: 10, padding: "10px 12px", fontWeight: 800, cursor: "pointer" }}>
+        {expanded ? "영상 목록 접기 ▲" : "영상 " + VIDEO_LESSONS.length + "편 보기 ▼"}
+      </button>
+      {expanded && (
+        <div>
+          <div role="group" aria-label="영상 단계" style={{ display: "flex", gap: 6, marginTop: 10 }}>
+            {VIDEO_LEVELS.map(l => (
+              <button key={l.key} type="button" aria-pressed={level === l.key} onClick={() => setLevel(l.key)}
+                style={{ background: level === l.key ? "#2E75B6" : "#fff", color: level === l.key ? "#fff" : "#2E75B6", border: "1px solid #2E75B6", borderRadius: 16, padding: "5px 14px", fontSize: 12, fontWeight: 800, cursor: "pointer" }}>{l.label}</button>
+            ))}
+          </div>
+          {list.map((v, i) => (
+            <div key={v.level + "-" + v.no} style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 10, background: i % 2 === 0 ? "#EBF3FB" : "#fff", border: "1px solid #EBF3FB", borderRadius: 10, padding: "9px 12px" }}>
+              <div aria-hidden="true" style={{ minWidth: 26, height: 26, borderRadius: 13, background: "#2E75B6", color: "#fff", fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{v.no}</div>
+              <div style={{ flex: 1, fontSize: 13, fontWeight: 700, color: "#1F4E79", lineHeight: 1.5, wordBreak: "keep-all" }}>{v.expr}</div>
+              <button type="button" aria-label={"영상 " + v.no + "번 보기: " + v.expr}
+                onClick={(e) => { openerRef.current = e.currentTarget; setPlaying(v); }}
+                style={{ background: "#2E75B6", color: "#fff", border: "none", borderRadius: 10, padding: "7px 14px", fontWeight: 800, cursor: "pointer" }}>보기</button>
+            </div>
+          ))}
+        </div>
+      )}
+      {playing && (
+        <div role="dialog" aria-modal="true" aria-label={"영상 " + playing.no + "번 " + playing.expr}
+          onClick={(e) => { if (e.target === e.currentTarget) closePlayer(); }}
+          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.88)", zIndex: 3200, display: "flex", alignItems: "center", justifyContent: "center", padding: 12, boxSizing: "border-box" }}>
+          <div style={{ width: "100%", maxWidth: 720, maxHeight: "100%", overflowY: "auto", background: "#fff", borderRadius: 14 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", background: "linear-gradient(135deg,#2E75B6,#1A3A5C)", color: "#fff" }}>
+              <div style={{ flex: 1, fontSize: 14, fontWeight: 800, lineHeight: 1.4, wordBreak: "keep-all" }}>🎬 {playing.no}. {playing.expr}</div>
+              <button ref={closeBtnRef} type="button" onClick={() => closePlayer()}
+                style={{ background: "rgba(255,255,255,0.2)", border: "none", color: "#fff", borderRadius: 20, padding: "6px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>닫기</button>
+            </div>
+            <div style={{ position: "relative", width: "100%", paddingTop: "56.25%", background: "#000" }}>
+              {embed
+                ? <iframe key={playing.no} src={embed} title={"영상 " + playing.no + "번 " + playing.expr} allow="autoplay; fullscreen" allowFullScreen style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} />
+                : <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 14, padding: 16, textAlign: "center" }}>이 영상은 아직 준비 중이에요.</div>}
+            </div>
+            <div style={{ padding: "10px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
+              {typeof onGoSpeak === "function" && (
+                <button type="button" onClick={() => { closePlayer(false); onGoSpeak(); }}
+                  style={{ width: "100%", background: "#fff", border: "1px dashed #2E75B6", color: "#2E75B6", borderRadius: 10, padding: "9px 12px", fontWeight: 700, cursor: "pointer" }}>🗣️ 한글 친구에서 말해 보기 (선택)</button>
+              )}
+              {openUrl && <a href={openUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: "#666", textAlign: "center" }}>영상이 보이지 않으면 새 창에서 열기</a>}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ✅ V572: 독학 코너 — 교수자 없이 혼자 하는 "한국문화로 배우는 한국어". 기록은 본인만(users/{uid}/selfStudy/{꾸러미})
-function SelfStudySection({ user, onGoWrite }) {
+function SelfStudySection({ user, onGoWrite, onGoSpeak }) { // ✅ V607: onGoSpeak = 영상 창에서 프리토킹 탭으로 이동(없으면 그 버튼을 숨김)
   // ✅ V573: 화면이 다시 그려지거나 새로고침돼도 하던 독학 화면으로 되돌아오게, 열어 둔 꾸러미를 이 탭에만 임시 기억
   const [openId, setOpenIdRaw] = useState(() => { try { return sessionStorage.getItem("hc_selfpack_open") || null; } catch (e) { return null; } });
   const setOpenId = (v) => { setOpenIdRaw(v); try { v ? sessionStorage.setItem("hc_selfpack_open", v) : sessionStorage.removeItem("hc_selfpack_open"); } catch (e) {} };
@@ -13491,6 +13599,7 @@ function SelfStudySection({ user, onGoWrite }) {
           <button type="button" onClick={onGoWrite} style={{ marginTop: 10, width: "100%", background: "#fff", border: "1px dashed #2E75B6", color: "#2E75B6", borderRadius: 10, padding: "8px 12px", fontWeight: 700, cursor: "pointer" }}>✍️ 배운 표현으로 글 써 보기 (선택)</button>
         )}
       </div>
+      <VideoLearnSection onGoSpeak={onGoSpeak} />{/* ✅ V607 영상으로 배우기 */}
       {open && <VocabSessionScreen key={open.id} assignment={open} teacherId={null} user={user} prog={progs[open.id]} selfStudy={true} loadFailed={!!loadErrs[open.id] && progs[open.id] === undefined} onRetry={() => setRetryN(n => n + 1)} progressRef={doc(db, "users", user.uid, "selfStudy", open.id)} onClose={() => setOpenId(null)} />}
     </div>
   );
@@ -42518,7 +42627,7 @@ export default function App() {
           ✅ V517: 완료 여부 반영 — 남은 과제가 있으면 파란 배너(남은 개수), 모두 끝냈으면
           초록 "과제 모두 완료!" 배너(숨기지 않음: 성취감 표시, 구글 클래스룸 '완료' 칸과 같은 원칙) */}
       {renderAssignmentBanner()}
-      <SelfStudySection user={user} onGoWrite={() => setTab("write")} />{/* ✅ V572 독학 코너 */}
+      <SelfStudySection user={user} onGoWrite={() => setTab("write")} onGoSpeak={() => setTab("speak")} />{/* ✅ V572 독학 코너 / V607 영상→프리토킹 이동 */}
 
       {/* ✅ V514: 학습자 과제 모달 */}
       {showAssignmentModal && (
