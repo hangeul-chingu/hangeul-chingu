@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "620";
+const APP_VERSION = "621";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -265,6 +265,7 @@ const AUTH_ERRORS = {
 
 // ✅ V328: 다국어 UI 번역 테이블 (10개 언어)
 const UI_TRANSLATIONS = {
+  "80시간 커리큘럼 진행률":{"ko": "80시간 커리큘럼 진행률", "en": "80-hour curriculum progress", "vi": "Tiến độ chương trình 80 giờ", "zh": "80小时课程进度", "ja": "80時間カリキュラムの進捗", "es": "Progreso del programa de 80 horas", "fr": "Progression du programme de 80 heures", "de": "Fortschritt im 80-Stunden-Programm", "ne": "८० घण्टे पाठ्यक्रमको प्रगति", "km": "វឌ្ឍនភាពកម្មវិធី ៨០ម៉ោង"},
   // ✅ V620: 번역표에 없던 안내 문구 보강 (en·vi·es·fr·de·ne·km, 단원 문구는 14개 언어) — 원어민 품질 미확인
   "2단원 테스트 →":{"ko":"2단원 테스트 →","vi":"Kiểm tra bài 2 →","en":"Unit 2 test →","zh":"第2课测试 →","ja":"第2課テスト →","id":"Tes Unit 2 →","ru":"Тест урока 2 →","th":"แบบทดสอบบทที่ 2 →","mn":"2-р нэгжийн шалгалт →","uz":"2-dars testi →","es":"Prueba de la unidad 2 →","fr":"Test de l'unité 2 →","ne":"एकाइ 2 परीक्षा →","de":"Test zu Einheit 2 →","km":"ការធ្វើតេស្តមេរៀនទី 2 →"},
   "3단원으로 계속하기 🚀":{"ko":"3단원으로 계속하기 🚀","vi":"Tiếp tục sang bài 3 🚀","en":"Continue to Unit 3 🚀","zh":"继续第3课 🚀","ja":"第3課へ進む 🚀","id":"Lanjut ke Unit 3 🚀","ru":"Перейти к уроку 3 🚀","th":"ไปต่อบทที่ 3 🚀","mn":"3-р нэгж рүү үргэлжлүүлэх 🚀","uz":"3-darsga o'tish 🚀","es":"Continuar con la unidad 3 🚀","fr":"Continuer vers l'unité 3 🚀","ne":"एकाइ 3 मा जारी राख्नुहोस् 🚀","de":"Weiter zu Einheit 3 🚀","km":"បន្តទៅមេរៀនទី 3 🚀"},
@@ -1316,10 +1317,23 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
     s5sub:  { ko:"다른 곳엔 없는 한글 친구만의 훈련이에요", vi:"Đây là bài luyện tập chỉ có ở Hangeul Chingu", en:"Training you won't find anywhere else", zh:"这是韩语朋友独有的训练", ja:"ここにしかないHangeul Chinguだけの訓練です", id:"Latihan yang hanya ada di Hangeul Chingu", ru:"Тренировка, которой нет больше нигде", th:"การฝึกที่มีเฉพาะที่ Hangeul Chingu", mn:"Өөр хаана ч байхгүй Hangeul Chingu-гийн онцлог дасгал", uz:"Boshqa joyda yo'q, faqat Hangeul Chinguda",es:"Un entrenamiento que no encontrarás en ningún otro lugar" ,fr:"Un entraînement que vous ne trouverez nulle part ailleurs",ne:"अरू कतै नपाइने ह्यांगुल छिङ्गुको मात्रै अभ्यास",de:"Ein Training, das es sonst nirgends gibt",km:"ការហ្វឹកហាត់ដែលអ្នករកមិនឃើញនៅកន្លែងផ្សេង"},
     // ✅ V467: 인도 TOPIK IBT 전환 기사 분석 반영 — 마이페이지 TOPIK 카드에 이어 온보딩에도 동일 메시지 추가(치성님 요청)
     s5note: { ko:"💻 TOPIK이 컴퓨터 시험(IBT)으로 바뀌는 중이에요 — 미리 익숙해져요", vi:"💻 TOPIK đang chuyển sang thi trên máy tính (IBT) — làm quen trước nhé", en:"💻 TOPIK is shifting to computer-based testing (IBT) — get ready early", zh:"💻 TOPIK正在转向电脑考试(IBT) — 提前熟悉一下吧", ja:"💻 TOPIKはコンピュータ試験(IBT)に移行中 — 今のうちに慣れておきましょう", id:"💻 TOPIK sedang beralih ke ujian berbasis komputer (IBT) — biasakan diri lebih awal", ru:"💻 TOPIK переходит на компьютерное тестирование (IBT) — привыкайте заранее", th:"💻 TOPIK กำลังเปลี่ยนเป็นสอบด้วยคอมพิวเตอร์ (IBT) — ทำความคุ้นเคยไว้ก่อน", mn:"💻 TOPIK компьютер дээр өгдөг шалгалт (IBT) руу шилжиж байна — эрт дасаарай", uz:"💻 TOPIK kompyuterda topshiriladigan imtihon (IBT)ga o'tmoqda — oldindan tayyor bo'ling",es:"💻 El TOPIK pasa a la modalidad por ordenador (IBT): prepárate con tiempo" ,fr:"💻 Le TOPIK passe à un examen informatisé (IBT) — familiarisez-vous dès maintenant",ne:"💻 TOPIK कम्प्युटर परीक्षा (IBT) मा परिवर्तन हुँदै छ — पहिले नै अभ्यस्त हुनुहोस्",de:"💻 TOPIK wechselt zur computerbasierten Prüfung (IBT) — gewöhnen Sie sich frühzeitig daran",km:"💻 TOPIK កំពុងប្តូរទៅជាការប្រឡងលើកុំព្យូទ័រ (IBT) — សូមរៀបចំខ្លួនពីមុន"},
+    // ✅ V621: 소개 화면 한국어 하드코딩 제거
+    st1n: {"ko": "56만", "en": "560K", "vi": "560K", "zh": "56万", "ja": "56万", "es": "560 mil", "fr": "560 000", "de": "560.000", "ne": "५.६ लाख", "km": "៥៦ម៉ឺន"},
+    st1l: {"ko": "TOPIK 응시자", "en": "TOPIK takers", "vi": "Thí sinh TOPIK", "zh": "TOPIK考生", "ja": "TOPIK受験者", "es": "examinados TOPIK", "fr": "candidats TOPIK", "de": "TOPIK-Teilnehmer", "ne": "TOPIK परीक्षार्थी", "km": "អ្នកប្រឡង TOPIK"},
+    st2n: {"ko": "170배", "en": "170×", "vi": "170 lần", "zh": "170倍", "ja": "170倍", "es": "170 veces", "fr": "170 fois", "de": "170-fach", "ne": "१७० गुणा", "km": "១៧០ដង"},
+    st2l: {"ko": "베트남 30년", "en": "Vietnam, 30 yrs", "vi": "Việt Nam, 30 năm", "zh": "越南30年", "ja": "ベトナム30年", "es": "Vietnam, 30 años", "fr": "Vietnam, 30 ans", "de": "Vietnam, 30 Jahre", "ne": "भियतनाम, ३० वर्ष", "km": "វៀតណាម ៣០ឆ្នាំ"},
+    st3n: {"ko": "250만", "en": "2.5M", "vi": "2,5 triệu", "zh": "250万", "ja": "250万", "es": "2,5 millones", "fr": "2,5 millions", "de": "2,5 Mio.", "ne": "२५ लाख", "km": "២.៥លាន"},
+    st3l: {"ko": "국내 외국인", "en": "foreigners in Korea", "vi": "người nước ngoài ở Hàn", "zh": "在韩外国人", "ja": "国内の外国人", "es": "extranjeros en Corea", "fr": "étrangers en Corée", "de": "Ausländer in Korea", "ne": "कोरियामा विदेशीहरू", "km": "ជនបរទេសនៅកូរ៉េ"},
+    s5badge: {"ko": "한글 친구에만 있어요", "en": "ONLY AT HANGEUL CHINGU", "vi": "CHỈ CÓ Ở HANGEUL CHINGU", "zh": "仅在 HANGEUL CHINGU", "ja": "HANGEUL CHINGUだけ", "es": "SOLO EN HANGEUL CHINGU", "fr": "UNIQUEMENT SUR HANGEUL CHINGU", "de": "NUR BEI HANGEUL CHINGU", "ne": "केवल HANGEUL CHINGU मा", "km": "មានតែនៅ HANGEUL CHINGU"},
+    s6ok: {"ko": "성실한 80시간이면 충분합니다", "en": "Honest 80 hours is enough", "vi": "80 giờ chăm chỉ là đủ", "zh": "认真学80小时就足够", "ja": "誠実な80時間で十分です", "es": "80 horas constantes son suficientes", "fr": "80 heures sérieuses suffisent", "de": "80 ehrliche Stunden reichen aus", "ne": "इमानदार ८० घण्टा पर्याप्त छ", "km": "ស្មោះត្រង់ ៨០ម៉ោងគឺគ្រប់គ្រាន់"},
     // 슬라이드 6: 행동
     s6h:    { ko:"지금 바로 시작하세요!", vi:"Bắt đầu ngay bây giờ!", en:"Start right now!", zh:"现在就开始吧！", ja:"今すぐ始めよう！", id:"Mulai sekarang juga!", ru:"Начните прямо сейчас!", th:"เริ่มเลยตอนนี้!", mn:"Яг одоо эхлэх!", uz:"Hoziroq boshlang!",es:"¡Empieza ahora mismo!" ,fr:"Commencez dès maintenant !",ne:"अहिले नै सुरु गर्नुहोस्!",de:"Jetzt sofort starten!",km:"ចាប់ផ្តើមឥឡូវនេះ!"},
     s6sub:  { ko:"80시간 후, 새로운 한국어 세상이 열립니다", vi:"Sau 80 giờ, một thế giới tiếng Hàn mới mở ra", en:"After 80 hours, a new Korean world opens up", zh:"80小时后，韩语新世界为您打开", ja:"80時間後、新しい韓国語の世界が開きます", id:"Setelah 80 jam, dunia bahasa Korea baru terbuka", ru:"После 80 часов откроется новый мир корейского", th:"หลัง 80 ชั่วโมง โลกใหม่ของภาษาเกาหลีเปิดขึ้น", mn:"80 цагийн дараа Солонгос хэлний шинэ ертөнц нээгдэнэ", uz:"80 soatdan so'ng koreys tilining yangi dunyosi ochiladi",es:"Tras 80 horas, se abre un nuevo mundo del coreano" ,fr:"Après 80 heures, un nouveau monde coréen s'ouvre à vous",ne:"80 घण्टापछि, नयाँ कोरियाली संसार खुल्छ",de:"Nach 80 Stunden öffnet sich eine neue koreanische Welt",km:"បន្ទាប់ពី ៨០ម៉ោង ពិភពកូរ៉េថ្មីមួយនឹងបើកចំហ"},
   };
+
+  // ✅ V621: 슬라이드 탭 이름 — 한국어 이름은 괄호로 병기해 앱 안에서 같은 단어를 알아보게 함
+  const NAME_TR = {"프리토킹": {"en": "Free Talk", "vi": "Hội thoại tự do", "zh": "自由会话", "ja": "フリートーク", "es": "Charla libre", "fr": "Conversation libre", "de": "Freies Gespräch", "ne": "स्वतन्त्र कुराकानी", "km": "សន្ទនាដោយសេរី"}, "논술": {"en": "Essay Writing", "vi": "Viết luận", "zh": "论述", "ja": "論述", "es": "Redacción", "fr": "Rédaction", "de": "Aufsatz", "ne": "निबन्ध लेखन", "km": "ការសរសេររៀបរាប់"}, "하이터치": {"en": "High-Touch", "vi": "High-Touch", "zh": "High-Touch", "ja": "High-Touch", "es": "High-Touch", "fr": "High-Touch", "de": "High-Touch", "ne": "High-Touch", "km": "High-Touch"}, "TOPIK Ⅰ·Ⅱ 모의고사": {"en": "TOPIK I·II Mock Exam", "vi": "Thi thử TOPIK I·II", "zh": "TOPIK I·II 模拟考试", "ja": "TOPIK I·II 模擬試験", "es": "Simulacro TOPIK I·II", "fr": "Examen blanc TOPIK I·II", "de": "TOPIK I·II Probetest", "ne": "TOPIK I·II नमूना परीक्षा", "km": "ប្រឡងសាកល្បង TOPIK I·II"}, "KIIP 모의종합평가": {"en": "KIIP Mock Comprehensive Test", "vi": "Bài thi tổng hợp thử KIIP", "zh": "KIIP 模拟综合评估", "ja": "KIIP 模擬総合評価", "es": "Prueba integral simulada KIIP", "fr": "Évaluation générale blanche KIIP", "de": "KIIP-Probe-Gesamtprüfung", "ne": "KIIP नमूना समग्र मूल्याङ्कन", "km": "ការវាយតម្លៃសរុបសាកល្បង KIIP"}, "프리토킹·논술·하이터치": {"en": "Free Talk·Essay·High-Touch", "vi": "Hội thoại tự do·Viết luận·High-Touch", "zh": "自由会话·论述·High-Touch", "ja": "フリートーク·論述·High-Touch", "es": "Charla libre·Redacción·High-Touch", "fr": "Conversation libre·Rédaction·High-Touch", "de": "Freies Gespräch·Aufsatz·High-Touch", "ne": "स्वतन्त्र कुराकानी·निबन्ध·High-Touch", "km": "សន្ទនាដោយសេរី·ការសរសេររៀបរាប់·High-Touch"}};
+  const showName = (ko) => (L==='ko'||!NAME_TR[ko]) ? ko : `${NAME_TR[ko][L] ?? NAME_TR[ko].en} (${ko})`;
 
   const L = initLang || "ko";
   const tx = (key) => (t[key]?.[L] ?? t[key]?.en ?? t[key]?.ko ?? "");
@@ -1334,7 +1348,7 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
         <div style={{fontSize:84,fontWeight:900,background:`linear-gradient(135deg,${C.pink},${C.orange})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",lineHeight:1,marginBottom:14,letterSpacing:-2}}>{tx("s1big")}</div>
         {/* 사회적 증거 숫자 */}
         <div style={{display:"flex",gap:12,marginBottom:20,justifyContent:"center"}}>
-          {[["56만","TOPIK 응시자"],["170배","베트남 30년"],["250만","국내 외국인"]].map(([n,lb])=>(
+          {[[tx("st1n"),tx("st1l")],[tx("st2n"),tx("st2l")],[tx("st3n"),tx("st3l")]].map(([n,lb])=>(
             <div key={lb} style={{background:"white",borderRadius:14,padding:"10px 12px",textAlign:"center",boxShadow:"0 2px 10px rgba(0,0,0,0.07)",minWidth:72}}>
               <div style={{fontSize:16,fontWeight:900,color:C.pinkText}}>{n}</div>
               {/* ✅ V409: 9px·2.3:1(WCAG 미달) → 11px·#595959로 명도대비 개선 */}
@@ -1382,7 +1396,7 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
           <div key={item.name} style={{width:"100%",display:"flex",alignItems:"center",gap:14,background:"white",borderRadius:16,padding:"13px 18px",marginBottom:8,boxShadow:`0 2px 12px ${item.color}20`,border:`1.5px solid ${item.color}22`}}>
             <div style={{fontSize:30,flexShrink:0}}>{item.em}</div>
             <div style={{textAlign:"left"}}>
-              <div style={{fontSize:15,fontWeight:900,color:item.color,marginBottom:1}}>{item.name}</div>
+              <div style={{fontSize:15,fontWeight:900,color:item.color,marginBottom:1}}>{showName(item.name)}</div>
               <div style={{fontSize:12,color:"#888",lineHeight:1.4}}>{item.desc[L]||item.desc.ko}</div>
             </div>
           </div>
@@ -1398,7 +1412,7 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
     () => (
       <div style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",flex:1,padding:"0 24px",textAlign:"center"}}>
         <div style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:10.5,fontWeight:800,color:C.pinkText,background:`${C.pink}18`,borderRadius:20,padding:"5px 12px",marginBottom:12,letterSpacing:0.3}}>
-          ✨ {L==="ko" ? "한글 친구에만 있어요" : L==="en" ? "ONLY AT HANGEUL CHINGU" : L==="vi" ? "CHỈ CÓ Ở HANGEUL CHINGU" : "HANGEUL CHINGU ONLY"}
+          ✨ {tx("s5badge")}
         </div>
         <div style={{fontSize:21,fontWeight:900,color:"#333",marginBottom:6,lineHeight:1.4}}>{tx("s5h")}</div>
         <div style={{fontSize:13,color:"#888",marginBottom:20,lineHeight:1.5}}>{tx("s5sub")}</div>
@@ -1411,7 +1425,7 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
             <div style={{width:26,height:26,borderRadius:"50%",background:item.color,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:13,color:"white",fontWeight:900}}>✓</div>
             <div style={{fontSize:24,flexShrink:0}}>{item.em}</div>
             <div style={{textAlign:"left"}}>
-              <div style={{fontSize:14,fontWeight:900,color:item.color,marginBottom:1}}>{item.name}</div>
+              <div style={{fontSize:14,fontWeight:900,color:item.color,marginBottom:1}}>{showName(item.name)}</div>
               <div style={{fontSize:11.5,color:"#888",lineHeight:1.4}}>{item.desc[L]||item.desc.ko}</div>
             </div>
           </div>
@@ -1425,7 +1439,7 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
         <div style={{fontSize:72,marginBottom:16,lineHeight:1}}>🌏</div>
         <div style={{fontSize:22,fontWeight:900,color:"#333",marginBottom:10,lineHeight:1.4}}>{tx("s6h")}</div>
         <div style={{fontSize:14,color:"#888",lineHeight:1.8,marginBottom:8}}>{tx("s6sub")}</div>
-        <div style={{fontSize:13,color:C.pink,fontWeight:700,marginTop:8}}>✓ 성실한 80시간이면 충분합니다</div>
+        <div style={{fontSize:13,color:C.pink,fontWeight:700,marginTop:8}}>✓ {tx("s6ok")}</div>
       </div>
     ),
   ];
@@ -20524,7 +20538,7 @@ ${vocabList}
           {/* 80시간 기준 진행 바 */}
           <div style={{marginBottom:16}}>
             <div style={{display:"flex",justifyContent:"space-between",marginBottom:6}}>
-              <span style={{fontSize:12,color:"#555",fontWeight:700}}>80시간 커리큘럼 진행률</span>
+              <span style={{fontSize:12,color:"#555",fontWeight:700}}>{txUI("80시간 커리큘럼 진행률", lang)}</span>
               <span style={{fontSize:13,fontWeight:900,color:"#9C6FDE"}}>{elapsedHours}h / {TOTAL_HOURS}h</span>
             </div>
             <div style={{background:"#f0f0f0",borderRadius:50,height:12,overflow:"hidden",marginBottom:4}}>
@@ -21644,7 +21658,7 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
             <div style={{fontSize:28, fontWeight:900, color: passed?"#00C896":"#FF6B6B"}}>
               {summary?.passed}/{summary?.total} ({summary?.score}점)
             </div>
-            <div style={{fontSize:12, color:"#595959", marginTop:4}}>통과 기준: 80점 이상</div>
+            <div style={{fontSize:12, color:"#595959", marginTop:4}}>{txUI("통과 기준: 80점 이상", lang)}</div>
           </div>
 
           {/* 문제별 결과 */}
