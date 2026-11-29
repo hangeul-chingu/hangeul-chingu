@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "613";
+const APP_VERSION = "614";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -17417,6 +17417,7 @@ function InstructorDashboard({ user, onLogout, isAdmin=false, onEnterAdmin, onVi
             )}
             {/* ✅ V432: 교수자도 학습자 화면(커리큘럼·마중이·TOPIK)으로 갈 통로가 코드에 아예 없던
                 문제 발견·수정. admin의 onEnterAdmin과 동일한 토글 패턴. */}
+            <SiteMapButton role="teacher" current={tab} isAdmin={isAdmin} style={{background:"rgba(255,255,255,0.15)", border:"none", color:"white", borderRadius:20, padding:"7px 14px", fontSize:11, fontWeight:800, cursor:"pointer", letterSpacing:0.5}}/>
             <button onClick={onViewAsLearner} style={{background:"rgba(255,255,255,0.15)", border:"none", color:"white", borderRadius:20, padding:"7px 14px", fontSize:11, fontWeight:800, cursor:"pointer", letterSpacing:0.5}}>
               👀 학습자 화면 보기
             </button>
@@ -18863,6 +18864,115 @@ function cacheBustReadAttempts() {
 function cacheBustClearState() {
   try { sessionStorage.removeItem(CACHEBUST_STATE_KEY); } catch(e) {}
   try { sessionStorage.removeItem("hc_cachebust_count"); } catch(e) {} // V553 이하 잔여 키 정리
+}
+
+// ✅ V614: 사이트맵(한글 친구 지도) — 눌러도 이동하지 않고 "내가 지금 어디에 있는지"만 알려 주는 보기 전용 트리.
+//   학습자·교수자 공용 컴포넌트. 항목은 실제 화면에 있는 것만 적는다(없는 기능을 적지 않음).
+const SITEMAP_LEARNER = [
+  { id:"home", icon:"🏠", label:"처음 화면", note:"레벨을 고르기 전 화면", children:[
+    { id:"h_assign", icon:"📋", label:"선생님 과제 알림", note:"과제가 있을 때만 위쪽에 나타나요" },
+    { id:"h_self", icon:"📦", label:"자습 꾸러미 · 학습 영상", note:"스스로 공부하는 곳" },
+    { id:"h_curric", icon:"🗺️", label:"80시간 커리큘럼 보기", note:"펼치거나 접을 수 있어요" },
+    { id:"h_level", icon:"🎚️", label:"레벨 고르기", note:"초급 · 중급 · 고급" },
+  ]},
+  { id:"beg", icon:"🌱", label:"초급 과정", note:"80시간 단계를 따라 공부하는 곳" },
+  { id:"main", icon:"📚", label:"공부 화면(아래 탭 5개)", note:"레벨을 고르면 아래에 탭이 보여요", children:[
+    { id:"speak", icon:"🗣️", label:"프리토킹", note:"AI 친구와 말하기 · 중급은 사회언어학 훈련 포함" },
+    { id:"write", icon:"✍️", label:"논술", note:"중급부터 열려요 · 어휘 출력·화용·담화 훈련" },
+    { id:"tutor", icon:"🎓", label:"하이터치(마중이)", note:"문법 · 모르는 단어 · 짧은 문장 쓰기 · TOPIK 2급 표현" },
+    { id:"game", icon:"🎮", label:"게임", note:"다의어 챌린지 · K드라마 상황 챌린지 · 카드 짝 맞추기" },
+    { id:"topik", icon:"📝", label:"TOPIK 인증", note:"마이페이지의 모의고사 영역으로 이어져요" },
+    { id:"kiip", icon:"🏛️", label:"사회통합프로그램(KIIP)", note:"단원별 시험 · 모의종합평가" },
+  ]},
+  { id:"mypage", icon:"👤", label:"마이페이지", note:"오른쪽 위 동그란 버튼", children:[
+    { id:"m_prog", icon:"📊", label:"나의 학습 진행률 · 여정 지도", note:"지금 어느 단계인지 보여요" },
+    { id:"m_topik", icon:"🏅", label:"TOPIK 모의고사", note:"Ⅰ 듣기·읽기 / Ⅱ 듣기·읽기·쓰기" },
+    { id:"m_pwa", icon:"📲", label:"홈 화면에 추가하기", note:"앱처럼 쓰는 방법" },
+    { id:"m_ver", icon:"🔖", label:"앱 버전", note:"맨 아래" },
+  ]},
+];
+const SITEMAP_TEACHER = [
+  { id:"today", icon:"📊", label:"오늘 현황", note:"학급의 오늘 학습을 한눈에" },
+  { id:"class", icon:"🏫", label:"클래스 관리", note:"클래스 참여 코드" },
+  { id:"students", icon:"👥", label:"학습자 목록", note:"커리큘럼 진도 · 발음 연습 기록 · 자주 틀리는 발음" },
+  { id:"assign", icon:"📋", label:"과제", note:"과제를 내고 확인하는 곳", children:[
+    { id:"a_vocab", icon:"🧩", label:"어휘·문법 세트" },
+    { id:"a_pron", icon:"🎧", label:"발음 세트" },
+    { id:"a_speak", icon:"🗣️", label:"상황 말하기" },
+    { id:"a_essay", icon:"✍️", label:"논술" },
+    { id:"a_ptest", icon:"🎙️", label:"발음 테스트" },
+  ]},
+  { id:"quote", icon:"📄", label:"견적서", note:"견적서 만들기" },
+  { id:"t_top", icon:"⬆️", label:"화면 맨 위 버튼", note:"항상 위쪽에 있어요", children:[
+    { id:"t_view", icon:"👀", label:"학습자 화면 보기", note:"학습자가 보는 화면을 미리 봐요" },
+    { id:"t_admin", icon:"🔐", label:"관리자 페이지", note:"관리자 계정에만 보여요", adminOnly:true },
+    { id:"t_out", icon:"🚪", label:"로그아웃" },
+  ]},
+];
+function siteMapPath(nodes, id, trail = []) {
+  for (const n of nodes) {
+    if (n.id === id) return [...trail, n.id];
+    if (n.children) { const r = siteMapPath(n.children, id, [...trail, n.id]); if (r) return r; }
+  }
+  return null;
+}
+function SiteMapButton({ role = "learner", current, prev, isAdmin = false, style }) {
+  const [open, setOpen] = useState(false);
+  const curRef = useRef(null);
+  const tree = role === "teacher" ? SITEMAP_TEACHER : SITEMAP_LEARNER;
+  const curPath = siteMapPath(tree, current) || [];
+  const prevPath = prev ? (siteMapPath(tree, prev) || []) : [];
+  useEffect(() => {
+    if (!open) return;
+    const onKey = e => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    const t = setTimeout(() => { try { curRef.current && curRef.current.scrollIntoView({ block: "center" }); } catch (e) {} }, 50);
+    return () => { window.removeEventListener("keydown", onKey); clearTimeout(t); };
+  }, [open]);
+  const accent = role === "teacher" ? "#2E75B6" : "#7C3AED";
+  const soft = role === "teacher" ? "#EBF3FB" : "#F3EEFF";
+  const renderNodes = (nodes, depth) => nodes.filter(n => !n.adminOnly || isAdmin).map(n => {
+    const isCur = n.id === current;
+    const isPrev = !isCur && prev && n.id === prev;
+    const onPath = curPath.includes(n.id) && !isCur;
+    return (
+      <div key={n.id} style={{ marginLeft: depth ? 14 : 0, borderLeft: depth ? "2px solid #E5DDF5" : "none", paddingLeft: depth ? 10 : 0 }}>
+        <div ref={isCur ? curRef : null} aria-current={isCur ? "location" : undefined}
+          style={{ margin: "6px 0", padding: "8px 10px", borderRadius: 10, background: isCur ? accent : (onPath ? soft : "transparent"), color: isCur ? "#fff" : "#333", border: isPrev ? `1.5px dashed ${accent}` : "1.5px solid transparent" }}>
+          <div style={{ fontSize: 14, fontWeight: isCur || onPath ? 800 : 700 }}>
+            {n.icon} {n.label}
+            {isCur && <span style={{ marginLeft: 8, fontSize: 11, background: "#fff", color: accent, borderRadius: 10, padding: "2px 8px", fontWeight: 800 }}>📍 지금 여기</span>}
+            {isPrev && <span style={{ marginLeft: 8, fontSize: 11, color: accent, fontWeight: 800 }}>↩ 방금 있던 곳</span>}
+          </div>
+          {n.note && <div style={{ fontSize: 12, marginTop: 2, color: isCur ? "#F3EEFF" : "#777" }}>{n.note}</div>}
+        </div>
+        {n.children && renderNodes(n.children, depth + 1)}
+      </div>
+    );
+  });
+  return (
+    <>
+      <button type="button" onClick={e => { e.stopPropagation(); setOpen(true); }}
+        style={style || { width: "100%", marginTop: 10, background: soft, color: accent, border: "none", borderRadius: 10, padding: "10px 12px", fontSize: 13, fontWeight: 800, cursor: "pointer" }}>
+        🗺️ 사이트맵 · 지금 내 위치
+      </button>
+      {open && (
+        <div onClick={() => setOpen(false)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.5)", zIndex: 100000, display: "flex", alignItems: "center", justifyContent: "center", padding: 12 }}>
+          <div role="dialog" aria-modal="true" aria-label="사이트맵" onClick={e => e.stopPropagation()}
+            style={{ background: "#fff", borderRadius: 16, width: "100%", maxWidth: 480, maxHeight: "88vh", display: "flex", flexDirection: "column", overflow: "hidden", boxShadow: "0 8px 30px rgba(0,0,0,.3)" }}>
+            <div style={{ padding: "14px 16px", borderBottom: "1px solid #eee", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div style={{ fontSize: 16, fontWeight: 900, color: accent }}>🗺️ 사이트맵</div>
+              <button type="button" onClick={() => setOpen(false)} aria-label="닫기" style={{ background: soft, color: accent, border: "none", borderRadius: 10, padding: "6px 12px", fontWeight: 800, cursor: "pointer" }}>닫기 ✕</button>
+            </div>
+            <div style={{ padding: "8px 16px", fontSize: 12, color: "#666", background: "#FAFAFA" }}>
+              보기만 하는 지도예요. 눌러도 이동하지 않아요. 📍 표시가 지금 있는 곳이에요.
+            </div>
+            <div style={{ padding: "6px 14px 16px", overflowY: "auto" }}>{renderNodes(tree, 0)}</div>
+          </div>
+        </div>
+      )}
+    </>
+  );
 }
 
 function AppVersionLabel() {
@@ -41249,6 +41359,7 @@ export default function App() {
   const pwt = PWA_T[onboardingLang] || PWA_T.en;
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   // ✅ V613: 마이페이지 "홈 화면에 추가하기" 버튼(마이페이지 3곳 공통). 이미 앱처럼 열고 있으면 숨김
+  const siteMapPrev = !level ? "home" : (level==="beg" && !begReady && !browseMode) ? "beg" : (tab==="speak"||tab==="write"||tab==="tutor"||tab==="game"||tab==="topik"||tab==="kiip") ? tab : "main";
   const renderPwaAddBtn = () => {
     let standalone = false;
     try { standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; } catch(e) {}
@@ -41929,6 +42040,7 @@ export default function App() {
                 {ht("logout")}
               </button>
               {renderPwaAddBtn()}
+              <SiteMapButton role="learner" current="mypage" prev={siteMapPrev}/>
               <AppVersionLabel/>
             </div>
           </div>
@@ -42327,6 +42439,7 @@ export default function App() {
                 계속 학습하기 →
               </button>
               {renderPwaAddBtn()}
+              <SiteMapButton role="learner" current="mypage" prev={siteMapPrev}/>
               <AppVersionLabel/>
             </div>
           </div>
@@ -42656,6 +42769,7 @@ export default function App() {
                 {ht("logout")}
               </button>
               {renderPwaAddBtn()}
+              <SiteMapButton role="learner" current="mypage" prev={siteMapPrev}/>
               <AppVersionLabel/>
             </div>
           </div>
