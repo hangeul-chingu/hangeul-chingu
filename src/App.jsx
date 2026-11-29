@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "610";
+const APP_VERSION = "611";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -13626,7 +13626,7 @@ function SelfStudySection({ user, onGoWrite, onGoSpeak }) { // ✅ V607: onGoSpe
           {packsOpen ? "꾸러미 목록 접기 ▲" : "꾸러미 " + SELF_PACKS.length + "개 보기 ▼"}
         </button>
         {!packsOpen && goingPacks.length > 0 && (
-          <div role="status" style={{ marginTop: 8, fontSize: 12, color: "#1F4E79", background: "#EBF3FB", borderRadius: 8, padding: "7px 10px", lineHeight: 1.6 }}>
+          <div style={{ marginTop: 8, fontSize: 12, color: "#1F4E79", background: "#EBF3FB", borderRadius: 8, padding: "7px 10px", lineHeight: 1.6 }}>
             {goingPacks.length === 1
               ? "이어서 하던 꾸러미가 있어요 · " + goingPacks[0].title + " (" + packDoneN(goingPacks[0]) + "/" + goingPacks[0].days + "일)"
               : "이어서 하던 꾸러미가 " + goingPacks.length + "개 있어요"}
@@ -40600,7 +40600,7 @@ export default function App() {
   const [begReady, setBegReady] = useState(false); // ✅ V139: 초급 도전 시작 전까지 탭 숨김
   const [kiipFocus, setKiipFocus] = useState(false); // ✅ V439: KIIP 응시 중 상단 탭바 숨김(집중 모드)
   const [showTopik2Choice, setShowTopik2Choice] = useState(false); // ✅ V263: TOPIK2 보유자 분기 팝업
-  const [showCurricPreview, setShowCurricPreview] = useState(true); // ✅ V263: 80시간 커리큘럼 미리보기
+  const [showCurricPreview, setShowCurricPreview] = useState(false); // ✅ V263: 80시간 커리큘럼 미리보기 (V611: 기본 접힘)
   const [showPromo, setShowPromo] = useState(false); // ✅ V143: 홍보 모달
   const [showMigration, setShowMigration] = useState(false); // ✅ V148: 기존 가입자 마이그레이션
   const [migrationHasRole, setMigrationHasRole] = useState(true); // ✅ V541: 역할이 이미 있으면 팝업에서 역할 선택 숨김
@@ -41111,7 +41111,7 @@ export default function App() {
 
   async function handleLogout() {
     await signOut(auth);
-    setLevel(null); setTab("speak"); setShowTopikChoice(false); setBegReady(false); setShowTopik2Choice(false); setShowCurricPreview(true); setBrowseMode(false);
+    setLevel(null); setTab("speak"); setShowTopikChoice(false); setBegReady(false); setShowTopik2Choice(false); setShowCurricPreview(false); setBrowseMode(false);
   }
 
   if (user===undefined) return (
