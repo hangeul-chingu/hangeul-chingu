@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "615";
+const APP_VERSION = "616";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -42826,7 +42826,7 @@ export default function App() {
       <div style={{maxWidth:600,margin:"0 auto",width:"100%"}}>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",background:"white",boxShadow:"0 2px 10px rgba(0,0,0,.07)",gap:1,backgroundColor:"#ebebeb",borderRadius:"0 0 16px 16px",overflow:"hidden"}}>
           {[["speak","🗣️","프리토킹",C.pink,"#FCE8F3"],["write","✍️","논술",C.teal,"#E8FAF8"],["tutor","🎓","하이터치",C.purple,"#F3EEFF"],["game","🎮","게임",C.yellow,"#FFFBE8"],["topik","🏆","TOPIK인증","#2E75B6","#F0F4FF"]].filter(([k])=>!(browseMode&&k==="topik")).map(([k,emoji,label,col,bg])=>(
-            <button key={k} onClick={()=>{ if(k==="topik"){ setShowMyPage(true); } else { setTab(k); } }} style={{padding:"16px 0 12px",border:"none",background:tab===k?bg:"white",cursor:"pointer",transition:"all .2s",WebkitTapHighlightColor:"transparent",display:"flex",flexDirection:"column",alignItems:"center",gap:6}}>
+            <button key={k} onClick={()=>{ if(k==="topik"){ setShowMyPage(true); } else if(k!==tab){ setTab(k); hcScrollToTabContent(); /* ✅ V616: 탭을 바꾸면 바뀐 내용 시작점으로 이동 */ } }} style={{padding:"16px 0 12px",border:"none",background:tab===k?bg:"white",cursor:"pointer",transition:"all .2s",WebkitTapHighlightColor:"transparent",display:"flex",flexDirection:"column",alignItems:"center",gap:6}}>
               <div style={{width:52,height:52,borderRadius:"50%",background:tab===k?bg:"#f5f5f5",border:tab===k?`2.5px solid ${col}`:"2px solid #e8e8e8",display:"flex",alignItems:"center",justifyContent:"center",fontSize:24,transition:"all .2s",boxShadow:tab===k?`0 4px 12px ${col}33`:"none"}}>
                 {emoji}
               </div>
@@ -42834,6 +42834,18 @@ export default function App() {
             </button>
           ))}
         </div>
+        {/* ✅ V616: "지금 보는 곳" 띠 — 위로 돌아왔을 때도 어느 탭인지 글자로 알려 주고, 누르면 내용 시작점으로 이동(다른 화면으로 가지 않음) */}
+        {(()=>{
+          const nowLabel = {speak:"🗣️ 프리토킹",write:"✍️ 논술",tutor:"🎓 하이터치",game:"🎮 게임",kiip:"🏛️ 사회통합프로그램(KIIP)"}[tab];
+          if(!nowLabel) return null;
+          return (
+            <button type="button" onClick={()=>hcScrollToTabContent()} aria-label={"지금 보는 곳: "+nowLabel.replace(/^\S+\s/,"")+". 내용 보기"}
+              style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,width:"calc(100% - 24px)",margin:"10px 12px 0",minHeight:44,boxSizing:"border-box",background:"#fff",border:"1.5px solid #E3D8F7",borderRadius:10,padding:"8px 14px",fontSize:13,fontWeight:800,color:"#444",cursor:"pointer",textAlign:"left"}}>
+              <span>📍 지금: {nowLabel}</span>
+              <span style={{color:"#7C3AED",fontSize:12,whiteSpace:"nowrap"}}>내용 보기 ↓</span>
+            </button>
+          );
+        })()}
         {/* ✅ V615: 탭 5개와 섞지 않는 독립 줄 — 현재 위치만 알려 주는 사이트맵 */}
         <div style={{padding:"0 12px 4px"}}>
           <SiteMapButton role="learner" current={(tab==="speak"||tab==="write"||tab==="tutor"||tab==="game"||tab==="kiip")?tab:"main"} style={{width:"100%",marginTop:10,minHeight:44,background:"#F3EEFF",color:"#7C3AED",border:"none",borderRadius:10,padding:"10px 12px",fontSize:13,fontWeight:800,cursor:"pointer"}}/>
