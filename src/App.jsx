@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "611";
+const APP_VERSION = "612";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -42007,16 +42007,19 @@ export default function App() {
             <span style={{fontSize:18,fontWeight:900,color:"#7C3AED"}}>{ht("curricExamTeaser")}</span>
           </div>
           <button onClick={e=>{e.stopPropagation();setShowCurricPreview(false);}}
-            style={{width:"100%",marginTop:10,background:"none",border:"1px solid #eee",borderRadius:20,padding:"7px 0",fontSize:12,color:"#bbb",cursor:"pointer"}}>
+            style={{width:"100%",marginTop:10,background:"#F3EEFF",border:"none",borderRadius:10,padding:"10px 12px",fontWeight:800,color:"#7C3AED",cursor:"pointer"}}>{/* ✅ V612: 접기 단추도 같은 무게로 */}
             {ht("curricFold")}
           </button>
         </div>
       )}
       {!showCurricPreview && (
-        <button onClick={e=>{e.stopPropagation();setShowCurricPreview(true);}}
-          style={{width:"100%",maxWidth:340,marginBottom:16,background:"white",border:"1.5px solid #9C6FDE44",borderRadius:14,padding:"10px 0",fontSize:12,color:"#9C6FDE",fontWeight:700,cursor:"pointer"}}>
-          {ht("curricShow")}
-        </button>
+        <div style={{width:"100%",maxWidth:600,boxSizing:"border-box",background:"#fff",border:"1px solid #E3D8F7",borderRadius:14,padding:"14px 16px",marginBottom:16}}>{/* ✅ V612: 영상·꾸러미 카드와 같은 크기·무게(작아 보이면 덜 중요해 보인다는 오해 방지) */}
+          <div style={{fontSize:15,fontWeight:800,color:"#7C3AED"}}>{ht("curricTitle")}</div>
+          <button type="button" aria-expanded={false} onClick={e=>{e.stopPropagation();setShowCurricPreview(true);}}
+            style={{marginTop:10,width:"100%",background:"#9C6FDE",color:"#fff",border:"none",borderRadius:10,padding:"10px 12px",fontWeight:800,cursor:"pointer"}}>
+            {ht("curricShow")}
+          </button>
+        </div>
       )}
 
       {/* ── ② 현재 수준 선택 ── */}
