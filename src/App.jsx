@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "612";
+const APP_VERSION = "613";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -41004,6 +41004,18 @@ export default function App() {
     return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
 
+  // ✅ V613: 홈 화면 추가 안내 — 로그인한 뒤 이 기기에서 처음 한 번만 보여 줌(이미 설치해서 앱처럼 열었으면 생략). 이후에는 마이페이지 버튼으로 다시 열 수 있음
+  useEffect(()=>{
+    if(!user) return;
+    try {
+      const standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      if (standalone) return;
+      if (localStorage.getItem("hc_pwa_prompted")) return;
+      localStorage.setItem("hc_pwa_prompted", "1");
+      setShowPwaPopup(true);
+    } catch(e) {}
+  }, [user && user.uid]);
+
   // ✅ V148: 로그인 후 role 로드
   useEffect(()=>{
     if(!user) return;
@@ -41236,6 +41248,18 @@ export default function App() {
 
   const pwt = PWA_T[onboardingLang] || PWA_T.en;
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  // ✅ V613: 마이페이지 "홈 화면에 추가하기" 버튼(마이페이지 3곳 공통). 이미 앱처럼 열고 있으면 숨김
+  const renderPwaAddBtn = () => {
+    let standalone = false;
+    try { standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; } catch(e) {}
+    if (standalone) return null;
+    return (
+      <button type="button" onClick={()=>setShowPwaPopup(true)}
+        style={{width:"100%",marginTop:10,background:"#F3EEFF",color:"#7C3AED",border:"none",borderRadius:10,padding:"10px 12px",fontSize:13,fontWeight:800,cursor:"pointer"}}>
+        {"📲 " + pwt.title.replace("📲 ","")}
+      </button>
+    );
+  };
 
   if (showPwaPopup) return (
     <div style={{minHeight:"100dvh",background:"linear-gradient(150deg,#FFF0F9,#F0FFFE)",display:"flex",alignItems:"center",justifyContent:"center",padding:"24px",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"}}>
@@ -41292,11 +41316,11 @@ export default function App() {
       onNext={()=>{
         // ✅ V493: 게이트 제거로 이 값을 더 이상 읽지 않으므로 기록도 제거
         setShowFullMap(false);
-        setShowPwaPopup(true);
+        setShowOnboarding(false); // ✅ V613: 홈 화면 추가 팝업은 로그인 전에 매번 보이지 않고, 로그인 뒤 한 기기에서 한 번만(아래 effect)
       }}
       onSkip={()=>{
         setShowFullMap(false);
-        setShowPwaPopup(true);
+        setShowOnboarding(false); // ✅ V613
       }}
     />
   );
@@ -41904,6 +41928,7 @@ export default function App() {
               <button onClick={handleLogout} style={{width:"100%",background:"none",border:"1.5px solid #eee",borderRadius:50,padding:"11px 0",fontSize:13,color:"#aaa",cursor:"pointer",fontWeight:700}}>
                 {ht("logout")}
               </button>
+              {renderPwaAddBtn()}
               <AppVersionLabel/>
             </div>
           </div>
@@ -42301,6 +42326,7 @@ export default function App() {
               <button onClick={()=>setShowMyPage(false)} style={{width:"100%",padding:"13px 0",background:"linear-gradient(135deg,#9C6FDE,#C084FC)",border:"none",borderRadius:50,color:"white",fontSize:14,fontWeight:900,cursor:"pointer"}}>
                 계속 학습하기 →
               </button>
+              {renderPwaAddBtn()}
               <AppVersionLabel/>
             </div>
           </div>
@@ -42629,6 +42655,7 @@ export default function App() {
               <button onClick={handleLogout} style={{width:"100%",background:"none",border:"1.5px solid #eee",borderRadius:50,padding:"11px 0",fontSize:13,color:"#aaa",cursor:"pointer",fontWeight:700}}>
                 {ht("logout")}
               </button>
+              {renderPwaAddBtn()}
               <AppVersionLabel/>
             </div>
           </div>
