@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "609";
+const APP_VERSION = "610";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -13613,6 +13613,9 @@ function SelfStudySection({ user, onGoWrite, onGoSpeak }) { // ✅ V607: onGoSpe
   }, [user && user.uid, retryN]);
   if (!user || !user.uid) return null;
   const open = SELF_PACKS.find(p => p.id === openId);
+  // ✅ V610: 목록을 접어 두면 하던 꾸러미가 안 보이므로, 접힌 상태에서 한 줄로 알려 줌. 기준은 펼친 목록의 "이어서" 단추와 같음(1일 이상 마쳤고 아직 다 못 마침)
+  const packDoneN = (p) => { const pr = progs[p.id]; return pr && Array.isArray(pr.days) ? pr.days.filter(d => d && d.doneAtMs).length : 0; };
+  const goingPacks = SELF_PACKS.filter(p => { const n = packDoneN(p); return n > 0 && n < p.days; });
   return (
     <div style={{ width: "100%", maxWidth: 600, marginBottom: 12 }}>
       <div style={{ background: "#fff", border: "1px solid #D6E4F5", borderRadius: 14, padding: "14px 16px" }}>
@@ -13622,6 +13625,13 @@ function SelfStudySection({ user, onGoWrite, onGoSpeak }) { // ✅ V607: onGoSpe
           style={{ marginTop: 10, width: "100%", background: packsOpen ? "#EBF3FB" : "#2E75B6", color: packsOpen ? "#1F4E79" : "#fff", border: "none", borderRadius: 10, padding: "10px 12px", fontWeight: 800, cursor: "pointer" }}>
           {packsOpen ? "꾸러미 목록 접기 ▲" : "꾸러미 " + SELF_PACKS.length + "개 보기 ▼"}
         </button>
+        {!packsOpen && goingPacks.length > 0 && (
+          <div role="status" style={{ marginTop: 8, fontSize: 12, color: "#1F4E79", background: "#EBF3FB", borderRadius: 8, padding: "7px 10px", lineHeight: 1.6 }}>
+            {goingPacks.length === 1
+              ? "이어서 하던 꾸러미가 있어요 · " + goingPacks[0].title + " (" + packDoneN(goingPacks[0]) + "/" + goingPacks[0].days + "일)"
+              : "이어서 하던 꾸러미가 " + goingPacks.length + "개 있어요"}
+          </div>
+        )}
         {packsOpen && SELF_PACKS.map(p => {
           const pr = progs[p.id]; const done = pr && Array.isArray(pr.days) ? pr.days.filter(d => d && d.doneAtMs).length : 0;
           return (
