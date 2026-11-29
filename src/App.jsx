@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "621";
+const APP_VERSION = "622";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -947,6 +947,125 @@ const UI_TRANSLATIONS = {
   "직장 한국어 익히기":{ko:"직장 한국어 익히기",vi:"Tiếng Hàn nơi làm việc",en:"Workplace Korean",zh:"职场韩语",ja:"職場韓国語",id:"Bahasa Korea tempat kerja",ru:"Корейский для работы",th:"ภาษาเกาหลีที่ทำงาน",mn:"Ажлын солонгос хэл",uz:"Ish joyidagi koreys tili",es:"Coreano laboral",fr:"Coréen professionnel",ne:"कार्यस्थल कोरियाली सिक्ने",de:"Berufskoreanisch lernen",km:"ភាសាកូរ៉េនៅកន្លែងធ្វើការ"},
   "한국 생활 적응":{ko:"한국 생활 적응",vi:"Hòa nhập cuộc sống Hàn Quốc",en:"Life in Korea",zh:"适应韩国生活",ja:"韓国生活適応",id:"Adaptasi hidup di Korea",ru:"Жизнь в Корее",th:"การปรับตัวในเกาหลี",mn:"Солонгос амьдралд дасан зохицох",uz:"Koreyadagi hayotga moslashish",es:"Vida en Corea",fr:"Adaptation à la vie en Corée",ne:"कोरियाली जीवनमा अनुकूलन",de:"Anpassung an das Leben in Korea",km:"ជីវិតនៅកូរ៉េ"},
   "80시간":{ko:"80시간",vi:"80 giờ",en:"80 hours",zh:"80小时",ja:"80時間",id:"80 jam",ru:"80 часов",th:"80 ชั่วโมง",mn:"80 цаг",uz:"80 soat",es:"80 horas",fr:"80 heures",ne:"80 घण्टा",de:"80 Stunden",km:"៨០ម៉ោង"},
+  // ✅ V622: 마이페이지·D-Day 창·TOPIK 모의고사 카드 번역 (ko·en·vi·es·fr·de·ne·km — 그 외 언어는 영어 대체, 원어민 품질 미확인)
+  "회원번호":{"ko":"회원번호","en":"Member no.","vi":"Mã thành viên","es":"N.º de miembro","fr":"N° de membre","de":"Mitgliedsnr.","ne":"सदस्य नम्बर","km":"លេខសមាជិក"},
+  "레벨 미선택":{"ko":"레벨 미선택","en":"Level not selected","vi":"Chưa chọn trình độ","es":"Nivel sin seleccionar","fr":"Niveau non choisi","de":"Niveau nicht gewählt","ne":"स्तर छानिएको छैन","km":"មិនទាន់ជ្រើសរើសកម្រិត"},
+  "📊 나의 학습 진행률":{"ko":"📊 나의 학습 진행률","en":"📊 My learning progress","vi":"📊 Tiến độ học của tôi","es":"📊 Mi progreso de estudio","fr":"📊 Ma progression","de":"📊 Mein Lernfortschritt","ne":"📊 मेरो सिकाइ प्रगति","km":"📊 ដំណើរការសិក្សារបស់ខ្ញុំ"},
+  "전체 80시간 기준":{"ko":"전체 80시간 기준","en":"Out of the full 80 hours","vi":"Tính theo 80 giờ","es":"Sobre las 80 horas","fr":"Sur 80 heures","de":"Bezogen auf 80 Stunden","ne":"पूरा ८० घण्टा आधारमा","km":"គិតលើ ៨០ម៉ោងសរុប"},
+  "% 완료":{"ko":"% 완료","en":"% done","vi":"% hoàn thành","es":"% completado","fr":"% terminé","de":"% abgeschlossen","ne":"% पूरा","km":"% បានបញ្ចប់"},
+  "서술어 단원":{"ko":"서술어 단원","en":"Predicate units","vi":"Các bài vị ngữ","es":"Unidades de predicados","fr":"Unités de prédicats","de":"Prädikat-Einheiten","ne":"क्रियापद एकाइहरू","km":"មេរៀនកិរិយាសព្ទ"},
+  "/ 25단원":{"ko":"/ 25단원","en":"/ 25 units","vi":"/ 25 bài","es":"/ 25 unidades","fr":"/ 25 unités","de":"/ 25 Einheiten","ne":"/ 25 एकाइ","km":"/ 25 មេរៀន"},
+  "/25단원":{"ko":"/25단원","en":"/25 units","vi":"/25 bài","es":"/25 unidades","fr":"/25 unités","de":"/25 Einheiten","ne":"/25 एकाइ","km":"/25 មេរៀន"},
+  "아직 학습 기록이 없어요. 지금 시작해볼까요? 😊":{"ko":"아직 학습 기록이 없어요. 지금 시작해볼까요? 😊","en":"No learning records yet. Shall we start now? 😊","vi":"Chưa có lịch sử học. Bắt đầu ngay nhé? 😊","es":"Aún no hay registros de estudio. ¿Empezamos ahora? 😊","fr":"Pas encore d'historique d'étude. On commence maintenant ? 😊","de":"Noch keine Lernaufzeichnungen. Sollen wir jetzt anfangen? 😊","ne":"अहिलेसम्म कुनै सिकाइ रेकर्ड छैन। अहिले सुरु गरौँ? 😊","km":"មិនទាន់មានកំណត់ត្រាសិក្សាទេ។ ចាប់ផ្តើមឥឡូវនេះទេ? 😊"},
+  "▶️ 이어서 학습하기":{"ko":"▶️ 이어서 학습하기","en":"▶️ Continue learning","vi":"▶️ Học tiếp","es":"▶️ Continuar estudiando","fr":"▶️ Continuer à étudier","de":"▶️ Weiterlernen","ne":"▶️ सिकाइ जारी राख्नुहोस्","km":"▶️ បន្តការសិក្សា"},
+  "이어서 학습하기 →":{"ko":"이어서 학습하기 →","en":"Continue learning →","vi":"Học tiếp →","es":"Continuar estudiando →","fr":"Continuer à étudier →","de":"Weiterlernen →","ne":"सिकाइ जारी राख्नुहोस् →","km":"បន្តការសិក្សា →"},
+  "마지막 학습 위치:":{"ko":"마지막 학습 위치:","en":"Last study position:","vi":"Vị trí học gần nhất:","es":"Última posición de estudio:","fr":"Dernière position d'étude :","de":"Zuletzt gelernt:","ne":"पछिल्लो सिकाइ स्थान:","km":"ទីតាំងសិក្សាចុងក្រោយ៖"},
+  "초급 학습을 시작하면 여기서 이어할 수 있어요":{"ko":"초급 학습을 시작하면 여기서 이어할 수 있어요","en":"Once you start beginner study, you can continue from here","vi":"Khi bắt đầu học sơ cấp, bạn có thể học tiếp từ đây","es":"Cuando empieces el nivel principiante, podrás continuar desde aquí","fr":"Dès que vous commencez le niveau débutant, vous pourrez reprendre ici","de":"Sobald du mit dem Anfängerkurs beginnst, kannst du hier weitermachen","ne":"सुरुवाती तहको अध्ययन सुरु गरेपछि यहाँबाट जारी राख्न सकिन्छ","km":"ពេលអ្នកចាប់ផ្តើមរៀនកម្រិតដំបូង អ្នកអាចបន្តពីទីនេះបាន"},
+  "🏫 선생님 클래스 참여":{"ko":"🏫 선생님 클래스 참여","en":"🏫 Join a teacher's class","vi":"🏫 Tham gia lớp của giáo viên","es":"🏫 Unirse a la clase del profesor","fr":"🏫 Rejoindre la classe d'un enseignant","de":"🏫 Klasse einer Lehrkraft beitreten","ne":"🏫 शिक्षकको कक्षामा सामेल हुनुहोस्","km":"🏫 ចូលរួមថ្នាក់របស់គ្រូ"},
+  "선생님께 받은 6자리 코드를 입력하면 연결 요청을 보낼 수 있어요.":{"ko":"선생님께 받은 6자리 코드를 입력하면 연결 요청을 보낼 수 있어요.","en":"Enter the 6-character code from your teacher to send a connection request.","vi":"Nhập mã 6 ký tự nhận từ giáo viên để gửi yêu cầu kết nối.","es":"Introduce el código de 6 caracteres que te dio tu profesor para enviar una solicitud de conexión.","fr":"Saisissez le code à 6 caractères donné par votre enseignant pour envoyer une demande de connexion.","de":"Gib den 6-stelligen Code deiner Lehrkraft ein, um eine Verbindungsanfrage zu senden.","ne":"शिक्षकले दिएको ६ अक्षरको कोड हाल्नुभयो भने जडान अनुरोध पठाउन सकिन्छ।","km":"បញ្ចូលកូដ ៦ តួអក្សរដែលអ្នកបានទទួលពីគ្រូ ដើម្បីផ្ញើសំណើតភ្ជាប់។"},
+  "참여하기":{"ko":"참여하기","en":"Join","vi":"Tham gia","es":"Unirse","fr":"Rejoindre","de":"Beitreten","ne":"सामेल हुनुहोस्","km":"ចូលរួម"},
+  "참여":{"ko":"참여","en":"Join","vi":"Tham gia","es":"Unirse","fr":"Rejoindre","de":"Beitreten","ne":"सामेल हुनुहोस्","km":"ចូលរួម"},
+  "🇰🇷 KIIP 사회통합프로그램":{"ko":"🇰🇷 KIIP 사회통합프로그램","en":"🇰🇷 KIIP Social Integration Program","vi":"🇰🇷 KIIP – Chương trình Hội nhập xã hội","es":"🇰🇷 KIIP Programa de Integración Social","fr":"🇰🇷 KIIP Programme d'intégration sociale","de":"🇰🇷 KIIP Sozialintegrationsprogramm","ne":"🇰🇷 KIIP सामाजिक एकीकरण कार्यक्रम","km":"🇰🇷 KIIP កម្មវិធីសមាហរណកម្មសង្គម"},
+  "🔓 완주 안 해도 언제든 도전할 수 있어요!":{"ko":"🔓 완주 안 해도 언제든 도전할 수 있어요!","en":"🔓 You can take it anytime, even without finishing!","vi":"🔓 Không cần học xong, bạn có thể thử sức bất cứ lúc nào!","es":"🔓 ¡Puedes intentarlo en cualquier momento, aunque no hayas terminado!","fr":"🔓 Vous pouvez vous lancer à tout moment, même sans avoir terminé !","de":"🔓 Du kannst jederzeit antreten, auch ohne Abschluss des Kurses!","ne":"🔓 पूरा नगरे पनि जुनसुकै बेला प्रयास गर्न सकिन्छ!","km":"🔓 មិនបាច់រៀនចប់ក៏អាចសាកល្បងបានគ្រប់ពេល!"},
+  "단원별 시험(1~50과)과 모의종합평가로 사회통합프로그램을 준비해요. 모의종합평가는 지금까지 배운 범위 안에서 문제가 나와요.":{"ko":"단원별 시험(1~50과)과 모의종합평가로 사회통합프로그램을 준비해요. 모의종합평가는 지금까지 배운 범위 안에서 문제가 나와요.","en":"Prepare for the Social Integration Program with unit tests (Lessons 1–50) and a mock comprehensive assessment. The mock assessment only covers what you have studied so far.","vi":"Chuẩn bị cho Chương trình Hội nhập xã hội bằng bài kiểm tra từng bài (bài 1~50) và bài đánh giá tổng hợp thử. Bài đánh giá thử chỉ ra trong phạm vi bạn đã học.","es":"Prepárate para el Programa de Integración Social con exámenes por unidad (lecciones 1–50) y una evaluación integral de práctica. La evaluación de práctica solo incluye lo que has estudiado hasta ahora.","fr":"Préparez le programme d'intégration sociale avec des tests par unité (leçons 1–50) et une évaluation globale blanche. L'évaluation blanche porte uniquement sur ce que vous avez déjà étudié.","de":"Bereite dich mit Einheitstests (Lektionen 1–50) und einer simulierten Gesamtprüfung auf das Sozialintegrationsprogramm vor. Die Probeprüfung enthält nur Stoff, den du bereits gelernt hast.","ne":"एकाइ परीक्षा (पाठ १~५०) र नमुना समग्र मूल्याङ्कनबाट सामाजिक एकीकरण कार्यक्रमको तयारी गर्नुहोस्। नमुना मूल्याङ्कनमा अहिलेसम्म सिकेको दायराभित्रका प्रश्न मात्र आउँछन्।","km":"ត្រៀមខ្លួនសម្រាប់កម្មវិធីសមាហរណកម្មសង្គមដោយប្រើការប្រលងតាមមេរៀន (មេរៀនទី ១~៥០) និងការវាយតម្លៃសរុបសាកល្បង។ ការវាយតម្លៃសាកល្បងមានសំណួរតែក្នុងវិសាលភាពដែលអ្នកបានរៀនរហូតមកដល់ពេលនេះ។"},
+  "🇰🇷 KIIP 학습·응시하러 가기 →":{"ko":"🇰🇷 KIIP 학습·응시하러 가기 →","en":"🇰🇷 Go to KIIP study & test →","vi":"🇰🇷 Đến phần học & thi KIIP →","es":"🇰🇷 Ir a estudiar y examinarse de KIIP →","fr":"🇰🇷 Aller étudier et passer le KIIP →","de":"🇰🇷 Zum KIIP-Lernen und -Test →","ne":"🇰🇷 KIIP अध्ययन र परीक्षामा जानुहोस् →","km":"🇰🇷 ទៅរៀន និងប្រលង KIIP →"},
+  "🇰🇷 KIIP 응시하러 가기 →":{"ko":"🇰🇷 KIIP 응시하러 가기 →","en":"🇰🇷 Go to KIIP test →","vi":"🇰🇷 Đến phần thi KIIP →","es":"🇰🇷 Ir al examen KIIP →","fr":"🇰🇷 Aller passer le KIIP →","de":"🇰🇷 Zum KIIP-Test →","ne":"🇰🇷 KIIP परीक्षामा जानुहोस् →","km":"🇰🇷 ទៅប្រលង KIIP →"},
+  "🇰🇷🔓 KIIP: 완주 안 해도 언제든 도전할 수 있어요!":{"ko":"🇰🇷🔓 KIIP: 완주 안 해도 언제든 도전할 수 있어요!","en":"🇰🇷🔓 KIIP: You can take it anytime, even without finishing!","vi":"🇰🇷🔓 KIIP: Không cần học xong, bạn có thể thử sức bất cứ lúc nào!","es":"🇰🇷🔓 KIIP: ¡Puedes intentarlo en cualquier momento, aunque no hayas terminado!","fr":"🇰🇷🔓 KIIP : vous pouvez vous lancer à tout moment, même sans avoir terminé !","de":"🇰🇷🔓 KIIP: Du kannst jederzeit antreten, auch ohne Abschluss des Kurses!","ne":"🇰🇷🔓 KIIP: पूरा नगरे पनि जुनसुकै बेला प्रयास गर्न सकिन्छ!","km":"🇰🇷🔓 KIIP៖ មិនបាច់រៀនចប់ក៏អាចសាកល្បងបានគ្រប់ពេល!"},
+  "🏆 TOPIK 인증":{"ko":"🏆 TOPIK 인증","en":"🏆 TOPIK Certification","vi":"🏆 Xác nhận TOPIK","es":"🏆 Certificación TOPIK","fr":"🏆 Certification TOPIK","de":"🏆 TOPIK-Zertifizierung","ne":"🏆 TOPIK प्रमाणीकरण","km":"🏆 ការបញ្ជាក់ TOPIK"},
+  "TOPIK 성적표를 제출하면 학습 이력에 등록됩니다.":{"ko":"TOPIK 성적표를 제출하면 학습 이력에 등록됩니다.","en":"Submit your TOPIK score report to add it to your learning record.","vi":"Nộp bảng điểm TOPIK để được ghi vào lịch sử học tập.","es":"Si envías tu certificado de notas TOPIK, se registrará en tu historial de estudio.","fr":"Si vous soumettez votre relevé de notes TOPIK, il sera ajouté à votre historique d'étude.","de":"Wenn du dein TOPIK-Zeugnis einreichst, wird es in deinem Lernverlauf eingetragen.","ne":"TOPIK को अङ्कपत्र पेश गर्नुभयो भने सिकाइ इतिहासमा दर्ता हुन्छ।","km":"ប្រសិនបើអ្នកដាក់លិខិតពិន្ទុ TOPIK វានឹងត្រូវបានកត់ត្រាក្នុងប្រវត្តិសិក្សារបស់អ្នក។"},
+  "관리자 확인 후 인증 배지가 발급됩니다.":{"ko":"관리자 확인 후 인증 배지가 발급됩니다.","en":"After an administrator checks it, a certification badge will be issued.","vi":"Sau khi quản trị viên xác nhận, huy hiệu xác nhận sẽ được cấp.","es":"Tras la verificación de un administrador, se emitirá una insignia de certificación.","fr":"Après vérification par un administrateur, un badge de certification sera délivré.","de":"Nach Prüfung durch einen Administrator wird ein Zertifizierungsabzeichen vergeben.","ne":"प्रशासकले जाँच गरेपछि प्रमाणीकरण ब्याज दिइन्छ।","km":"បន្ទាប់ពីអ្នកគ្រប់គ្រងពិនិត្យរួច នឹងមានផ្តល់និមិត្តសញ្ញាបញ្ជាក់។"},
+  "🏆 TOPIK 성적 제출하기 →":{"ko":"🏆 TOPIK 성적 제출하기 →","en":"🏆 Submit TOPIK score →","vi":"🏆 Nộp điểm TOPIK →","es":"🏆 Enviar nota TOPIK →","fr":"🏆 Soumettre la note TOPIK →","de":"🏆 TOPIK-Ergebnis einreichen →","ne":"🏆 TOPIK अङ्क पेश गर्नुहोस् →","km":"🏆 ដាក់ពិន្ទុ TOPIK →"},
+  "👩‍🏫 교수자 화면으로 돌아가기":{"ko":"👩‍🏫 교수자 화면으로 돌아가기","en":"👩‍🏫 Back to instructor view","vi":"👩‍🏫 Quay lại màn hình giáo viên","es":"👩‍🏫 Volver a la vista del instructor","fr":"👩‍🏫 Retour à la vue enseignant","de":"👩‍🏫 Zurück zur Lehrkraft-Ansicht","ne":"👩‍🏫 शिक्षक स्क्रिनमा फर्कनुहोस्","km":"👩‍🏫 ត្រឡប់ទៅអេក្រង់គ្រូ"},
+  "님! 👋":{"ko":"님! 👋","en":"! 👋","vi":"! 👋","es":"! 👋","fr":" ! 👋","de":"! 👋","ne":"! 👋","km":"! 👋"},
+  "📍 현재 위치:":{"ko":"📍 현재 위치:","en":"📍 Current position:","vi":"📍 Vị trí hiện tại:","es":"📍 Posición actual:","fr":"📍 Position actuelle :","de":"📍 Aktuelle Position:","ne":"📍 हालको स्थान:","km":"📍 ទីតាំងបច្ចុប្បន្ន៖"},
+  "✅ 서술어 단원 통과:":{"ko":"✅ 서술어 단원 통과:","en":"✅ Predicate units passed:","vi":"✅ Số bài vị ngữ đã đạt:","es":"✅ Unidades de predicados aprobadas:","fr":"✅ Unités de prédicats validées :","de":"✅ Prädikat-Einheiten bestanden:","ne":"✅ उत्तीर्ण क्रियापद एकाइ:","km":"✅ មេរៀនកិរិយាសព្ទដែលបានជាប់៖"},
+  "계속 학습하기 →":{"ko":"계속 학습하기 →","en":"Keep studying →","vi":"Tiếp tục học →","es":"Seguir estudiando →","fr":"Continuer d'étudier →","de":"Weiterlernen →","ne":"अध्ययन जारी राख्नुहोस् →","km":"បន្តរៀន →"},
+  "⏳ 교수자 승인 대기중":{"ko":"⏳ 교수자 승인 대기중","en":"⏳ Waiting for instructor approval","vi":"⏳ Đang chờ giáo viên phê duyệt","es":"⏳ Esperando la aprobación del instructor","fr":"⏳ En attente de l'approbation de l'enseignant","de":"⏳ Wartet auf Freigabe durch die Lehrkraft","ne":"⏳ शिक्षकको स्वीकृतिको प्रतीक्षामा","km":"⏳ កំពុងរង់ចាំការអនុម័តពីគ្រូ"},
+  "초급 커리큘럼 진행 시 표시됩니다":{"ko":"초급 커리큘럼 진행 시 표시됩니다","en":"Shown while you follow the beginner curriculum","vi":"Hiển thị khi bạn học chương trình sơ cấp","es":"Se muestra al avanzar en el currículo de principiante","fr":"S'affiche lorsque vous suivez le cursus débutant","de":"Wird angezeigt, sobald du den Anfängerlehrplan durchläufst","ne":"सुरुवाती पाठ्यक्रममा अघि बढ्दा देखिन्छ","km":"បង្ហាញនៅពេលអ្នករៀនកម្មវិធីសិក្សាកម្រិតដំបូង"},
+  "⚙️ 채점 결과 보기 방식":{"ko":"⚙️ 채점 결과 보기 방식","en":"⚙️ How to view grading results","vi":"⚙️ Cách xem kết quả chấm điểm","es":"⚙️ Cómo ver los resultados de la corrección","fr":"⚙️ Mode d'affichage des résultats de correction","de":"⚙️ Darstellung der Bewertungsergebnisse","ne":"⚙️ मूल्याङ्कन नतिजा हेर्ने तरिका","km":"⚙️ របៀបមើលលទ្ធផលពិន្ទុ"},
+  "표현어휘 훈련처럼 직접 답을 쓰는 훈련에서, 채점 결과를 어떻게 볼지 골라요.":{"ko":"표현어휘 훈련처럼 직접 답을 쓰는 훈련에서, 채점 결과를 어떻게 볼지 골라요.","en":"Choose how to see grading results in exercises where you write answers yourself, like expression-vocabulary training.","vi":"Chọn cách xem kết quả chấm ở các bài luyện tự viết đáp án, như luyện từ vựng biểu đạt.","es":"Elige cómo ver los resultados en los ejercicios en los que escribes la respuesta, como el entrenamiento de expresiones y vocabulario.","fr":"Choisissez comment voir les résultats dans les exercices où vous écrivez vous-même la réponse, comme l'entraînement expression-vocabulaire.","de":"Wähle, wie du die Ergebnisse bei Übungen mit selbst geschriebenen Antworten siehst, z. B. beim Ausdrucks- und Wortschatztraining.","ne":"अभिव्यक्ति–शब्दावली अभ्यास जस्तै आफैँ उत्तर लेख्ने अभ्यासमा नतिजा कसरी हेर्ने भनेर छान्नुहोस्।","km":"ជ្រើសរើសរបៀបមើលលទ្ធផលក្នុងលំហាត់ដែលអ្នកសរសេរចម្លើយខ្លួនឯង ដូចជាលំហាត់ពាក្យ និងកន្សោម។"},
+  "정답까지 한 번에 보기":{"ko":"정답까지 한 번에 보기","en":"See everything including the answer at once","vi":"Xem tất cả, kể cả đáp án, cùng lúc","es":"Ver todo, incluida la respuesta, de una vez","fr":"Tout voir d'un coup, réponse comprise","de":"Alles inklusive Lösung auf einmal sehen","ne":"उत्तरसहित सबै एकैचोटि हेर्ने","km":"មើលទាំងអស់រួមទាំងចម្លើយក្នុងពេលតែមួយ"},
+  "판정·설명·정답을 한 번에 모두 보여줘요 (기본값)":{"ko":"판정·설명·정답을 한 번에 모두 보여줘요 (기본값)","en":"Shows the verdict, explanation and answer all at once (default)","vi":"Hiển thị nhận xét, giải thích và đáp án cùng lúc (mặc định)","es":"Muestra el veredicto, la explicación y la respuesta a la vez (predeterminado)","fr":"Affiche le verdict, l'explication et la réponse en une fois (par défaut)","de":"Zeigt Bewertung, Erklärung und Lösung auf einmal (Standard)","ne":"नतिजा, व्याख्या र उत्तर सबै एकैचोटि देखाउँछ (डिफल्ट)","km":"បង្ហាញលទ្ធផល ការពន្យល់ និងចម្លើយទាំងអស់ក្នុងពេលតែមួយ (លំនាំដើម)"},
+  "힌트 먼저 보기":{"ko":"힌트 먼저 보기","en":"See the hint first","vi":"Xem gợi ý trước","es":"Ver primero la pista","fr":"Voir d'abord l'indice","de":"Zuerst den Hinweis sehen","ne":"पहिले संकेत हेर्ने","km":"មើលតម្រុយជាមុន"},
+  "판정·설명만 먼저 보고, 버튼을 눌러야 정답이 나와요":{"ko":"판정·설명만 먼저 보고, 버튼을 눌러야 정답이 나와요","en":"See the verdict and explanation first; the answer appears when you press the button","vi":"Xem nhận xét và giải thích trước; nhấn nút mới hiện đáp án","es":"Primero ves el veredicto y la explicación; la respuesta aparece al pulsar el botón","fr":"Vous voyez d'abord le verdict et l'explication ; la réponse s'affiche en appuyant sur le bouton","de":"Zuerst nur Bewertung und Erklärung; die Lösung erscheint erst nach Tastendruck","ne":"पहिले नतिजा र व्याख्या मात्र देखिन्छ; बटन थिच्दा उत्तर देखिन्छ","km":"មើលលទ្ធផល និងការពន្យល់មុន ចុចប៊ូតុងទើបឃើញចម្លើយ"},
+  "커리큘럼 확인 중":{"ko":"커리큘럼 확인 중","en":"Checking the curriculum","vi":"Đang xem chương trình học","es":"Revisando el currículo","fr":"Consultation du cursus","de":"Lehrplan wird angesehen","ne":"पाठ्यक्रम हेर्दै","km":"កំពុងមើលកម្មវិធីសិក្សា"},
+  "학습 계획 설정 중":{"ko":"학습 계획 설정 중","en":"Setting up your study plan","vi":"Đang thiết lập kế hoạch học","es":"Configurando tu plan de estudio","fr":"Définition du plan d'étude","de":"Lernplan wird eingerichtet","ne":"सिकाइ योजना बनाउँदै","km":"កំពុងកំណត់ផែនការសិក្សា"},
+  "맛보기 진행 중":{"ko":"맛보기 진행 중","en":"Trying the preview","vi":"Đang học thử","es":"Probando la muestra","fr":"Aperçu en cours","de":"Schnupperlektion läuft","ne":"नमुना अभ्यास गर्दै","km":"កំពុងសាកល្បងមើលជាមុន"},
+  "발음 학습 중":{"ko":"발음 학습 중","en":"Studying pronunciation","vi":"Đang học phát âm","es":"Estudiando pronunciación","fr":"Étude de la prononciation","de":"Aussprache wird gelernt","ne":"उच्चारण सिक्दै","km":"កំពុងរៀនការបញ្ចេញសំឡេង"},
+  "발음 테스트 중":{"ko":"발음 테스트 중","en":"Taking the pronunciation test","vi":"Đang làm bài kiểm tra phát âm","es":"Haciendo la prueba de pronunciación","fr":"Test de prononciation en cours","de":"Aussprachetest läuft","ne":"उच्चारण परीक्षा दिँदै","km":"កំពុងធ្វើតេស្តការបញ្ចេញសំឡេង"},
+  "발음 결과 확인":{"ko":"발음 결과 확인","en":"Viewing pronunciation results","vi":"Xem kết quả phát âm","es":"Revisando resultados de pronunciación","fr":"Résultats de prononciation","de":"Aussprache-Ergebnis ansehen","ne":"उच्चारण नतिजा हेर्दै","km":"មើលលទ្ធផលការបញ្ចេញសំឡេង"},
+  "시제 {n}단원 학습 중":{"ko":"시제 {n}단원 학습 중","en":"Studying tense unit {n}","vi":"Đang học bài thì {n}","es":"Estudiando la unidad {n} de tiempos verbales","fr":"Étude de l'unité {n} sur les temps","de":"Zeitformen, Einheit {n}: wird gelernt","ne":"काल एकाइ {n} सिक्दै","km":"កំពុងរៀនមេរៀនកាលទី {n}"},
+  "시제 {n}단원":{"ko":"시제 {n}단원","en":"Tense unit {n}","vi":"Bài thì {n}","es":"Unidad {n} de tiempos verbales","fr":"Unité {n} sur les temps","de":"Zeitformen, Einheit {n}","ne":"काल एकाइ {n}","km":"មេរៀនកាលទី {n}"},
+  "시제 테스트 중":{"ko":"시제 테스트 중","en":"Taking the tense test","vi":"Đang làm bài kiểm tra thì","es":"Haciendo la prueba de tiempos verbales","fr":"Test sur les temps en cours","de":"Zeitformen-Test läuft","ne":"काल परीक्षा दिँदै","km":"កំពុងធ្វើតេស្តកាល"},
+  "시제 테스트":{"ko":"시제 테스트","en":"Tense test","vi":"Kiểm tra thì","es":"Prueba de tiempos verbales","fr":"Test sur les temps","de":"Zeitformen-Test","ne":"काल परीक्षा","km":"តេស្តកាល"},
+  "조사·대명사 학습 중":{"ko":"조사·대명사 학습 중","en":"Studying particles & pronouns","vi":"Đang học trợ từ·đại từ","es":"Estudiando partículas y pronombres","fr":"Étude des particules et pronoms","de":"Partikeln & Pronomen werden gelernt","ne":"कारक चिह्न र सर्वनाम सिक्दै","km":"កំពុងរៀនបុព្វបទ និងសព្វនាម"},
+  "조사·대명사 학습":{"ko":"조사·대명사 학습","en":"Particles & pronouns study","vi":"Học trợ từ·đại từ","es":"Estudio de partículas y pronombres","fr":"Étude des particules et pronoms","de":"Partikeln & Pronomen lernen","ne":"कारक चिह्न र सर्वनाम अध्ययन","km":"រៀនបុព្វបទ និងសព្វនាម"},
+  "조사 테스트 중":{"ko":"조사 테스트 중","en":"Taking the particle test","vi":"Đang làm bài kiểm tra trợ từ","es":"Haciendo la prueba de partículas","fr":"Test sur les particules en cours","de":"Partikel-Test läuft","ne":"कारक चिह्न परीक्षा दिँदै","km":"កំពុងធ្វើតេស្តបុព្វបទ"},
+  "조사 테스트":{"ko":"조사 테스트","en":"Particle test","vi":"Kiểm tra trợ từ","es":"Prueba de partículas","fr":"Test sur les particules","de":"Partikel-Test","ne":"कारक चिह्न परीक्षा","km":"តេស្តបុព្វបទ"},
+  "의문대명사 학습 중":{"ko":"의문대명사 학습 중","en":"Studying interrogative pronouns","vi":"Đang học đại từ nghi vấn","es":"Estudiando pronombres interrogativos","fr":"Étude des pronoms interrogatifs","de":"Fragepronomen werden gelernt","ne":"प्रश्नवाचक सर्वनाम सिक्दै","km":"កំពុងរៀនសព្វនាមសួរ"},
+  "의문대명사":{"ko":"의문대명사","en":"Interrogative pronouns","vi":"Đại từ nghi vấn","es":"Pronombres interrogativos","fr":"Pronoms interrogatifs","de":"Fragepronomen","ne":"प्रश्नवाचक सर्वनाम","km":"សព្វនាមសួរ"},
+  "문장구조 학습 중":{"ko":"문장구조 학습 중","en":"Studying sentence structure","vi":"Đang học cấu trúc câu","es":"Estudiando la estructura de la oración","fr":"Étude de la structure de phrase","de":"Satzbau wird gelernt","ne":"वाक्य संरचना सिक्दै","km":"កំពុងរៀនរចនាសម្ព័ន្ធប្រយោគ"},
+  "문장구조":{"ko":"문장구조","en":"Sentence structure","vi":"Cấu trúc câu","es":"Estructura de la oración","fr":"Structure de phrase","de":"Satzbau","ne":"वाक्य संरचना","km":"រចនាសម្ព័ន្ធប្រយោគ"},
+  "학습 완료 (자유 탭)":{"ko":"학습 완료 (자유 탭)","en":"Study complete (free tab)","vi":"Đã học xong (tab tự do)","es":"Estudio completado (pestaña libre)","fr":"Étude terminée (onglet libre)","de":"Lernen abgeschlossen (freier Tab)","ne":"अध्ययन सम्पन्न (स्वतन्त्र ट्याब)","km":"បានរៀនចប់ (ផ្ទាំងសេរី)"},
+  "학습 완료":{"ko":"학습 완료","en":"Study complete","vi":"Đã học xong","es":"Estudio completado","fr":"Étude terminée","de":"Lernen abgeschlossen","ne":"अध्ययन सम्पन्न","km":"បានរៀនចប់"},
+  "자유 탭":{"ko":"자유 탭","en":"Free tab","vi":"Tab tự do","es":"Pestaña libre","fr":"Onglet libre","de":"Freier Tab","ne":"स्वतन्त्र ट्याब","km":"ផ្ទាំងសេរី"},
+  "서술어 {n}단원 학습 중":{"ko":"서술어 {n}단원 학습 중","en":"Studying predicate unit {n}","vi":"Đang học bài vị ngữ {n}","es":"Estudiando la unidad {n} de predicados","fr":"Étude de l'unité {n} des prédicats","de":"Prädikat-Einheit {n} wird gelernt","ne":"क्रियापद एकाइ {n} सिक्दै","km":"កំពុងរៀនមេរៀនកិរិយាសព្ទទី {n}"},
+  "서술어 {n}단원":{"ko":"서술어 {n}단원","en":"Predicate unit {n}","vi":"Bài vị ngữ {n}","es":"Unidad {n} de predicados","fr":"Unité {n} des prédicats","de":"Prädikat-Einheit {n}","ne":"क्रियापद एकाइ {n}","km":"មេរៀនកិរិយាសព្ទទី {n}"},
+  "{x} 진행 중":{"ko":"{x} 진행 중","en":"{x} in progress","vi":"Đang tiến hành: {x}","es":"{x} en curso","fr":"{x} en cours","de":"{x} läuft","ne":"{x} चलिरहेको","km":"{x} កំពុងដំណើរការ"},
+  "아직 시작 전":{"ko":"아직 시작 전","en":"Not started yet","vi":"Chưa bắt đầu","es":"Aún sin empezar","fr":"Pas encore commencé","de":"Noch nicht begonnen","ne":"अझै सुरु भएको छैन","km":"មិនទាន់ចាប់ផ្តើម"},
+  "시작 전":{"ko":"시작 전","en":"Not started","vi":"Chưa bắt đầu","es":"Sin empezar","fr":"Non commencé","de":"Nicht begonnen","ne":"सुरु हुनुअघि","km":"មិនទាន់ចាប់ផ្តើម"},
+  "{x} 학습 중":{"ko":"{x} 학습 중","en":"Studying {x}","vi":"Đang học {x}","es":"Estudiando {x}","fr":"Étude : {x}","de":"{x} wird gelernt","ne":"{x} सिक्दै","km":"កំពុងរៀន {x}"},
+  "서술어 {n}/25":{"ko":"서술어 {n}/25","en":"Predicates {n}/25","vi":"Vị ngữ {n}/25","es":"Predicados {n}/25","fr":"Prédicats {n}/25","de":"Prädikate {n}/25","ne":"क्रियापद {n}/25","km":"កិរិយាសព្ទ {n}/25"},
+  "✅ 과제 모두 완료!":{"ko":"✅ 과제 모두 완료!","en":"✅ All assignments done!","vi":"✅ Đã hoàn thành tất cả bài tập!","es":"✅ ¡Todas las tareas completadas!","fr":"✅ Tous les devoirs sont terminés !","de":"✅ Alle Aufgaben erledigt!","ne":"✅ सबै गृहकार्य पूरा!","km":"✅ បានបញ្ចប់កិច្ចការទាំងអស់!"},
+  "📋 할 과제 {n}개":{"ko":"📋 할 과제 {n}개","en":"📋 {n} assignment(s) to do","vi":"📋 Còn {n} bài tập","es":"📋 {n} tarea(s) pendiente(s)","fr":"📋 {n} devoir(s) à faire","de":"📋 {n} Aufgabe(n) offen","ne":"📋 गर्न बाँकी गृहकार्य {n} वटा","km":"📋 កិច្ចការត្រូវធ្វើ {n}"},
+  "과제 {n}개를 모두 끝냈어요 👏":{"ko":"과제 {n}개를 모두 끝냈어요 👏","en":"You finished all {n} assignment(s) 👏","vi":"Bạn đã hoàn thành cả {n} bài tập 👏","es":"Has terminado las {n} tarea(s) 👏","fr":"Vous avez terminé les {n} devoir(s) 👏","de":"Du hast alle {n} Aufgabe(n) erledigt 👏","ne":"तपाईंले {n} वटै गृहकार्य पूरा गर्नुभयो 👏","km":"អ្នកបានបញ្ចប់កិច្ចការទាំង {n} ហើយ 👏"},
+  "{t} 외 {n}개":{"ko":"{t} 외 {n}개","en":"{t} and {n} more","vi":"{t} và {n} bài khác","es":"{t} y {n} más","fr":"{t} et {n} autre(s)","de":"{t} und {n} weitere","ne":"{t} र अरू {n} वटा","km":"{t} និង {n} ផ្សេងទៀត"},
+  "학습자":{"ko":"학습자","en":"Learner","vi":"Học viên","es":"Estudiante","fr":"Apprenant","de":"Lernende/r","ne":"विद्यार्थी","km":"អ្នករៀន"},
+  "🌸 초급":{"ko":"🌸 초급","en":"🌸 Beginner","vi":"🌸 Sơ cấp","es":"🌸 Principiante","fr":"🌸 Débutant","de":"🌸 Anfänger","ne":"🌸 सुरुवाती","km":"🌸 កម្រិតដំបូង"},
+  "🌱 중급":{"ko":"🌱 중급","en":"🌱 Intermediate","vi":"🌱 Trung cấp","es":"🌱 Intermedio","fr":"🌱 Intermédiaire","de":"🌱 Mittelstufe","ne":"🌱 मध्यम","km":"🌱 កម្រិតមធ្យម"},
+  "🔥 고급":{"ko":"🔥 고급","en":"🔥 Advanced","vi":"🔥 Cao cấp","es":"🔥 Avanzado","fr":"🔥 Avancé","de":"🔥 Fortgeschritten","ne":"🔥 उन्नत","km":"🔥 កម្រិតខ្ពស់"},
+  "올바른 코드를 입력해 주세요":{"ko":"올바른 코드를 입력해 주세요","en":"Please enter a valid code","vi":"Vui lòng nhập mã hợp lệ","es":"Introduce un código válido","fr":"Veuillez saisir un code valide","de":"Bitte gib einen gültigen Code ein","ne":"कृपया सही कोड हाल्नुहोस्","km":"សូមបញ្ចូលកូដឲ្យត្រឹមត្រូវ"},
+  "예: DXC6QX":{"ko":"예: DXC6QX","en":"e.g. DXC6QX","vi":"VD: DXC6QX","es":"Ej.: DXC6QX","fr":"Ex. : DXC6QX","de":"z. B. DXC6QX","ne":"उदा: DXC6QX","km":"ឧ. DXC6QX"},
+  "6자리 코드":{"ko":"6자리 코드","en":"6-character code","vi":"Mã 6 ký tự","es":"Código de 6 caracteres","fr":"Code à 6 caractères","de":"6-stelliger Code","ne":"६ अक्षरको कोड","km":"កូដ ៦ តួអក្សរ"},
+  "학습 중":{"ko":"학습 중","en":"Studying","vi":"Đang học","es":"Estudiando","fr":"En cours d'étude","de":"Lernt","ne":"सिक्दै","km":"កំពុងរៀន"},
+  "D-Day 리셋":{"ko":"D-Day 리셋","en":"D-Day reset","vi":"Đặt lại D-Day","es":"Reiniciar D-Day","fr":"Réinitialiser le D-Day","de":"D-Day zurücksetzen","ne":"D-Day रिसेट","km":"កំណត់ D-Day ឡើងវិញ"},
+  "쉰 날이 있어도 괜찮아요!":{"ko":"쉰 날이 있어도 괜찮아요!","en":"It's okay to take days off!","vi":"Nghỉ vài ngày cũng không sao!","es":"¡No pasa nada si descansas algunos días!","fr":"Ce n'est pas grave d'avoir fait une pause !","de":"Es ist okay, Pausen zu machen!","ne":"केही दिन छुट्टी भए पनि ठीक छ!","km":"សម្រាកខ្លះក៏មិនអីដែរ!"},
+  "학습 진도는 그대로 유지되고":{"ko":"학습 진도는 그대로 유지되고","en":"Your progress stays as it is,","vi":"Tiến độ học vẫn được giữ nguyên,","es":"Tu progreso se mantiene,","fr":"Votre progression est conservée,","de":"dein Lernfortschritt bleibt erhalten,","ne":"तपाईंको सिकाइ प्रगति जस्ताको तस्तै रहन्छ,","km":"ដំណើរការសិក្សារបស់អ្នកនៅដដែល"},
+  "목표일만 오늘 기준으로 새로 계산할게요.":{"ko":"목표일만 오늘 기준으로 새로 계산할게요.","en":"and only the goal date is recalculated from today.","vi":"chỉ ngày mục tiêu được tính lại từ hôm nay.","es":"y solo se recalcula la fecha objetivo a partir de hoy.","fr":"et seule la date d'objectif est recalculée à partir d'aujourd'hui.","de":"und nur das Zieldatum wird ab heute neu berechnet.","ne":"र लक्ष्य मिति मात्र आजदेखि फेरि गणना गरिन्छ।","km":"ហើយគ្រាន់តែគណនាថ្ងៃគោលដៅឡើងវិញចាប់ពីថ្ងៃនេះ។"},
+  "주 몇 회":{"ko":"주 몇 회","en":"Days per week","vi":"Số ngày mỗi tuần","es":"Días por semana","fr":"Jours par semaine","de":"Tage pro Woche","ne":"हप्तामा कति दिन","km":"ប៉ុន្មានថ្ងៃក្នុងមួយសប្តាហ៍"},
+  "하루 몇 분":{"ko":"하루 몇 분","en":"Minutes per day","vi":"Số phút mỗi ngày","es":"Minutos por día","fr":"Minutes par jour","de":"Minuten pro Tag","ne":"दिनमा कति मिनेट","km":"ប៉ុន្មាននាទីក្នុងមួយថ្ងៃ"},
+  "새 목표일:":{"ko":"새 목표일:","en":"New goal date:","vi":"Ngày mục tiêu mới:","es":"Nueva fecha objetivo:","fr":"Nouvelle date d'objectif :","de":"Neues Zieldatum:","ne":"नयाँ लक्ष्य मिति:","km":"ថ្ងៃគោលដៅថ្មី៖"},
+  "취소":{"ko":"취소","en":"Cancel","vi":"Hủy","es":"Cancelar","fr":"Annuler","de":"Abbrechen","ne":"रद्द गर्नुहोस्","km":"បោះបង់"},
+  "확정!":{"ko":"확정!","en":"Confirm!","vi":"Xác nhận!","es":"¡Confirmar!","fr":"Confirmer !","de":"Bestätigen!","ne":"पक्का गर्नुहोस्!","km":"បញ្ជាក់!"},
+  "쓰기":{"ko":"쓰기","en":"Writing","vi":"Viết","es":"Escritura","fr":"Écriture","de":"Schreiben","ne":"लेखन","km":"ការសរសេរ"},
+  "TOPIK {lv} 모의고사":{"ko":"TOPIK {lv} 모의고사","en":"TOPIK {lv} Mock Test","vi":"Thi thử TOPIK {lv}","es":"Simulacro TOPIK {lv}","fr":"TOPIK {lv} blanc","de":"TOPIK-{lv}-Probeprüfung","ne":"TOPIK {lv} नमुना परीक्षा","km":"ការប្រលងសាកល្បង TOPIK {lv}"},
+  "{n}회":{"ko":"{n}회","en":"Round {n}","vi":"Lần {n}","es":"N.º {n}","fr":"N° {n}","de":"Nr. {n}","ne":"{n} पटक","km":"លើកទី {n}"},
+  "📝 {t} 자격 확인 중...":{"ko":"📝 {t} 자격 확인 중...","en":"📝 Checking eligibility for {t}...","vi":"📝 Đang kiểm tra điều kiện dự thi {t}...","es":"📝 Comprobando requisitos para {t}...","fr":"📝 Vérification de l'éligibilité pour {t}...","de":"📝 Teilnahmeberechtigung für {t} wird geprüft...","ne":"📝 {t} का लागि योग्यता जाँच गर्दै...","km":"📝 កំពុងពិនិត្យលក្ខខណ្ឌសម្រាប់ {t}..."},
+  "📝🎉 {t} 응시 자격 획득!":{"ko":"📝🎉 {t} 응시 자격 획득!","en":"📝🎉 You can now take {t}!","vi":"📝🎉 Bạn đã đủ điều kiện dự thi {t}!","es":"📝🎉 ¡Ya puedes presentarte a {t}!","fr":"📝🎉 Vous pouvez désormais passer {t} !","de":"📝🎉 Du kannst jetzt an {t} teilnehmen!","ne":"📝🎉 अब तपाईं {t} दिन सक्नुहुन्छ!","km":"📝🎉 អ្នកអាចប្រលង {t} បានហើយ!"},
+  "💻 전 세계 TOPIK이 컴퓨터 시험(IBT)으로 바뀌는 중이에요 — 한글친구로 미리 익숙해져요":{"ko":"💻 전 세계 TOPIK이 컴퓨터 시험(IBT)으로 바뀌는 중이에요 — 한글친구로 미리 익숙해져요","en":"💻 TOPIK worldwide is moving to computer-based testing (IBT) — get used to it early with Hangeul Chingu","vi":"💻 TOPIK trên toàn thế giới đang chuyển sang thi trên máy tính (IBT) — hãy làm quen trước cùng Hangeul Chingu","es":"💻 El TOPIK en todo el mundo está pasando a examen por ordenador (IBT): familiarízate con Hangeul Chingu","fr":"💻 Le TOPIK passe partout à l'examen sur ordinateur (IBT) — habituez-vous dès maintenant avec Hangeul Chingu","de":"💻 Das TOPIK wird weltweit auf computerbasierte Prüfungen (IBT) umgestellt – gewöhne dich mit Hangeul Chingu schon jetzt daran","ne":"💻 विश्वभर TOPIK कम्प्युटर परीक्षा (IBT) मा परिवर्तन हुँदैछ — हान्गुल चिङ्गुसँग अहिले नै बानी पारौँ","km":"💻 TOPIK ទូទាំងពិភពលោកកំពុងប្តូរទៅប្រលងលើកុំព្យូទ័រ (IBT) — ធ្លាប់ជាមុនជាមួយ Hangeul Chingu"},
+  "자격 확인 중...":{"ko":"자격 확인 중...","en":"Checking eligibility...","vi":"Đang kiểm tra điều kiện...","es":"Comprobando requisitos...","fr":"Vérification de l'éligibilité...","de":"Berechtigung wird geprüft...","ne":"योग्यता जाँच गर्दै...","km":"កំពុងពិនិត្យលក្ខខណ្ឌ..."},
+  "🎉 25단원을 모두 완주해서 모의고사 응시 자격을 얻었어요!":{"ko":"🎉 25단원을 모두 완주해서 모의고사 응시 자격을 얻었어요!","en":"🎉 You completed all 25 units and earned eligibility for the mock test!","vi":"🎉 Bạn đã hoàn thành cả 25 bài và đủ điều kiện thi thử!","es":"🎉 ¡Completaste las 25 unidades y ya puedes hacer el simulacro!","fr":"🎉 Vous avez terminé les 25 unités et pouvez passer l'examen blanc !","de":"🎉 Du hast alle 25 Einheiten abgeschlossen und darfst die Probeprüfung machen!","ne":"🎉 २५ वटै एकाइ पूरा गरेर नमुना परीक्षा दिने योग्यता पाउनुभयो!","km":"🎉 អ្នកបានបញ្ចប់មេរៀនទាំង ២៥ ហើយ មានសិទ្ធិប្រលងសាកល្បង!"},
+  "🎉 중급 모듈을 모두 완주해서 모의고사 응시 자격을 얻었어요!":{"ko":"🎉 중급 모듈을 모두 완주해서 모의고사 응시 자격을 얻었어요!","en":"🎉 You completed all intermediate modules and earned eligibility for the mock test!","vi":"🎉 Bạn đã hoàn thành tất cả mô-đun trung cấp và đủ điều kiện thi thử!","es":"🎉 ¡Completaste todos los módulos intermedios y ya puedes hacer el simulacro!","fr":"🎉 Vous avez terminé tous les modules intermédiaires et pouvez passer l'examen blanc !","de":"🎉 Du hast alle Module der Mittelstufe abgeschlossen und darfst die Probeprüfung machen!","ne":"🎉 सबै मध्यम मोड्युल पूरा गरेर नमुना परीक्षा दिने योग्यता पाउनुभयो!","km":"🎉 អ្នកបានបញ្ចប់ម៉ូឌុលកម្រិតមធ្យមទាំងអស់ ហើយមានសិទ្ធិប្រលងសាកល្បង!"},
+  "서술어 25단원을 모두 마치면 모의고사에 도전할 수 있어요.":{"ko":"서술어 25단원을 모두 마치면 모의고사에 도전할 수 있어요.","en":"Finish all 25 predicate units to take the mock test.","vi":"Hoàn thành cả 25 bài vị ngữ để thi thử.","es":"Termina las 25 unidades de predicados para hacer el simulacro.","fr":"Terminez les 25 unités de prédicats pour passer l'examen blanc.","de":"Schließe alle 25 Prädikat-Einheiten ab, um die Probeprüfung zu machen.","ne":"२५ वटै क्रियापद एकाइ सकेपछि नमुना परीक्षा दिन सकिन्छ।","km":"បញ្ចប់មេរៀនកិរិយាសព្ទទាំង ២៥ ដើម្បីប្រលងសាកល្បងបាន។"},
+  "중급 모듈 5개를 모두 마치면 모의고사에 도전할 수 있어요.":{"ko":"중급 모듈 5개를 모두 마치면 모의고사에 도전할 수 있어요.","en":"Finish all 5 intermediate modules to take the mock test.","vi":"Hoàn thành cả 5 mô-đun trung cấp để thi thử.","es":"Termina los 5 módulos intermedios para hacer el simulacro.","fr":"Terminez les 5 modules intermédiaires pour passer l'examen blanc.","de":"Schließe alle 5 Mittelstufe-Module ab, um die Probeprüfung zu machen.","ne":"५ वटै मध्यम मोड्युल सकेपछि नमुना परीक्षा दिन सकिन्छ।","km":"បញ្ចប់ម៉ូឌុលកម្រិតមធ្យមទាំង ៥ ដើម្បីប្រលងសាកល្បងបាន។"},
+  "{n}단원만 더 하면 열려요! 🔓":{"ko":"{n}단원만 더 하면 열려요! 🔓","en":"Just {n} more unit(s) to unlock! 🔓","vi":"Chỉ còn {n} bài nữa là mở! 🔓","es":"¡Solo {n} unidad(es) más para desbloquear! 🔓","fr":"Plus que {n} unité(s) pour débloquer ! 🔓","de":"Nur noch {n} Einheit(en) bis zur Freischaltung! 🔓","ne":"खुल्न अझै {n} एकाइ बाँकी! 🔓","km":"នៅសល់ {n} មេរៀនទៀតនឹងបើក! 🔓"},
+  "{n}개 모듈만 더 하면 열려요! 🔓":{"ko":"{n}개 모듈만 더 하면 열려요! 🔓","en":"Just {n} more module(s) to unlock! 🔓","vi":"Chỉ còn {n} mô-đun nữa là mở! 🔓","es":"¡Solo {n} módulo(s) más para desbloquear! 🔓","fr":"Plus que {n} module(s) pour débloquer ! 🔓","de":"Nur noch {n} Modul(e) bis zur Freischaltung! 🔓","ne":"खुल्न अझै {n} मोड्युल बाँकी! 🔓","km":"នៅសល់ {n} ម៉ូឌុលទៀតនឹងបើក! 🔓"},
+  "{n}단원만 더 하면 응시 가능!":{"ko":"{n}단원만 더 하면 응시 가능!","en":"Just {n} more unit(s) to be eligible!","vi":"Chỉ còn {n} bài nữa là đủ điều kiện thi!","es":"¡Solo {n} unidad(es) más para poder presentarte!","fr":"Plus que {n} unité(s) pour être éligible !","de":"Nur noch {n} Einheit(en) bis zur Teilnahme!","ne":"परीक्षा दिन अझै {n} एकाइ बाँकी!","km":"នៅសល់ {n} មេរៀនទៀតអាចប្រលងបាន!"},
+  "중급 모듈 {n}개만 더 하면 응시 가능!":{"ko":"중급 모듈 {n}개만 더 하면 응시 가능!","en":"Just {n} more intermediate module(s) to be eligible!","vi":"Chỉ còn {n} mô-đun trung cấp nữa là đủ điều kiện thi!","es":"¡Solo {n} módulo(s) intermedio(s) más para poder presentarte!","fr":"Plus que {n} module(s) intermédiaire(s) pour être éligible !","de":"Nur noch {n} Mittelstufe-Modul(e) bis zur Teilnahme!","ne":"परीक्षा दिन अझै {n} मध्यम मोड्युल बाँकी!","km":"នៅសល់ម៉ូឌុលកម្រិតមធ្យម {n} ទៀតអាចប្រលងបាន!"},
+  "부사어 1단원(시간)":{"ko":"부사어 1단원(시간)","en":"Adverbials 1 (time)"},
+  "부사어 2단원(원인)":{"ko":"부사어 2단원(원인)","en":"Adverbials 2 (cause)"},
+  "부사어 3단원(목적)":{"ko":"부사어 3단원(목적)","en":"Adverbials 3 (purpose)"},
+  "부사어 4단원(가정·조건)":{"ko":"부사어 4단원(가정·조건)","en":"Adverbials 4 (supposition·condition)"},
+  "부사어 5단원(필수조건)":{"ko":"부사어 5단원(필수조건)","en":"Adverbials 5 (required condition)"},
+  "부사어 6단원(양보)":{"ko":"부사어 6단원(양보)","en":"Adverbials 6 (concession)"},
+  "부사어 7단원(배경·상황)":{"ko":"부사어 7단원(배경·상황)","en":"Adverbials 7 (background·situation)"},
+  "빈도부사":{"ko":"빈도부사","en":"Frequency adverbs"},
+  "만/밖에":{"ko":"만/밖에","en":"만 / 밖에 (only)"},
+  "대략표현":{"ko":"대략표현","en":"Approximation expressions"},
+  "방식표현":{"ko":"방식표현","en":"Manner expressions"},
+  "감정동사":{"ko":"감정동사","en":"Emotion verbs"},
+  "상태변화":{"ko":"상태변화","en":"Change of state"},
+  "비교표현":{"ko":"비교표현","en":"Comparison expressions"},
 };
 
 // UI 번역 헬퍼: tx(key, langCode)
@@ -1052,6 +1171,13 @@ function getLang(lang) {
 // 사용: txUI("완료!", lang) → 선택 언어 자동 반환
 function txUI(ko, lang) {
   return tx(ko, lang?.code);
+}
+
+// ✅ V622: {자리표시} 치환을 지원하는 번역 도우미 — txv("{n}단원", "en", {n:3}). 표에 없는 문구는 원문(한국어) 그대로 반환.
+function txv(ko, code, vars) {
+  let s = tx(ko, code);
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+  return s;
 }
 
 // ════════════════════════════════════════════════════════
@@ -32994,15 +33120,11 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
         <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,.45)",zIndex:999,display:"flex",alignItems:"center",justifyContent:"center",padding:24}}>
           <div style={{background:"white",borderRadius:24,padding:"28px 24px",maxWidth:320,width:"100%",boxShadow:"0 8px 40px rgba(0,0,0,.18)",textAlign:"center"}}>
             <div style={{fontSize:36,marginBottom:8}}>🔄</div>
-            <div style={{fontSize:16,fontWeight:900,color:"#9C6FDE",marginBottom:6}}>D-Day 리셋</div>
-            <div style={{fontSize:13,color:"#666",marginBottom:20,lineHeight:1.7}}>
-              쉰 날이 있어도 괜찮아요!<br/>
-              학습 진도는 그대로 유지되고<br/>
-              목표일만 오늘 기준으로 새로 계산할게요.
-            </div>
+            <div style={{fontSize:16,fontWeight:900,color:"#9C6FDE",marginBottom:6}}>{txUI("D-Day 리셋", lang)}</div>
+            <div style={{fontSize:13,color:"#666",marginBottom:20,lineHeight:1.7}}>{txUI("쉰 날이 있어도 괜찮아요!", lang)}<br/>{txUI("학습 진도는 그대로 유지되고", lang)}<br/>{txUI("목표일만 오늘 기준으로 새로 계산할게요.", lang)}</div>
             <div style={{display:"flex",flexDirection:"column",gap:10,marginBottom:16}}>
               <div style={{display:"flex",alignItems:"center",gap:8}}>
-                <span style={{fontSize:12,color:"#aaa",width:80,textAlign:"right"}}>주 몇 회</span>
+                <span style={{fontSize:12,color:"#aaa",width:80,textAlign:"right"}}>{txUI("주 몇 회", lang)}</span>
                 <div style={{display:"flex",gap:6,flex:1,flexWrap:"wrap"}}>
                   {[1,2,3,4,5,6,7].map(d=>(
                     <button key={d} onClick={()=>setDaysPerWeek(d)}
@@ -33013,29 +33135,23 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
                 </div>
               </div>
               <div style={{display:"flex",alignItems:"center",gap:8}}>
-                <span style={{fontSize:12,color:"#aaa",width:80,textAlign:"right"}}>하루 몇 분</span>
+                <span style={{fontSize:12,color:"#aaa",width:80,textAlign:"right"}}>{txUI("하루 몇 분", lang)}</span>
                 <div style={{display:"flex",gap:6,flex:1,flexWrap:"wrap"}}>
                   {[15,20,30,45,60,90].map(m=>(
                     <button key={m} onClick={()=>setMinPerDay(m)}
                       style={{padding:"4px 10px",borderRadius:50,border:`2px solid ${minPerDay===m?"#9C6FDE":"#eee"}`,background:minPerDay===m?"#9C6FDE":"white",color:minPerDay===m?"white":"#aaa",fontWeight:800,fontSize:11,cursor:"pointer"}}>
-                      {m}분
-                    </button>
+                      {m}{minUnit(lang?.code)}</button>
                   ))}
                 </div>
               </div>
             </div>
-            <div style={{background:"#F3EEFF",borderRadius:12,padding:"10px",marginBottom:18,fontSize:13,fontWeight:800,color:"#9C6FDE"}}>
-              새 목표일: {formatDate(calcGoalDate(daysPerWeek, minPerDay, studyGoal))}
+            <div style={{background:"#F3EEFF",borderRadius:12,padding:"10px",marginBottom:18,fontSize:13,fontWeight:800,color:"#9C6FDE"}}>{txUI("새 목표일:", lang)}{" "}{fmtDateL(calcGoalDate(daysPerWeek, minPerDay, studyGoal), lang?.code)}
             </div>
             <div style={{display:"flex",gap:10}}>
               <button onClick={()=>setShowResetModal(false)}
-                style={{flex:1,background:"#f5f5f5",border:"none",borderRadius:50,padding:"12px 0",fontSize:14,fontWeight:700,color:"#aaa",cursor:"pointer"}}>
-                취소
-              </button>
+                style={{flex:1,background:"#f5f5f5",border:"none",borderRadius:50,padding:"12px 0",fontSize:14,fontWeight:700,color:"#aaa",cursor:"pointer"}}>{txUI("취소", lang)}</button>
               <button onClick={resetDDay}
-                style={{flex:1,background:"linear-gradient(135deg,#9C6FDE,#C084FC)",border:"none",borderRadius:50,padding:"12px 0",fontSize:14,fontWeight:900,color:"white",cursor:"pointer"}}>
-                확정!
-              </button>
+                style={{flex:1,background:"linear-gradient(135deg,#9C6FDE,#C084FC)",border:"none",borderRadius:50,padding:"12px 0",fontSize:14,fontWeight:900,color:"white",cursor:"pointer"}}>{txUI("확정!", lang)}</button>
             </div>
           </div>
         </div>
@@ -33043,7 +33159,7 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
 
       {/* 학습 진행 표시 바 */}
       <div style={{background:"white",padding:"8px 16px",borderBottom:"1px solid #f0eaff",display:"flex",alignItems:"center",gap:8,flexShrink:0}}>
-        <div style={{fontSize:11,color:"#9C6FDE",fontWeight:700}}>학습 중</div>
+        <div style={{fontSize:11,color:"#9C6FDE",fontWeight:700}}>{txUI("학습 중", lang)}</div>
         <div style={{flex:1,height:6,background:"#F3EEFF",borderRadius:10,overflow:"hidden"}}>
           <div style={{height:"100%",width:`${Math.min(turnCount*12,100)}%`,background:"linear-gradient(90deg,#9C6FDE,#C3B1E1)",borderRadius:10,transition:"width .4s"}}/>
         </div>
@@ -40560,30 +40676,35 @@ ${studentText}
 // TOPIK Ⅰ·Ⅱ 카드 코드를 공용 컴포넌트로 통합하는 리팩터링. V423에서 쓰기 버튼을 추가할 때
 // 3곳에 각각 수동으로 넣어야 했던 것처럼, 앞으로 뭔가 추가할 때마다 한 곳을 빠뜨리는 사고
 // (V405, V406 전례 있음)를 막기 위함. 겉보기 동작·스타일·문구는 기존과 100% 동일하게 유지.
-function TopikMypageCard({ levelLabel, examId, roundLabel="", checking, unlocked, progressCurrent, progressTotal, unlockedIntroFull, lockedIntroFull, lockedSuffixFull, lockedCompact, buttons, compact, setShowMyPage, setExamView }) {
+function TopikMypageCard({ levelLabel, examId, roundLabel="", checking, unlocked, progressCurrent, progressTotal, unlockedIntroFull, lockedIntroFull, lockedSuffixFull, lockedCompact, buttons, compact, setShowMyPage, setExamView, langCode }) {
   // ✅ V471: roundLabel(예:" 2회")로 같은 레벨의 여러 회차를 구분 표시. 기존 1회차 호출부는
   //   roundLabel을 안 넘기므로 빈 문자열 기본값이 적용돼 화면·동작 전부 기존과 동일(하위호환).
-  const title = `TOPIK ${levelLabel} 모의고사${roundLabel}`;
+  // ✅ V622: langCode(언어코드)를 받아 카드 안의 한국어 문구를 번역. 안 넘기면 한국어(기존과 동일).
+  const lc = langCode || "ko";
+  const rm = String(roundLabel).match(/(\d+)/);
+  const roundTxt = rm ? txv("{n}회", lc, { n: rm[1] }) : String(roundLabel).trim();
+  const title = txv("TOPIK {lv} 모의고사", lc, { lv: levelLabel }) + (roundTxt ? " " + roundTxt : "");
+  const compactPrefix = `TOPIK ${levelLabel}` + (rm && rm[1] !== "1" ? " " + roundTxt : "") + ": ";
   const diff = progressTotal - progressCurrent;
   if (compact) {
     return (
       <div style={{background:"#F3EEFF",borderRadius:12,padding:"12px 16px",marginBottom: levelLabel==="Ⅰ" ? 12 : 16}}>
         {checking ? (
-          <div style={{fontSize:11,color:"#aaa"}}>📝 {title} 자격 확인 중...</div>
+          <div style={{fontSize:11,color:"#aaa"}}>{txv("📝 {t} 자격 확인 중...", lc, { t: title })}</div>
         ) : unlocked ? (
           <>
-            <div style={{fontSize:12,color:"#7C3AED",fontWeight:700,marginBottom:8}}>📝🎉 {title} 응시 자격 획득!</div>
+            <div style={{fontSize:12,color:"#7C3AED",fontWeight:700,marginBottom:8}}>{txv("📝🎉 {t} 응시 자격 획득!", lc, { t: title })}</div>
             <div style={{display:"flex",gap:8}}>
               {buttons.map(b => (
                 <button key={b.section} onClick={()=>{ setShowMyPage(false); setExamView({examId, section:b.section}); }}
                   style={{flex:1,background:"linear-gradient(135deg,#9C6FDE,#7C3AED)",color:"white",border:"none",borderRadius:50,padding:"9px 0",fontSize:12,fontWeight:900,cursor:"pointer"}}>
-                  {b.icon} {b.label}
+                  {b.icon} {txv(b.label, lc)}
                 </button>
               ))}
             </div>
           </>
         ) : (
-          <div style={{fontSize:12,color:"#9C6FDE",fontWeight:700}}>📝🔓 {lockedCompact(diff)}</div>
+          <div style={{fontSize:12,color:"#9C6FDE",fontWeight:700}}>📝🔓 {compactPrefix}{lockedCompact(diff)}</div>
         )}
       </div>
     );
@@ -40595,24 +40716,24 @@ function TopikMypageCard({ levelLabel, examId, roundLabel="", checking, unlocked
           지필(PBT)에서 인터넷 기반 시험(IBT)으로 전환되는 흐름 속에서, 한글친구가 이미
           제공하는 컴퓨터 화면 응시 경험의 가치를 짧게 안내. 과도한 강조 방지를 위해
           한 줄로만 노출, 별도 닫기 버튼 없이 은은하게 유지 */}
-      <div style={{fontSize:10.5,color:"#aaa",marginBottom:10}}>💻 전 세계 TOPIK이 컴퓨터 시험(IBT)으로 바뀌는 중이에요 — 한글친구로 미리 익숙해져요</div>
+      <div style={{fontSize:10.5,color:"#aaa",marginBottom:10}}>{txv("💻 전 세계 TOPIK이 컴퓨터 시험(IBT)으로 바뀌는 중이에요 — 한글친구로 미리 익숙해져요", lc)}</div>
       {checking ? (
-        <div style={{fontSize:12,color:"#aaa",textAlign:"center",padding:"8px 0"}}>자격 확인 중...</div>
+        <div style={{fontSize:12,color:"#aaa",textAlign:"center",padding:"8px 0"}}>{txv("자격 확인 중...", lc)}</div>
       ) : unlocked ? (
         <>
-          <div style={{fontSize:12,color:"#555",lineHeight:1.8,marginBottom:12}}>🎉 {unlockedIntroFull} 모두 완주해서 모의고사 응시 자격을 얻었어요!</div>
+          <div style={{fontSize:12,color:"#555",lineHeight:1.8,marginBottom:12}}>{txv(`🎉 ${unlockedIntroFull} 모두 완주해서 모의고사 응시 자격을 얻었어요!`, lc)}</div>
           <div style={{display:"flex",gap:8}}>
             {buttons.map(b => (
               <button key={b.section} onClick={()=>{ setShowMyPage(false); setExamView({examId, section:b.section}); }}
                 style={{flex:1,background:"linear-gradient(135deg,#9C6FDE,#7C3AED)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:13,fontWeight:900,cursor:"pointer"}}>
-                {b.icon} {b.label}
+                {b.icon} {txv(b.label, lc)}
               </button>
             ))}
           </div>
         </>
       ) : (
         <div style={{fontSize:12,color:"#888",lineHeight:1.8,marginBottom:4}}>
-          {lockedIntroFull}<br/>
+          {txv(lockedIntroFull, lc)}<br/>
           <strong style={{color:"#9C6FDE"}}>{lockedSuffixFull(diff)}</strong>
           <div style={{background:"#f0f0f0",borderRadius:50,height:6,overflow:"hidden",marginTop:8}}>
             <div style={{width:`${Math.round((progressCurrent/progressTotal)*100)}%`,height:"100%",background:"linear-gradient(90deg,#9C6FDE,#C084FC)",borderRadius:50}}/>
@@ -40853,8 +40974,13 @@ const CURRICULUM80_STEP_LABELS = {
   unit_change:"상태변화", unit_compare:"비교표현", unit_number:"숫자", unit_neg:"부정법",
   unit_register:"격식체·구어체·문어체", unit_review:"기초문법 총정리",
 };
-function curriculum80PostLabel(step, suffix = " 학습 중") {
-  return CURRICULUM80_STEP_LABELS[step] ? CURRICULUM80_STEP_LABELS[step] + suffix : null;
+function curriculum80PostLabel(step, suffix = " 학습 중", lc) {
+  // ✅ V622: lc(언어코드)를 주면 단계 이름과 " 학습 중"을 번역해서 반환. 안 주면 기존과 동일(한국어).
+  const base = CURRICULUM80_STEP_LABELS[step];
+  if (!base) return null;
+  if (!lc) return base + suffix;
+  const label = txv(base, lc);
+  return suffix === " 학습 중" ? txv("{x} 학습 중", lc, { x: label }) : label + suffix;
 }
 // 저장값(문자열/숫자)을 0~(전체 단계 수-1) 정수로 검증. 값이 없거나 이상하면 -1(기록 없음).
 // (메모리 안에서 쓰는 "현재 순서 기준 인덱스" 검증 — 저장값 해석은 curriculum80DecodeStored 사용)
@@ -41191,6 +41317,8 @@ export default function App() {
     levelNote:   {ko:"한국어 수준 분류는 국립국어원 한국어기초사전 초·중·고급 기준을 참고합니다.",vi:"Phân loại trình độ tiếng Hàn dựa trên tiêu chuẩn sơ-trung-cao cấp của Từ điển cơ bản tiếng Hàn thuộc Viện Ngôn ngữ Quốc gia.",en:"Korean proficiency levels are classified based on the beginner/intermediate/advanced standards of the National Institute of Korean Language Basic Dictionary.",zh:"韩语水平分类参考国立国语院韩语基础词典初·中·高级标准。",ja:"韓国語レベルの分類は、国立国語院韓国語基礎辞典の初・中・高級基準を参考にしています。",id:"Klasifikasi tingkat bahasa Korea mengacu pada standar dasar-menengah-lanjut Kamus Dasar Bahasa Korea dari Institut Nasional Bahasa Korea.",ru:"Уровни владения корейским языком классифицированы по стандартам начального/среднего/продвинутого уровней Базового словаря корейского языка Национального института корейского языка.",th:"การจัดระดับภาษาเกาหลีอ้างอิงมาตรฐานต้น-กลาง-สูงของพจนานุกรมพื้นฐานภาษาเกาหลีสถาบันภาษาแห่งชาติ",mn:"Солонгос хэлний түвшний ангилал нь Үндэсний хэлний хүрээлэнгийн Солонгос хэлний үндсэн толийн анхан-дунд-дээд шатны стандартыг баримталдаг.",uz:"Koreys tili darajasini tasniflash Milliy Koreys tili instituti asosiy lug'atining boshlang'ich/o'rta/yuqori darajalariga asoslanadi.",es:"La clasificación del nivel de coreano sigue los estándares básico-intermedio-avanzado del Diccionario Básico de Coreano del Instituto Nacional de la Lengua Coreana.",fr:"Les niveaux de compétence en coréen sont classés selon les normes débutant/intermédiaire/avancé du Dictionnaire de base de l'Institut national de la langue coréenne.",ne:"कोरियाली भाषा दक्षता स्तरहरू राष्ट्रिय कोरियाली भाषा संस्थानको आधारभूत शब्दकोशको प्रारम्भिक/मध्यम/उन्नत मापदण्डमा आधारित वर्गीकृत गरिएको हो।",de:"Die Koreanisch-Niveaustufen sind nach den Anfänger-/Mittelstufen-/Fortgeschrittenenstandards des Grundwörterbuchs des Nationalen Instituts für Koreanische Sprache klassifiziert.",km:"កម្រិតជំនាញភាសាកូរ៉េត្រូវបានចាត់ថ្នាក់ដោយផ្អែកលើស្តង់ដារ ដំបូង/មធ្យម/ខ្ពស់ របស់វចនានុក្រមមូលដ្ឋានវិទ្យាស្ថានភាសាកូរ៉េជាតិ។"},
   };
   const ht = (key) => HOME_T[key]?.[hlc] ?? HOME_T[key]?.en ?? HOME_T[key]?.ko ?? "";
+  // ✅ V622: 마이페이지 등 App 최상위 문구 번역(언어코드 hlc 사용) — mpt("{n}단원", {n:3})
+  const mpt = (ko, vars) => txv(ko, hlc, vars);
 
   // ✅ V409: 데스크톱(768px 이상)에서 앱을 max-width 480px로 중앙 정렬 + 그림자.
   //   개별 화면마다 스타일을 고치는 대신 #root 하나에 미디어쿼리를 걸어 모든 화면(로그인·온보딩·
@@ -42131,16 +42259,16 @@ export default function App() {
         const elapsedH = getCurriculum80ElapsedHours(passedCount, savedStep, c80Local.complete, c80Local.postIdx);
         const pctH = Math.min(Math.round((elapsedH / 80) * 100), 100);
         const stepLabels = {
-          curriculum:"커리큘럼 확인 중", plan:"학습 계획 설정 중", preview:"맛보기 진행 중",
-          pronunciation:"발음 학습 중", pronTest:"발음 테스트 중", pronResult:"발음 결과 확인",
-          tense1:"시제 1단원 학습 중", tense2:"시제 2단원 학습 중", tense3:"시제 3단원 학습 중",
-          tense4:"시제 4단원 학습 중", tense5:"시제 5단원 학습 중", tense6:"시제 6단원 학습 중",
-          tenseTest:"시제 테스트 중",
-          josa:"조사·대명사 학습 중", testJosa:"조사 테스트 중",
-          qpron:"의문대명사 학습 중", sentenceStructure:"문장구조 학습 중",
-          learn:"학습 완료 (자유 탭)",
+          curriculum:mpt("커리큘럼 확인 중"), plan:mpt("학습 계획 설정 중"), preview:mpt("맛보기 진행 중"),
+          pronunciation:mpt("발음 학습 중"), pronTest:mpt("발음 테스트 중"), pronResult:mpt("발음 결과 확인"),
+          tense1:mpt("시제 {n}단원 학습 중",{n:1}), tense2:mpt("시제 {n}단원 학습 중",{n:2}), tense3:mpt("시제 {n}단원 학습 중",{n:3}),
+          tense4:mpt("시제 {n}단원 학습 중",{n:4}), tense5:mpt("시제 {n}단원 학습 중",{n:5}), tense6:mpt("시제 {n}단원 학습 중",{n:6}),
+          tenseTest:mpt("시제 테스트 중"),
+          josa:mpt("조사·대명사 학습 중"), testJosa:mpt("조사 테스트 중"),
+          qpron:mpt("의문대명사 학습 중"), sentenceStructure:mpt("문장구조 학습 중"),
+          learn:mpt("학습 완료 (자유 탭)"),
         };
-        const currentLabel = stepLabels[savedStep] || curriculum80PostLabel(savedStep) || (savedStep.startsWith("unit") ? `서술어 ${savedStep.replace("unit","")}단원 학습 중` : savedStep ? `${savedStep} 진행 중` : "아직 시작 전");
+        const currentLabel = stepLabels[savedStep] || curriculum80PostLabel(savedStep, undefined, hlc) || (savedStep.startsWith("unit") ? mpt("서술어 {n}단원 학습 중",{n:savedStep.replace("unit","")}) : savedStep ? mpt("{x} 진행 중",{x:savedStep}) : mpt("아직 시작 전"));
         return (
           <div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"rgba(0,0,0,0.5)",zIndex:9999,display:"flex",alignItems:"flex-end",justifyContent:"center"}}
             onClick={()=>setShowMyPage(false)}>
@@ -42161,30 +42289,30 @@ export default function App() {
                   {/* ✅ V410: 회원번호 — 성적표 등에서 본인 확인용으로 사용.
                       ✅ V411: 기존 가입자도 로그인 시 자동 소급 부여되므로, 로드 직후 짧은 순간을
                       제외하면 항상 표시됨 */}
-                  {memberNo && <div style={{fontSize:11,color:"#9C6FDE",fontWeight:700,marginTop:2}}>회원번호 {memberNo}</div>}
-                  <div style={{fontSize:11,color:"#9C6FDE",fontWeight:700,marginTop:2}}>레벨 미선택</div>
+                  {memberNo && <div style={{fontSize:11,color:"#9C6FDE",fontWeight:700,marginTop:2}}>{mpt("회원번호")}{" "}{memberNo}</div>}
+                  <div style={{fontSize:11,color:"#9C6FDE",fontWeight:700,marginTop:2}}>{mpt("레벨 미선택")}</div>
                 </div>
               </div>
               {/* 배너 1: 학습 진행률 */}
               <div style={{background:"white",border:"2px solid #9C6FDE22",borderRadius:16,padding:"16px",marginBottom:12,boxShadow:"0 2px 12px rgba(156,111,222,.08)"}}>
-                <div style={{fontSize:13,fontWeight:900,color:"#9C6FDE",marginBottom:10}}>📊 나의 학습 진행률</div>
+                <div style={{fontSize:13,fontWeight:900,color:"#9C6FDE",marginBottom:10}}>{mpt("📊 나의 학습 진행률")}</div>
                 {elapsedH > 0 ? <>
                   {/* 80시간 기준 전체 바 */}
                   <div style={{marginBottom:10}}>
                     <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}>
-                      <span style={{fontSize:11,color:"#555",fontWeight:700}}>전체 80시간 기준</span>
+                      <span style={{fontSize:11,color:"#555",fontWeight:700}}>{mpt("전체 80시간 기준")}</span>
                       <span style={{fontSize:12,fontWeight:900,color:"#9C6FDE"}}>{elapsedH}h / 80h</span>
                     </div>
                     <div style={{background:"#f0f0f0",borderRadius:50,height:10,overflow:"hidden",marginBottom:2}}>
                       <div style={{width:`${pctH}%`,height:"100%",background:"linear-gradient(90deg,#9C6FDE,#C084FC)",borderRadius:50}}/>
                     </div>
-                    <div style={{fontSize:11,color:"#bbb",textAlign:"right"}}>{pctH}% 완료</div>
+                    <div style={{fontSize:11,color:"#bbb",textAlign:"right"}}>{pctH}{mpt("% 완료")}</div>
                   </div>
                   {/* 서술어 세부 바 */}
                   {passedCount > 0 && <div style={{marginBottom:8}}>
                     <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}>
-                      <span style={{fontSize:11,color:"#888"}}>서술어 단원</span>
-                      <span style={{fontSize:11,fontWeight:700,color:"#00C896"}}>{passedCount} / 25단원</span>
+                      <span style={{fontSize:11,color:"#888"}}>{mpt("서술어 단원")}</span>
+                      <span style={{fontSize:11,fontWeight:700,color:"#00C896"}}>{passedCount}{" "}{mpt("/ 25단원")}</span>
                     </div>
                     <div style={{background:"#f0f0f0",borderRadius:50,height:6,overflow:"hidden"}}>
                       <div style={{width:`${pct}%`,height:"100%",background:"linear-gradient(90deg,#00C896,#4CAF50)",borderRadius:50}}/>
@@ -42204,11 +42332,11 @@ export default function App() {
                       return curIdx > tarIdx;
                     };
                     const stages = [
-                      { label:"발음 8단계", done: isStepDone("pronResult"), color:"#9C6FDE" },
-                      { label:"시제 6단원", done: isStepDone("tenseTest"),  color:"#2563EB" },
-                      { label:"조사·대명사", done: isStepDone("testJosa"),  color:"#00BFA5" },
-                      { label:"문장구조",   done: isStepDone("sentenceStructure"), color:"#FF7043" },
-                      { label:`서술어 ${passedCount}/25`, done: passedCount >= 25, color:"#E91E8C",
+                      { label:mpt("발음 8단계"), done: isStepDone("pronResult"), color:"#9C6FDE" },
+                      { label:mpt("시제 {n}단원",{n:6}), done: isStepDone("tenseTest"),  color:"#2563EB" },
+                      { label:mpt("조사·대명사"), done: isStepDone("testJosa"),  color:"#00BFA5" },
+                      { label:mpt("문장구조"),   done: isStepDone("sentenceStructure"), color:"#FF7043" },
+                      { label:mpt("서술어 {n}/25",{n:passedCount}), done: passedCount >= 25, color:"#E91E8C",
                         partial: passedCount > 0 && passedCount < 25 },
                     ];
                     return (
@@ -42234,116 +42362,102 @@ export default function App() {
                     <div style={{fontSize:12,fontWeight:900,color:"#9C6FDE",marginBottom:8}}>🗺️ {txUI("나의 학습 여정", {code:onboardingLang||"ko"})}</div>
                     <JourneyMapList stages={curriculumJourneyStages(passedCount, pct, {code:onboardingLang||"ko"}, savedStep, c80Local.complete, c80Local.postIdx)} lang={{code:onboardingLang||"ko"}} />
                   </div>
-                </> : <div style={{fontSize:13,color:"#aaa",textAlign:"center",padding:"8px 0"}}>아직 학습 기록이 없어요. 지금 시작해볼까요? 😊</div>}
+                </> : <div style={{fontSize:13,color:"#aaa",textAlign:"center",padding:"8px 0"}}>{mpt("아직 학습 기록이 없어요. 지금 시작해볼까요? 😊")}</div>}
               </div>
               {/* 배너 2: 이어서 학습하기 */}
               <div style={{background:"white",border:"2px solid #00C89622",borderRadius:16,padding:"16px",marginBottom:16,boxShadow:"0 2px 12px rgba(0,200,150,.08)"}}>
-                <div style={{fontSize:13,fontWeight:900,color:"#00C896",marginBottom:10}}>▶️ 이어서 학습하기</div>
+                <div style={{fontSize:13,fontWeight:900,color:"#00C896",marginBottom:10}}>{mpt("▶️ 이어서 학습하기")}</div>
                 {savedStep ? <>
-                  <div style={{fontSize:13,color:"#333",marginBottom:12,lineHeight:1.6}}>
-                    마지막 학습 위치:<br/>
+                  <div style={{fontSize:13,color:"#333",marginBottom:12,lineHeight:1.6}}>{mpt("마지막 학습 위치:")}<br/>
                     <strong style={{color:"#9C6FDE"}}>📍 {currentLabel}</strong>
                   </div>
                   <button onClick={()=>{setShowMyPage(false);setLevel("beg");}}
-                    style={{width:"100%",background:"linear-gradient(135deg,#00C896,#00A878)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:14,fontWeight:900,cursor:"pointer"}}>
-                    이어서 학습하기 →
-                  </button>
-                </> : <div style={{fontSize:13,color:"#aaa",textAlign:"center",padding:"8px 0"}}>초급 학습을 시작하면 여기서 이어할 수 있어요</div>}
+                    style={{width:"100%",background:"linear-gradient(135deg,#00C896,#00A878)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:14,fontWeight:900,cursor:"pointer"}}>{mpt("이어서 학습하기 →")}</button>
+                </> : <div style={{fontSize:13,color:"#aaa",textAlign:"center",padding:"8px 0"}}>{mpt("초급 학습을 시작하면 여기서 이어할 수 있어요")}</div>}
               </div>
 
               {/* ✅ V509: 선생님 클래스 참여 — 다른 마이페이지 블록("탭 화면 최상단")에만
                   있던 카드가 이 "레벨 미선택" 블록엔 없었던 것을 발견해 추가. */}
               <div style={{background:"white",border:"2px solid #2E75B622",borderRadius:16,padding:"16px",marginBottom:16,boxShadow:"0 2px 12px rgba(46,117,182,.08)"}}>
-                <div style={{fontSize:13,fontWeight:900,color:"#2E75B6",marginBottom:10}}>🏫 선생님 클래스 참여</div>
-                <div style={{fontSize:12,color:"#888",marginBottom:10,lineHeight:1.6}}>선생님께 받은 6자리 코드를 입력하면 연결 요청을 보낼 수 있어요.</div>
+                <div style={{fontSize:13,fontWeight:900,color:"#2E75B6",marginBottom:10}}>{mpt("🏫 선생님 클래스 참여")}</div>
+                <div style={{fontSize:12,color:"#888",marginBottom:10,lineHeight:1.6}}>{mpt("선생님께 받은 6자리 코드를 입력하면 연결 요청을 보낼 수 있어요.")}</div>
                 <div style={{display:"flex",gap:8}}>
                   <input
                     value={manualCodeInput}
                     onChange={e=>setManualCodeInput(e.target.value.toUpperCase().slice(0,6))}
-                    placeholder="예: DXC6QX"
+                    placeholder={mpt("예: DXC6QX")}
                     style={{flex:1,border:"1.5px solid #ddd",borderRadius:12,padding:"11px 12px",fontSize:15,fontWeight:800,letterSpacing:2,textAlign:"center",color:"#1A3A5C",outline:"none"}}
                     maxLength={6}
                   />
                   <button
                     onClick={()=>{
                       const code = manualCodeInput.trim().toUpperCase();
-                      if(code.length < 4) { alert("올바른 코드를 입력해 주세요"); return; }
+                      if(code.length < 4) { alert(mpt("올바른 코드를 입력해 주세요")); return; }
                       setJoinCode(code);
                       setManualCodeInput("");
                       setShowMyPage(false);
                     }}
-                    style={{background:"linear-gradient(135deg,#2E75B6,#1A3A5C)",color:"white",border:"none",borderRadius:12,padding:"0 18px",fontSize:13,fontWeight:900,cursor:"pointer",flexShrink:0}}>
-                    참여하기
-                  </button>
+                    style={{background:"linear-gradient(135deg,#2E75B6,#1A3A5C)",color:"white",border:"none",borderRadius:12,padding:"0 18px",fontSize:13,fontWeight:900,cursor:"pointer",flexShrink:0}}>{mpt("참여하기")}</button>
                 </div>
               </div>
 
               {/* ✅ V435: KIIP 사회통합프로그램 진입 — TOPIK 인증 섹션과 동일한 패턴(독립 탭으로 이동) */}
               <div style={{background:"white",border:"2px solid #2E9E6B33",borderRadius:16,padding:"16px",marginBottom:16,boxShadow:"0 2px 12px rgba(46,158,107,.08)"}}>
-                <div style={{fontSize:13,fontWeight:900,color:"#2E9E6B",marginBottom:6}}>🇰🇷 KIIP 사회통합프로그램</div>
-                <div style={{fontSize:11,fontWeight:800,color:"#00A878",marginBottom:8}}>🔓 완주 안 해도 언제든 도전할 수 있어요!</div>
-                <div style={{fontSize:12,color:"#555",lineHeight:1.8,marginBottom:12}}>
-                  단원별 시험(1~50과)과 모의종합평가로 사회통합프로그램을 준비해요. 모의종합평가는 지금까지 배운 범위 안에서 문제가 나와요.
-                </div>
+                <div style={{fontSize:13,fontWeight:900,color:"#2E9E6B",marginBottom:6}}>{mpt("🇰🇷 KIIP 사회통합프로그램")}</div>
+                <div style={{fontSize:11,fontWeight:800,color:"#00A878",marginBottom:8}}>{mpt("🔓 완주 안 해도 언제든 도전할 수 있어요!")}</div>
+                <div style={{fontSize:12,color:"#555",lineHeight:1.8,marginBottom:12}}>{mpt("단원별 시험(1~50과)과 모의종합평가로 사회통합프로그램을 준비해요. 모의종합평가는 지금까지 배운 범위 안에서 문제가 나와요.")}</div>
                 <button onClick={()=>{setShowMyPage(false);setLevel("beg");setBegReady(true);setTab("kiip");}}
-                  style={{width:"100%",background:"linear-gradient(135deg,#2E9E6B,#00A878)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:13,fontWeight:900,cursor:"pointer"}}>
-                  🇰🇷 KIIP 학습·응시하러 가기 →
-                </button>
+                  style={{width:"100%",background:"linear-gradient(135deg,#2E9E6B,#00A878)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:13,fontWeight:900,cursor:"pointer"}}>{mpt("🇰🇷 KIIP 학습·응시하러 가기 →")}</button>
               </div>
 
               {/* ✅ V267: TOPIK 인증 섹션 */}
               <div style={{background:"white",border:"2px solid #2E75B622",borderRadius:16,padding:"16px",marginBottom:16,boxShadow:"0 2px 12px rgba(46,117,182,.08)"}}>
-                <div style={{fontSize:13,fontWeight:900,color:"#2E75B6",marginBottom:10}}>🏆 TOPIK 인증</div>
-                <div style={{fontSize:12,color:"#555",lineHeight:1.8,marginBottom:12}}>
-                  TOPIK 성적표를 제출하면 학습 이력에 등록됩니다.<br/>
-                  관리자 확인 후 인증 배지가 발급됩니다.
-                </div>
+                <div style={{fontSize:13,fontWeight:900,color:"#2E75B6",marginBottom:10}}>{mpt("🏆 TOPIK 인증")}</div>
+                <div style={{fontSize:12,color:"#555",lineHeight:1.8,marginBottom:12}}>{mpt("TOPIK 성적표를 제출하면 학습 이력에 등록됩니다.")}<br/>{mpt("관리자 확인 후 인증 배지가 발급됩니다.")}</div>
                 <button onClick={()=>{setShowMyPage(false);setTab("topik");}}
-                  style={{width:"100%",background:"linear-gradient(135deg,#2E75B6,#1565C0)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:13,fontWeight:900,cursor:"pointer"}}>
-                  🏆 TOPIK 성적 제출하기 →
-                </button>
+                  style={{width:"100%",background:"linear-gradient(135deg,#2E75B6,#1565C0)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:13,fontWeight:900,cursor:"pointer"}}>{mpt("🏆 TOPIK 성적 제출하기 →")}</button>
               </div>
 
               <div style={{fontSize:12,fontWeight:800,color:"#999",margin:"6px 2px 8px",letterSpacing:1}}>TOPIK Ⅰ</div>
               {/* ✅ V405: TOPIK Ⅰ 모의고사 — V404에서 "레벨 선택 후" 마이페이지에만 추가했다가
                   "레벨 미선택" 마이페이지(이 블록)에는 누락됐던 것을 발견해 동일하게 추가함
                   ✅ V427: 공용 컴포넌트(TopikMypageCard)로 리팩터링, 문구·스타일 동일 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅰ" examId="TOPIK1_R1" roundLabel=" 1회"
                 checking={examUnitsFirestore===null}
                 unlocked={examUnitsFirestore>=25 || isDev}
                 progressCurrent={examUnitsFirestore||0} progressTotal={25}
                 unlockedIntroFull="25단원을"
                 lockedIntroFull="서술어 25단원을 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}단원만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅰ: ${diff}단원만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}단원만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("{n}단원만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK1_BUTTONS} compact={false}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               {/* ✅ V471: TOPIK Ⅰ 2회차 — 1회차와 동일 자격조건(서술어 25단원 완주) 공유,
                   같은 커리큘럼으로 여러 회차를 볼 수 있게 별도 카드로 추가 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅰ" examId="TOPIK1_R2" roundLabel=" 2회"
                 checking={examUnitsFirestore===null}
                 unlocked={examUnitsFirestore>=25 || isDev}
                 progressCurrent={examUnitsFirestore||0} progressTotal={25}
                 unlockedIntroFull="25단원을"
                 lockedIntroFull="서술어 25단원을 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}단원만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅰ 2회: ${diff}단원만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}단원만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("{n}단원만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK1_BUTTONS} compact={false}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               {/* ✅ V486: TOPIK Ⅰ 3회차 — 1·2회차와 동일 자격조건(서술어 25단원 완주) 공유 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅰ" examId="TOPIK1_R3" roundLabel=" 3회"
                 checking={examUnitsFirestore===null}
                 unlocked={examUnitsFirestore>=25 || isDev}
                 progressCurrent={examUnitsFirestore||0} progressTotal={25}
                 unlockedIntroFull="25단원을"
                 lockedIntroFull="서술어 25단원을 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}단원만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅰ 3회: ${diff}단원만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}단원만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("{n}단원만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK1_BUTTONS} compact={false}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
@@ -42353,41 +42467,41 @@ export default function App() {
                   ⚠️ 소급 미반영 주의: V412 이전에 이미 5개 모듈을 다 끝낸 기존 회원은 Firestore에 기록이 없어
                   이 카드가 잠긴 채로 보일 수 있음(재풀이 전까지). 알려진 제약이며 후속 과제로 남겨둠.
                   ✅ V427: 공용 컴포넌트(TopikMypageCard)로 리팩터링, 문구·스타일 동일 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅱ" examId="TOPIK2_R1" roundLabel=" 1회"
                 checking={midModulesFirestore===null}
                 unlocked={(midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0)>=5 || isDev}
                 progressCurrent={midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0} progressTotal={5}
                 unlockedIntroFull="중급 모듈을"
                 lockedIntroFull="중급 모듈 5개를 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}개 모듈만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅱ: 중급 모듈 ${diff}개만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}개 모듈만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("중급 모듈 {n}개만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK2_BUTTONS} compact={false}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               {/* ✅ V473: TOPIK Ⅱ 2회차 — 1회차와 동일 자격조건(중급 모듈 5개 완료) 공유 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅱ" examId="TOPIK2_R2" roundLabel=" 2회"
                 checking={midModulesFirestore===null}
                 unlocked={(midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0)>=5 || isDev}
                 progressCurrent={midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0} progressTotal={5}
                 unlockedIntroFull="중급 모듈을"
                 lockedIntroFull="중급 모듈 5개를 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}개 모듈만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅱ 2회: 중급 모듈 ${diff}개만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}개 모듈만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("중급 모듈 {n}개만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK2_BUTTONS} compact={false}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               {/* ✅ V485: TOPIK Ⅱ 3회차 — 1·2회차와 동일 자격조건(중급 모듈 5개 완료) 공유 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅱ" examId="TOPIK2_R3" roundLabel=" 3회"
                 checking={midModulesFirestore===null}
                 unlocked={(midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0)>=5 || isDev}
                 progressCurrent={midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0} progressTotal={5}
                 unlockedIntroFull="중급 모듈을"
                 lockedIntroFull="중급 모듈 5개를 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}개 모듈만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅱ 3회: 중급 모듈 ${diff}개만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}개 모듈만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("중급 모듈 {n}개만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK2_BUTTONS} compact={false}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
@@ -42402,9 +42516,7 @@ export default function App() {
 
               {/* ✅ V432: 교수자가 '학습자 화면 보기'로 들어온 경우에만 노출되는 복귀 버튼 */}
               {userRole === "instructor" && viewAsLearner && (
-                <button onClick={()=>setViewAsLearner(false)} style={{width:"100%",background:"linear-gradient(135deg,#2E75B6,#1A3A5C)",border:"none",borderRadius:50,padding:"12px 0",fontSize:14,color:"white",cursor:"pointer",fontWeight:800,marginBottom:10}}>
-                  👩‍🏫 교수자 화면으로 돌아가기
-                </button>
+                <button onClick={()=>setViewAsLearner(false)} style={{width:"100%",background:"linear-gradient(135deg,#2E75B6,#1A3A5C)",border:"none",borderRadius:50,padding:"12px 0",fontSize:14,color:"white",cursor:"pointer",fontWeight:800,marginBottom:10}}>{mpt("👩‍🏫 교수자 화면으로 돌아가기")}</button>
               )}
               {/* ✅ V541: 내 정보와 동의(나를 소개해요·연구 활용·방침) — 마이페이지 3곳 모두 */}
               <MyInfoSection user={user} me={meDoc} userRole={userRole} lang={onboardingLang}/>
@@ -42435,7 +42547,7 @@ export default function App() {
 
       <div style={{fontSize:52,marginBottom:12,marginTop:16}}>🇰🇷</div>
       <div style={{fontSize:26,fontWeight:900,color:"#333",marginBottom:4}}>한글 친구</div>
-      <div style={{fontSize:14,color:"#888",marginBottom:24,textAlign:"center"}}>{ht("greeting")}, {user.displayName||user.email}님! 👋</div>
+      <div style={{fontSize:14,color:"#888",marginBottom:24,textAlign:"center"}}>{ht("greeting")}, {user.displayName||user.email}{mpt("님! 👋")}</div>
 
       {/* ✅ V521: 레벨 선택 전 화면에도 과제 배너·목록·논술 화면 */}
       {learnerAssignments.length > 0 && <div style={{width:"100%",maxWidth:600,marginBottom:12}}>{renderAssignmentBanner()}</div>}
@@ -42627,13 +42739,13 @@ export default function App() {
     const beg_elapsed = getCurriculum80ElapsedHours(beg_passedCount, beg_savedStep, beg_c80.complete, beg_c80.postIdx);
     const beg_pctH = Math.min(Math.round((beg_elapsed/80)*100),100);
     const beg_stepLabels = {
-      curriculum:"커리큘럼 확인 중",plan:"학습 계획 설정 중",preview:"맛보기 진행 중",
-      pronunciation:"발음 학습 중",pronTest:"발음 테스트 중",pronResult:"발음 결과 확인",
-      tense1:"시제 1단원",tense2:"시제 2단원",tense3:"시제 3단원",tense4:"시제 4단원",
-      tense5:"시제 5단원",tense6:"시제 6단원",tenseTest:"시제 테스트",
-      josa:"조사·대명사 학습",testJosa:"조사 테스트",qpron:"의문대명사",sentenceStructure:"문장구조",learn:"자유 탭",
+      curriculum:mpt("커리큘럼 확인 중"),plan:mpt("학습 계획 설정 중"),preview:mpt("맛보기 진행 중"),
+      pronunciation:mpt("발음 학습 중"),pronTest:mpt("발음 테스트 중"),pronResult:mpt("발음 결과 확인"),
+      tense1:mpt("시제 {n}단원",{n:1}),tense2:mpt("시제 {n}단원",{n:2}),tense3:mpt("시제 {n}단원",{n:3}),tense4:mpt("시제 {n}단원",{n:4}),
+      tense5:mpt("시제 {n}단원",{n:5}),tense6:mpt("시제 {n}단원",{n:6}),tenseTest:mpt("시제 테스트"),
+      josa:mpt("조사·대명사 학습"),testJosa:mpt("조사 테스트"),qpron:mpt("의문대명사"),sentenceStructure:mpt("문장구조"),learn:mpt("자유 탭"),
     };
-    const beg_label = beg_stepLabels[beg_savedStep] || curriculum80PostLabel(beg_savedStep, "") || (beg_savedStep?.startsWith("unit") ? `서술어 ${beg_savedStep.replace("unit","")}단원` : beg_savedStep||"시작 전");
+    const beg_label = beg_stepLabels[beg_savedStep] || curriculum80PostLabel(beg_savedStep, "", hlc) || (beg_savedStep?.startsWith("unit") ? mpt("서술어 {n}단원",{n:beg_savedStep.replace("unit","")}) : beg_savedStep||mpt("시작 전"));
     return (
       <>
         <BegScreen user={user} onBack={()=>setLevel(null)} onReady={()=>setBegReady(true)} onBrowse={()=>{setBrowseMode(true);setBegReady(true);}} onMidLevel={()=>{setMidLevel(true);setBegReady(true);}} onMyPage={()=>setShowMyPage(true)} initLang={onboardingLang||null} onExamView={(v)=>setExamView(v)} assignBanner={learnerAssignments.length > 0 ? renderAssignmentBanner() : null}/>
@@ -42643,7 +42755,7 @@ export default function App() {
             <div style={{background:"white",borderRadius:"24px 24px 0 0",padding:"28px 24px 40px",width:"100%",maxWidth:480,maxHeight:"85dvh",overflowY:"auto",WebkitOverflowScrolling:"touch",boxShadow:"0 -8px 40px rgba(0,0,0,.2)"}}
               onClick={e=>e.stopPropagation()}>
               <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:20}}>
-                <div style={{fontSize:16,fontWeight:900,color:"#333"}}>👤 마이페이지</div>
+                <div style={{fontSize:16,fontWeight:900,color:"#333"}}>{ht("myPage")}</div>
                 <button onClick={()=>setShowMyPage(false)} style={{background:"none",border:"none",fontSize:20,cursor:"pointer",color:"#bbb"}}>✕</button>
               </div>
               {/* ✅ V518: 초급 과정 학습자도 과제를 볼 수 있도록 — 이 블록엔 과제 배너가 없었음(V514~V517은 일반 화면에만 존재).
@@ -42655,9 +42767,9 @@ export default function App() {
                   <div onClick={() => { setShowMyPage(false); setShowAssignmentModal(true); }}
                     style={{ background: allDone ? "linear-gradient(135deg,#2D9D78,#1E7A5C)" : "linear-gradient(135deg,#2E75B6,#1A3A5C)", borderRadius: 12, padding: "12px 16px", marginBottom: 16, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
-                      <div style={{ fontSize: 13, fontWeight: 800, color: "white", marginBottom: 2 }}>{allDone ? "✅ 과제 모두 완료!" : `📋 할 과제 ${begPending.length}개`}</div>
+                      <div style={{ fontSize: 13, fontWeight: 800, color: "white", marginBottom: 2 }}>{allDone ? mpt("✅ 과제 모두 완료!") : mpt("📋 할 과제 {n}개",{n:begPending.length})}</div>
                       {essayFbLine() && <div style={{ fontSize: 11, color: "#FFE082", fontWeight: 800 }}>{essayFbLine()}</div>}
-                      <div style={{ fontSize: 11, color: "rgba(255,255,255,0.85)" }}>{allDone ? `과제 ${learnerAssignments.length}개를 모두 끝냈어요 👏` : `${begPending[0]?.title}${begPending.length > 1 ? ` 외 ${begPending.length - 1}개` : ""}`}</div>
+                      <div style={{ fontSize: 11, color: "rgba(255,255,255,0.85)" }}>{allDone ? mpt("과제 {n}개를 모두 끝냈어요 👏",{n:learnerAssignments.length}) : (begPending.length > 1 ? mpt("{t} 외 {n}개",{t:begPending[0]?.title,n:begPending.length - 1}) : `${begPending[0]?.title}`)}</div>
                     </div>
                     <div style={{ fontSize: 20, color: "white" }}>›</div>
                   </div>
@@ -42665,15 +42777,15 @@ export default function App() {
               })()}
               <div style={{background:"#F3EEFF",borderRadius:12,padding:"14px 16px",marginBottom:16}}>
                 <div style={{fontSize:13,color:"#666",marginBottom:6}}>👤 {user.displayName||user.email}</div>
-                <div style={{fontSize:12,color:"#9C6FDE",fontWeight:700,marginBottom:8}}>📍 현재 위치: {beg_label}</div>
-                <div style={{fontSize:11,color:"#888",marginBottom:4}}>📚 80시간 커리큘럼 진행률</div>
+                <div style={{fontSize:12,color:"#9C6FDE",fontWeight:700,marginBottom:8}}>{mpt("📍 현재 위치:")}{" "}{beg_label}</div>
+                <div style={{fontSize:11,color:"#888",marginBottom:4}}>📚 {mpt("80시간 커리큘럼 진행률")}</div>
                 <div style={{background:"#e0e0e0",borderRadius:50,height:8,marginBottom:4}}>
                   <div style={{background:"linear-gradient(90deg,#9C6FDE,#C084FC)",height:8,borderRadius:50,width:`${beg_pctH}%`,transition:"width .5s"}}/>
                 </div>
                 <div style={{fontSize:11,color:"#9C6FDE",fontWeight:700,textAlign:"right"}}>{beg_elapsed}h / 80h ({beg_pctH}%)</div>
               </div>
               <div style={{background:"#F0FFF4",borderRadius:12,padding:"12px 16px",marginBottom:16}}>
-                <div style={{fontSize:12,color:"#2E7D32",fontWeight:700,marginBottom:4}}>✅ 서술어 단원 통과: {beg_passedCount} / 25단원</div>
+                <div style={{fontSize:12,color:"#2E7D32",fontWeight:700,marginBottom:4}}>{mpt("✅ 서술어 단원 통과:")}{" "}{beg_passedCount}{" "}{mpt("/ 25단원")}</div>
                 <div style={{background:"#e0e0e0",borderRadius:50,height:6}}>
                   <div style={{background:"#00C896",height:6,borderRadius:50,width:`${beg_pct}%`}}/>
                 </div>
@@ -42688,82 +42800,82 @@ export default function App() {
                   미충족 시엔 기존처럼 한 줄 안내만 유지(불필요한 진행률 바 등은 축약 팝업
                   취지에 안 맞아 넣지 않음). TOPIK Ⅱ 안내문이 아예 없었던 것도 이번에 추가.
                   ✅ V427: 공용 컴포넌트(TopikMypageCard)로 리팩터링, 문구·스타일 동일 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅰ" examId="TOPIK1_R1" roundLabel=" 1회"
                 checking={examUnitsFirestore===null}
                 unlocked={examUnitsFirestore>=25 || isDev}
                 progressCurrent={examUnitsFirestore||0} progressTotal={25}
                 unlockedIntroFull="25단원을"
                 lockedIntroFull="서술어 25단원을 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}단원만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅰ: ${diff}단원만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}단원만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("{n}단원만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK1_BUTTONS} compact={true}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               {/* ✅ V471: TOPIK Ⅰ 2회차 (축약형) */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅰ" examId="TOPIK1_R2" roundLabel=" 2회"
                 checking={examUnitsFirestore===null}
                 unlocked={examUnitsFirestore>=25 || isDev}
                 progressCurrent={examUnitsFirestore||0} progressTotal={25}
                 unlockedIntroFull="25단원을"
                 lockedIntroFull="서술어 25단원을 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}단원만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅰ 2회: ${diff}단원만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}단원만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("{n}단원만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK1_BUTTONS} compact={true}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               {/* ✅ V486: TOPIK Ⅰ 3회차 (축약형) */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅰ" examId="TOPIK1_R3" roundLabel=" 3회"
                 checking={examUnitsFirestore===null}
                 unlocked={examUnitsFirestore>=25 || isDev}
                 progressCurrent={examUnitsFirestore||0} progressTotal={25}
                 unlockedIntroFull="25단원을"
                 lockedIntroFull="서술어 25단원을 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}단원만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅰ 3회: ${diff}단원만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}단원만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("{n}단원만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK1_BUTTONS} compact={true}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               <div style={{fontSize:11,fontWeight:800,color:"#999",margin:"14px 2px 6px",letterSpacing:1,borderTop:"1px solid #eee",paddingTop:10}}>TOPIK Ⅱ</div>
               {/* ✅ V416: TOPIK Ⅱ 안내 — 이 축약 팝업엔 아예 없던 것을 신규 추가
                   ✅ V427: 공용 컴포넌트(TopikMypageCard)로 리팩터링, 문구·스타일 동일 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅱ" examId="TOPIK2_R1" roundLabel=" 1회"
                 checking={midModulesFirestore===null}
                 unlocked={(midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0)>=5 || isDev}
                 progressCurrent={midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0} progressTotal={5}
                 unlockedIntroFull="중급 모듈을"
                 lockedIntroFull="중급 모듈 5개를 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}개 모듈만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅱ: 중급 모듈 ${diff}개만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}개 모듈만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("중급 모듈 {n}개만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK2_BUTTONS} compact={true}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               {/* ✅ V473: TOPIK Ⅱ 2회차 — 1회차와 동일 자격조건(중급 모듈 5개 완료) 공유 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅱ" examId="TOPIK2_R2" roundLabel=" 2회"
                 checking={midModulesFirestore===null}
                 unlocked={(midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0)>=5 || isDev}
                 progressCurrent={midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0} progressTotal={5}
                 unlockedIntroFull="중급 모듈을"
                 lockedIntroFull="중급 모듈 5개를 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}개 모듈만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅱ 2회: 중급 모듈 ${diff}개만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}개 모듈만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("중급 모듈 {n}개만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK2_BUTTONS} compact={true}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               {/* ✅ V485: TOPIK Ⅱ 3회차 — 1·2회차와 동일 자격조건(중급 모듈 5개 완료) 공유 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅱ" examId="TOPIK2_R3" roundLabel=" 3회"
                 checking={midModulesFirestore===null}
                 unlocked={(midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0)>=5 || isDev}
                 progressCurrent={midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0} progressTotal={5}
                 unlockedIntroFull="중급 모듈을"
                 lockedIntroFull="중급 모듈 5개를 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}개 모듈만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅱ 3회: 중급 모듈 ${diff}개만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}개 모듈만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("중급 모듈 {n}개만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK2_BUTTONS} compact={true}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
@@ -42771,26 +42883,24 @@ export default function App() {
                   팝업(BegScreen 내부)에만 없었던 것을 발견해 추가(V405/V406/V416/V445와
                   동일한 누락 패턴 재발). 축약 팝업 톤에 맞춰 작은 사이즈로 구성. */}
               <div style={{background:"#F0F4FF",borderRadius:12,padding:"12px 16px",marginBottom:12}}>
-                <div style={{fontSize:12,color:"#2E75B6",fontWeight:800,marginBottom:8}}>🏫 선생님 클래스 참여</div>
+                <div style={{fontSize:12,color:"#2E75B6",fontWeight:800,marginBottom:8}}>{mpt("🏫 선생님 클래스 참여")}</div>
                 <div style={{display:"flex",gap:6}}>
                   <input
                     value={manualCodeInput}
                     onChange={e=>setManualCodeInput(e.target.value.toUpperCase().slice(0,6))}
-                    placeholder="6자리 코드"
+                    placeholder={mpt("6자리 코드")}
                     style={{flex:1,border:"1.5px solid #ddd",borderRadius:10,padding:"9px 10px",fontSize:13,fontWeight:800,letterSpacing:1,textAlign:"center",color:"#1A3A5C",outline:"none"}}
                     maxLength={6}
                   />
                   <button
                     onClick={()=>{
                       const code = manualCodeInput.trim().toUpperCase();
-                      if(code.length < 4) { alert("올바른 코드를 입력해 주세요"); return; }
+                      if(code.length < 4) { alert(mpt("올바른 코드를 입력해 주세요")); return; }
                       setJoinCode(code);
                       setManualCodeInput("");
                       setShowMyPage(false);
                     }}
-                    style={{background:"linear-gradient(135deg,#2E75B6,#1A3A5C)",color:"white",border:"none",borderRadius:10,padding:"0 14px",fontSize:12,fontWeight:900,cursor:"pointer",flexShrink:0}}>
-                    참여
-                  </button>
+                    style={{background:"linear-gradient(135deg,#2E75B6,#1A3A5C)",color:"white",border:"none",borderRadius:10,padding:"0 14px",fontSize:12,fontWeight:900,cursor:"pointer",flexShrink:0}}>{mpt("참여")}</button>
                 </div>
               </div>
               {/* ✅ V445: 1단계(KIIP 안내 배너) — 다른 두 마이페이지엔 있던 KIIP 카드가
@@ -42798,18 +42908,14 @@ export default function App() {
                   누락 패턴 재발). KIIP은 완주 게이트가 없으므로 TOPIK처럼 "자격 획득" 감지가
                   아니라 "언제든 도전 가능"이라는 사실 자체를 안내하는 것이 핵심. */}
               <div style={{background:"#E8F8F0",borderRadius:12,padding:"12px 16px",marginBottom:12}}>
-                <div style={{fontSize:12,color:"#00A878",fontWeight:800,marginBottom:8}}>🇰🇷🔓 KIIP: 완주 안 해도 언제든 도전할 수 있어요!</div>
+                <div style={{fontSize:12,color:"#00A878",fontWeight:800,marginBottom:8}}>{mpt("🇰🇷🔓 KIIP: 완주 안 해도 언제든 도전할 수 있어요!")}</div>
                 {/* ✅ V496: level·begReady 세팅 누락 버그 수정 — 초급 계정에서 눌러도 반응 없던 원인 */}
                 <button onClick={()=>{setShowMyPage(false);setLevel("beg");setBegReady(true);setTab("kiip");}}
-                  style={{width:"100%",background:"linear-gradient(135deg,#2E9E6B,#00A878)",color:"white",border:"none",borderRadius:50,padding:"9px 0",fontSize:12,fontWeight:900,cursor:"pointer"}}>
-                  🇰🇷 KIIP 응시하러 가기 →
-                </button>
+                  style={{width:"100%",background:"linear-gradient(135deg,#2E9E6B,#00A878)",color:"white",border:"none",borderRadius:50,padding:"9px 0",fontSize:12,fontWeight:900,cursor:"pointer"}}>{mpt("🇰🇷 KIIP 응시하러 가기 →")}</button>
               </div>
               {/* ✅ V541: 내 정보와 동의(나를 소개해요·연구 활용·방침) — 마이페이지 3곳 모두 */}
               <MyInfoSection user={user} me={meDoc} userRole={userRole} lang={onboardingLang}/>
-              <button onClick={()=>setShowMyPage(false)} style={{width:"100%",padding:"13px 0",background:"linear-gradient(135deg,#9C6FDE,#C084FC)",border:"none",borderRadius:50,color:"white",fontSize:14,fontWeight:900,cursor:"pointer"}}>
-                계속 학습하기 →
-              </button>
+              <button onClick={()=>setShowMyPage(false)} style={{width:"100%",padding:"13px 0",background:"linear-gradient(135deg,#9C6FDE,#C084FC)",border:"none",borderRadius:50,color:"white",fontSize:14,fontWeight:900,cursor:"pointer"}}>{mpt("계속 학습하기 →")}</button>
               {renderPwaAddBtn()}
               <SiteMapButton role="learner" current="mypage" prev={siteMapPrev} lang={hlc} browseMode={browseMode}/>
               <AppVersionLabel/>
@@ -42867,19 +42973,19 @@ export default function App() {
         const elapsedH2 = getCurriculum80ElapsedHours(passedCount, savedStep, c80Local.complete, c80Local.postIdx);
         const pctH2 = Math.min(Math.round((elapsedH2/80)*100),100);
         const stepLabels = {
-          curriculum:"커리큘럼 확인 중",plan:"학습 계획 설정 중",preview:"맛보기 진행 중",
-          pronunciation:"발음 학습 중",pronTest:"발음 테스트 중",pronResult:"발음 결과 확인",
-          tense1:"시제 1단원",tense2:"시제 2단원",tense3:"시제 3단원",tense4:"시제 4단원",tense5:"시제 5단원",tense6:"시제 6단원",tenseTest:"시제 테스트 중",
-          josa:"조사·대명사 학습 중",testJosa:"조사 테스트 중",qpron:"의문대명사 학습 중",sentenceStructure:"문장구조 학습 중",learn:"학습 완료",
+          curriculum:mpt("커리큘럼 확인 중"),plan:mpt("학습 계획 설정 중"),preview:mpt("맛보기 진행 중"),
+          pronunciation:mpt("발음 학습 중"),pronTest:mpt("발음 테스트 중"),pronResult:mpt("발음 결과 확인"),
+          tense1:mpt("시제 {n}단원",{n:1}),tense2:mpt("시제 {n}단원",{n:2}),tense3:mpt("시제 {n}단원",{n:3}),tense4:mpt("시제 {n}단원",{n:4}),tense5:mpt("시제 {n}단원",{n:5}),tense6:mpt("시제 {n}단원",{n:6}),tenseTest:mpt("시제 테스트 중"),
+          josa:mpt("조사·대명사 학습 중"),testJosa:mpt("조사 테스트 중"),qpron:mpt("의문대명사 학습 중"),sentenceStructure:mpt("문장구조 학습 중"),learn:mpt("학습 완료"),
         };
-        const currentLabel = stepLabels[savedStep]||curriculum80PostLabel(savedStep)||(savedStep.startsWith("unit")?`서술어 ${savedStep.replace("unit","")}단원 학습 중`:savedStep?`${savedStep} 진행 중`:"아직 시작 전");
+        const currentLabel = stepLabels[savedStep]||curriculum80PostLabel(savedStep, undefined, hlc)||(savedStep.startsWith("unit")?mpt("서술어 {n}단원 학습 중",{n:savedStep.replace("unit","")}):savedStep?mpt("{x} 진행 중",{x:savedStep}):mpt("아직 시작 전"));
         return (
           <div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"rgba(0,0,0,0.5)",zIndex:9999,display:"flex",alignItems:"flex-end",justifyContent:"center"}}
             onClick={()=>setShowMyPage(false)}>
             <div style={{background:"white",borderRadius:"24px 24px 0 0",padding:"28px 24px 40px",width:"100%",maxWidth:480,maxHeight:"85dvh",overflowY:"auto",WebkitOverflowScrolling:"touch",boxShadow:"0 -8px 40px rgba(0,0,0,.2)"}}
               onClick={e=>e.stopPropagation()}>
               <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:20}}>
-                <div style={{fontSize:16,fontWeight:900,color:"#333"}}>👤 마이페이지</div>
+                <div style={{fontSize:16,fontWeight:900,color:"#333"}}>{ht("myPage")}</div>
                 <button onClick={()=>setShowMyPage(false)} style={{background:"none",border:"none",fontSize:20,cursor:"pointer",color:"#bbb"}}>✕</button>
               </div>
               {/* 프로필 카드 */}
@@ -42888,31 +42994,31 @@ export default function App() {
                   {(user.displayName||user.email||"?")[0].toUpperCase()}
                 </div>
                 <div>
-                  <div style={{fontSize:15,fontWeight:900,color:"#333"}}>{user.displayName||"학습자"}</div>
+                  <div style={{fontSize:15,fontWeight:900,color:"#333"}}>{user.displayName||ht("learner")}</div>
                   <div style={{fontSize:12,color:"#888"}}>{user.email}</div>
-                  <div style={{fontSize:11,color:"#9C6FDE",fontWeight:700,marginTop:2}}>{level==="beg"?"🌸 초급":level==="mid"?"🌱 중급":level==="adv"?"🔥 고급":"레벨 미선택"}</div>
+                  <div style={{fontSize:11,color:"#9C6FDE",fontWeight:700,marginTop:2}}>{level==="beg"?mpt("🌸 초급"):level==="mid"?mpt("🌱 중급"):level==="adv"?mpt("🔥 고급"):mpt("레벨 미선택")}</div>
                   {/* ✅ V394: 교수자 승인 대기중 안내 */}
-                  {userRole==="instructor_pending"&&<div style={{fontSize:11,color:"#E65100",fontWeight:800,marginTop:4,background:"#FFF3E0",borderRadius:8,padding:"3px 8px",display:"inline-block"}}>⏳ 교수자 승인 대기중</div>}
+                  {userRole==="instructor_pending"&&<div style={{fontSize:11,color:"#E65100",fontWeight:800,marginTop:4,background:"#FFF3E0",borderRadius:8,padding:"3px 8px",display:"inline-block"}}>{mpt("⏳ 교수자 승인 대기중")}</div>}
                 </div>
               </div>
               {/* 배너1: 진행률 */}
               <div style={{background:"white",border:"2px solid #9C6FDE22",borderRadius:16,padding:"16px",marginBottom:12,boxShadow:"0 2px 12px rgba(156,111,222,.08)"}}>
-                <div style={{fontSize:13,fontWeight:900,color:"#9C6FDE",marginBottom:10}}>📊 나의 학습 진행률</div>
+                <div style={{fontSize:13,fontWeight:900,color:"#9C6FDE",marginBottom:10}}>{mpt("📊 나의 학습 진행률")}</div>
                 {level==="beg"&&elapsedH2>0?<>
                   <div style={{marginBottom:10}}>
                     <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}>
-                      <span style={{fontSize:11,color:"#555",fontWeight:700}}>전체 80시간 기준</span>
+                      <span style={{fontSize:11,color:"#555",fontWeight:700}}>{mpt("전체 80시간 기준")}</span>
                       <span style={{fontSize:12,fontWeight:900,color:"#9C6FDE"}}>{elapsedH2}h / 80h</span>
                     </div>
                     <div style={{background:"#f0f0f0",borderRadius:50,height:10,overflow:"hidden",marginBottom:2}}>
                       <div style={{width:`${pctH2}%`,height:"100%",background:"linear-gradient(90deg,#9C6FDE,#C084FC)",borderRadius:50}}/>
                     </div>
-                    <div style={{fontSize:11,color:"#bbb",textAlign:"right"}}>{pctH2}% 완료</div>
+                    <div style={{fontSize:11,color:"#bbb",textAlign:"right"}}>{pctH2}{mpt("% 완료")}</div>
                   </div>
                   {passedCount>0&&<div style={{marginBottom:8}}>
                     <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}>
-                      <span style={{fontSize:11,color:"#888"}}>서술어 단원</span>
-                      <span style={{fontSize:11,fontWeight:700,color:"#00C896"}}>{passedCount}/25단원</span>
+                      <span style={{fontSize:11,color:"#888"}}>{mpt("서술어 단원")}</span>
+                      <span style={{fontSize:11,fontWeight:700,color:"#00C896"}}>{passedCount}{mpt("/25단원")}</span>
                     </div>
                     <div style={{background:"#f0f0f0",borderRadius:50,height:6,overflow:"hidden"}}>
                       <div style={{width:`${pct}%`,height:"100%",background:"linear-gradient(90deg,#00C896,#4CAF50)",borderRadius:50}}/>
@@ -42927,11 +43033,11 @@ export default function App() {
                       "josa","testJosa","qpron","sentenceStructure","unit1"];
                     const isDone2 = (target) => order2.indexOf(savedStep) > order2.indexOf(target);
                     const stages2 = [
-                      { label:"발음 8단계", done: isDone2("pronResult"),       color:"#9C6FDE" },
-                      { label:"시제 6단원", done: isDone2("tenseTest"),         color:"#2563EB" },
-                      { label:"조사·대명사", done: isDone2("testJosa"),         color:"#00BFA5" },
-                      { label:"문장구조",   done: isDone2("sentenceStructure"), color:"#FF7043" },
-                      { label:`서술어 ${passedCount}/25`, done: passedCount>=25, color:"#E91E8C",
+                      { label:mpt("발음 8단계"), done: isDone2("pronResult"),       color:"#9C6FDE" },
+                      { label:mpt("시제 {n}단원",{n:6}), done: isDone2("tenseTest"),         color:"#2563EB" },
+                      { label:mpt("조사·대명사"), done: isDone2("testJosa"),         color:"#00BFA5" },
+                      { label:mpt("문장구조"),   done: isDone2("sentenceStructure"), color:"#FF7043" },
+                      { label:mpt("서술어 {n}/25",{n:passedCount}), done: passedCount>=25, color:"#E91E8C",
                         partial: passedCount>0&&passedCount<25 },
                     ];
                     return (
@@ -42955,104 +43061,94 @@ export default function App() {
                     <div style={{fontSize:12,fontWeight:900,color:"#9C6FDE",marginBottom:8}}>🗺️ {txUI("나의 학습 여정", {code:onboardingLang||"ko"})}</div>
                     <JourneyMapList stages={curriculumJourneyStages(passedCount, pct, {code:onboardingLang||"ko"}, savedStep, c80Local.complete, c80Local.postIdx)} lang={{code:onboardingLang||"ko"}} />
                   </div>
-                </>:<div style={{fontSize:13,color:"#aaa",textAlign:"center",padding:"8px 0"}}>초급 커리큘럼 진행 시 표시됩니다</div>}
+                </>:<div style={{fontSize:13,color:"#aaa",textAlign:"center",padding:"8px 0"}}>{mpt("초급 커리큘럼 진행 시 표시됩니다")}</div>}
               </div>
               {/* 배너2: 이어서 학습하기 */}
               <div style={{background:"white",border:"2px solid #00C89622",borderRadius:16,padding:"16px",marginBottom:12,boxShadow:"0 2px 12px rgba(0,200,150,.08)"}}>
-                <div style={{fontSize:13,fontWeight:900,color:"#00C896",marginBottom:10}}>▶️ 이어서 학습하기</div>
+                <div style={{fontSize:13,fontWeight:900,color:"#00C896",marginBottom:10}}>{mpt("▶️ 이어서 학습하기")}</div>
                 {savedStep&&level==="beg"?<>
-                  <div style={{fontSize:13,color:"#333",marginBottom:12,lineHeight:1.6}}>마지막 학습 위치:<br/><strong style={{color:"#9C6FDE"}}>📍 {currentLabel}</strong></div>
+                  <div style={{fontSize:13,color:"#333",marginBottom:12,lineHeight:1.6}}>{mpt("마지막 학습 위치:")}<br/><strong style={{color:"#9C6FDE"}}>📍 {currentLabel}</strong></div>
                   <button onClick={()=>{setShowMyPage(false);}}
-                    style={{width:"100%",background:"linear-gradient(135deg,#00C896,#00A878)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:14,fontWeight:900,cursor:"pointer"}}>
-                    이어서 학습하기 →
-                  </button>
-                </>:<div style={{fontSize:13,color:"#aaa",textAlign:"center",padding:"8px 0"}}>초급 학습을 시작하면 여기서 이어할 수 있어요</div>}
+                    style={{width:"100%",background:"linear-gradient(135deg,#00C896,#00A878)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:14,fontWeight:900,cursor:"pointer"}}>{mpt("이어서 학습하기 →")}</button>
+                </>:<div style={{fontSize:13,color:"#aaa",textAlign:"center",padding:"8px 0"}}>{mpt("초급 학습을 시작하면 여기서 이어할 수 있어요")}</div>}
               </div>
               {/* ✅ V395: 선생님 클래스 코드 직접 입력 */}
               <div style={{background:"white",border:"2px solid #2E75B622",borderRadius:16,padding:"16px",marginBottom:12,boxShadow:"0 2px 12px rgba(46,117,182,.08)"}}>
-                <div style={{fontSize:13,fontWeight:900,color:"#2E75B6",marginBottom:10}}>🏫 선생님 클래스 참여</div>
-                <div style={{fontSize:12,color:"#888",marginBottom:10,lineHeight:1.6}}>선생님께 받은 6자리 코드를 입력하면 연결 요청을 보낼 수 있어요.</div>
+                <div style={{fontSize:13,fontWeight:900,color:"#2E75B6",marginBottom:10}}>{mpt("🏫 선생님 클래스 참여")}</div>
+                <div style={{fontSize:12,color:"#888",marginBottom:10,lineHeight:1.6}}>{mpt("선생님께 받은 6자리 코드를 입력하면 연결 요청을 보낼 수 있어요.")}</div>
                 <div style={{display:"flex",gap:8}}>
                   <input
                     value={manualCodeInput}
                     onChange={e=>setManualCodeInput(e.target.value.toUpperCase().slice(0,6))}
-                    placeholder="예: DXC6QX"
+                    placeholder={mpt("예: DXC6QX")}
                     style={{flex:1,border:"1.5px solid #ddd",borderRadius:12,padding:"11px 12px",fontSize:15,fontWeight:800,letterSpacing:2,textAlign:"center",color:"#1A3A5C",outline:"none"}}
                     maxLength={6}
                   />
                   <button
                     onClick={()=>{
                       const code = manualCodeInput.trim().toUpperCase();
-                      if(code.length < 4) { alert("올바른 코드를 입력해 주세요"); return; }
+                      if(code.length < 4) { alert(mpt("올바른 코드를 입력해 주세요")); return; }
                       setJoinCode(code);
                       setManualCodeInput("");
                       setShowMyPage(false);
                     }}
-                    style={{background:"linear-gradient(135deg,#2E75B6,#1A3A5C)",color:"white",border:"none",borderRadius:12,padding:"0 18px",fontSize:13,fontWeight:900,cursor:"pointer",flexShrink:0}}>
-                    참여하기
-                  </button>
+                    style={{background:"linear-gradient(135deg,#2E75B6,#1A3A5C)",color:"white",border:"none",borderRadius:12,padding:"0 18px",fontSize:13,fontWeight:900,cursor:"pointer",flexShrink:0}}>{mpt("참여하기")}</button>
                 </div>
               </div>
               {/* ✅ V435: KIIP 사회통합프로그램 진입 */}
               <div style={{background:"white",border:"2px solid #2E9E6B33",borderRadius:16,padding:"16px",marginBottom:16,boxShadow:"0 2px 12px rgba(46,158,107,.08)"}}>
-                <div style={{fontSize:13,fontWeight:900,color:"#2E9E6B",marginBottom:6}}>🇰🇷 KIIP 사회통합프로그램</div>
-                <div style={{fontSize:11,fontWeight:800,color:"#00A878",marginBottom:8}}>🔓 완주 안 해도 언제든 도전할 수 있어요!</div>
-                <div style={{fontSize:12,color:"#555",lineHeight:1.8,marginBottom:12}}>
-                  단원별 시험(1~50과)과 모의종합평가로 사회통합프로그램을 준비해요. 모의종합평가는 지금까지 배운 범위 안에서 문제가 나와요.
-                </div>
+                <div style={{fontSize:13,fontWeight:900,color:"#2E9E6B",marginBottom:6}}>{mpt("🇰🇷 KIIP 사회통합프로그램")}</div>
+                <div style={{fontSize:11,fontWeight:800,color:"#00A878",marginBottom:8}}>{mpt("🔓 완주 안 해도 언제든 도전할 수 있어요!")}</div>
+                <div style={{fontSize:12,color:"#555",lineHeight:1.8,marginBottom:12}}>{mpt("단원별 시험(1~50과)과 모의종합평가로 사회통합프로그램을 준비해요. 모의종합평가는 지금까지 배운 범위 안에서 문제가 나와요.")}</div>
                 <button onClick={()=>{setShowMyPage(false);setBegReady(true);setTab("kiip");}}
-                  style={{width:"100%",background:"linear-gradient(135deg,#2E9E6B,#00A878)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:13,fontWeight:900,cursor:"pointer"}}>
-                  🇰🇷 KIIP 학습·응시하러 가기 →
-                </button>
+                  style={{width:"100%",background:"linear-gradient(135deg,#2E9E6B,#00A878)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:13,fontWeight:900,cursor:"pointer"}}>{mpt("🇰🇷 KIIP 학습·응시하러 가기 →")}</button>
               </div>
               {/* TOPIK 인증 */}
               <div style={{background:"white",border:"2px solid #2E75B622",borderRadius:16,padding:"16px",marginBottom:16,boxShadow:"0 2px 12px rgba(46,117,182,.08)"}}>
-                <div style={{fontSize:13,fontWeight:900,color:"#2E75B6",marginBottom:10}}>🏆 TOPIK 인증</div>
-                <div style={{fontSize:12,color:"#555",lineHeight:1.8,marginBottom:12}}>TOPIK 성적표를 제출하면 학습 이력에 등록됩니다.<br/>관리자 확인 후 인증 배지가 발급됩니다.</div>
+                <div style={{fontSize:13,fontWeight:900,color:"#2E75B6",marginBottom:10}}>{mpt("🏆 TOPIK 인증")}</div>
+                <div style={{fontSize:12,color:"#555",lineHeight:1.8,marginBottom:12}}>{mpt("TOPIK 성적표를 제출하면 학습 이력에 등록됩니다.")}<br/>{mpt("관리자 확인 후 인증 배지가 발급됩니다.")}</div>
                 <button onClick={()=>{setShowMyPage(false);setTab("topik");}}
-                  style={{width:"100%",background:"linear-gradient(135deg,#2E75B6,#1565C0)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:13,fontWeight:900,cursor:"pointer"}}>
-                  🏆 TOPIK 성적 제출하기 →
-                </button>
+                  style={{width:"100%",background:"linear-gradient(135deg,#2E75B6,#1565C0)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:13,fontWeight:900,cursor:"pointer"}}>{mpt("🏆 TOPIK 성적 제출하기 →")}</button>
               </div>
               <div style={{fontSize:12,fontWeight:800,color:"#999",margin:"6px 2px 8px",letterSpacing:1}}>TOPIK Ⅰ</div>
               {/* ✅ V404: TOPIK I 모의고사 — 25단원(80시간 커리큘럼) 전부 완주해야 응시 자격이 생김.
                   자격 판정은 localStorage가 아닌 Firestore 원본(examUnitsFirestore)을 기준으로 함.
                   ✅ V427: 공용 컴포넌트(TopikMypageCard)로 리팩터링, 문구·스타일 동일 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅰ" examId="TOPIK1_R1" roundLabel=" 1회"
                 checking={examUnitsFirestore===null}
                 unlocked={examUnitsFirestore>=25 || isDev}
                 progressCurrent={examUnitsFirestore||0} progressTotal={25}
                 unlockedIntroFull="25단원을"
                 lockedIntroFull="서술어 25단원을 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}단원만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅰ: ${diff}단원만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}단원만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("{n}단원만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK1_BUTTONS} compact={false}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               {/* ✅ V471: TOPIK Ⅰ 2회차 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅰ" examId="TOPIK1_R2" roundLabel=" 2회"
                 checking={examUnitsFirestore===null}
                 unlocked={examUnitsFirestore>=25 || isDev}
                 progressCurrent={examUnitsFirestore||0} progressTotal={25}
                 unlockedIntroFull="25단원을"
                 lockedIntroFull="서술어 25단원을 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}단원만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅰ 2회: ${diff}단원만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}단원만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("{n}단원만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK1_BUTTONS} compact={false}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               {/* ✅ V486: TOPIK Ⅰ 3회차 — 1·2회차와 동일 자격조건(서술어 25단원 완주) 공유 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅰ" examId="TOPIK1_R3" roundLabel=" 3회"
                 checking={examUnitsFirestore===null}
                 unlocked={examUnitsFirestore>=25 || isDev}
                 progressCurrent={examUnitsFirestore||0} progressTotal={25}
                 unlockedIntroFull="25단원을"
                 lockedIntroFull="서술어 25단원을 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}단원만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅰ 3회: ${diff}단원만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}단원만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("{n}단원만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK1_BUTTONS} compact={false}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
@@ -43062,41 +43158,41 @@ export default function App() {
                   ⚠️ 소급 미반영 주의: V412 이전에 이미 5개 모듈을 다 끝낸 기존 회원은 Firestore에 기록이 없어
                   이 카드가 잠긴 채로 보일 수 있음(재풀이 전까지). 알려진 제약이며 후속 과제로 남겨둠.
                   ✅ V427: 공용 컴포넌트(TopikMypageCard)로 리팩터링, 문구·스타일 동일 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅱ" examId="TOPIK2_R1" roundLabel=" 1회"
                 checking={midModulesFirestore===null}
                 unlocked={(midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0)>=5 || isDev}
                 progressCurrent={midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0} progressTotal={5}
                 unlockedIntroFull="중급 모듈을"
                 lockedIntroFull="중급 모듈 5개를 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}개 모듈만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅱ: 중급 모듈 ${diff}개만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}개 모듈만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("중급 모듈 {n}개만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK2_BUTTONS} compact={false}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               {/* ✅ V473: TOPIK Ⅱ 2회차 — 1회차와 동일 자격조건(중급 모듈 5개 완료) 공유 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅱ" examId="TOPIK2_R2" roundLabel=" 2회"
                 checking={midModulesFirestore===null}
                 unlocked={(midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0)>=5 || isDev}
                 progressCurrent={midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0} progressTotal={5}
                 unlockedIntroFull="중급 모듈을"
                 lockedIntroFull="중급 모듈 5개를 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}개 모듈만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅱ 2회: 중급 모듈 ${diff}개만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}개 모듈만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("중급 모듈 {n}개만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK2_BUTTONS} compact={false}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
               {/* ✅ V485: TOPIK Ⅱ 3회차 — 1·2회차와 동일 자격조건(중급 모듈 5개 완료) 공유 */}
-              <TopikMypageCard
+              <TopikMypageCard langCode={hlc}
                 levelLabel="Ⅱ" examId="TOPIK2_R3" roundLabel=" 3회"
                 checking={midModulesFirestore===null}
                 unlocked={(midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0)>=5 || isDev}
                 progressCurrent={midModulesFirestore ? ["m1","pq","dc","sl","m3"].filter(k=>midModulesFirestore[k]).length : 0} progressTotal={5}
                 unlockedIntroFull="중급 모듈을"
                 lockedIntroFull="중급 모듈 5개를 모두 마치면 모의고사에 도전할 수 있어요."
-                lockedSuffixFull={diff=>`${diff}개 모듈만 더 하면 열려요! 🔓`}
-                lockedCompact={diff=>`TOPIK Ⅱ 3회: 중급 모듈 ${diff}개만 더 하면 응시 가능!`}
+                lockedSuffixFull={diff=>mpt("{n}개 모듈만 더 하면 열려요! 🔓",{n:diff})}
+                lockedCompact={diff=>mpt("중급 모듈 {n}개만 더 하면 응시 가능!",{n:diff})}
                 buttons={TOPIK2_BUTTONS} compact={false}
                 setShowMyPage={setShowMyPage} setExamView={setExamView}
               />
@@ -43112,12 +43208,12 @@ export default function App() {
               {/* ✅ V506: 서답형 채점 결과 공개 순서 설정 — 표현어휘 훈련 등에서 힌트를 먼저
                   볼지, 정답까지 한 번에 볼지 선택. 기본값(정답까지 한 번에 보기)은 기존 동작 그대로. */}
               <div style={{background:"white",border:"2px solid #2E75B622",borderRadius:16,padding:"16px",marginBottom:16,boxShadow:"0 2px 12px rgba(46,117,182,.08)"}}>
-                <div style={{fontSize:13,fontWeight:900,color:"#2E75B6",marginBottom:10}}>⚙️ 채점 결과 보기 방식</div>
-                <div style={{fontSize:11,color:"#999",marginBottom:10,lineHeight:1.5}}>표현어휘 훈련처럼 직접 답을 쓰는 훈련에서, 채점 결과를 어떻게 볼지 골라요.</div>
+                <div style={{fontSize:13,fontWeight:900,color:"#2E75B6",marginBottom:10}}>{mpt("⚙️ 채점 결과 보기 방식")}</div>
+                <div style={{fontSize:11,color:"#999",marginBottom:10,lineHeight:1.5}}>{mpt("표현어휘 훈련처럼 직접 답을 쓰는 훈련에서, 채점 결과를 어떻게 볼지 골라요.")}</div>
                 <div style={{display:"flex",flexDirection:"column",gap:8}}>
                   {[
-                    {v:"full", label:"정답까지 한 번에 보기", desc:"판정·설명·정답을 한 번에 모두 보여줘요 (기본값)"},
-                    {v:"hintFirst", label:"힌트 먼저 보기", desc:"판정·설명만 먼저 보고, 버튼을 눌러야 정답이 나와요"},
+                    {v:"full", label:mpt("정답까지 한 번에 보기"), desc:mpt("판정·설명·정답을 한 번에 모두 보여줘요 (기본값)")},
+                    {v:"hintFirst", label:mpt("힌트 먼저 보기"), desc:mpt("판정·설명만 먼저 보고, 버튼을 눌러야 정답이 나와요")},
                   ].map(opt => (
                     <button key={opt.v} onClick={()=>{
                       setGradeRevealMode(opt.v);
