@@ -66,7 +66,7 @@ async function generateUniqueMemberNo(uid) {
 // (TOPIK I unitsPassed와 동일한 설계 원칙)
 function markMidModuleDone(uid, moduleKey) {
   if (!uid) return;
-  updateDoc(doc(db, "users", uid), { [`midModulesDone.${moduleKey}`]: true }).catch(()=>{});
+  updateDoc(doc(db, "users", uid), { [`midModulesDone.${moduleKey}`]: true }).catch((e)=>{ console.warn("[midModulesDone] 저장 실패", moduleKey, e?.code); });
 }
 
 // ✅ V503: 표현어휘 훈련 결과 이력 저장 — 급수별 정답/오답 누적 카운트만 기록(최소 범위).
@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "622";
+const APP_VERSION = "623";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -20100,7 +20100,7 @@ function BegScreen({ user, onBack, begSpeak=false, onReady, onBrowse, onMidLevel
   useEffect(() => {
     if (!user?.uid || unitsPassed.length === 0) return;
     try {
-      updateDoc(doc(db, "users", user.uid), { unitsPassed }).catch(()=>{});
+      updateDoc(doc(db, "users", user.uid), { unitsPassed }).catch((e)=>{ console.warn("[unitsPassed] 저장 실패", e?.code); });
     } catch(e) {}
   }, [unitsPassed]);
 
