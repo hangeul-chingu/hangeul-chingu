@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "625";
+const APP_VERSION = "626";
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -34936,7 +34936,7 @@ function SpeakTab({level, uid, unlock, speaking, speak, begReady, browseMode, mi
       {/* ✅ V144: 아이폰 + Chrome 감지 시 Safari 안내 문구 */}
       {iosChrome && (
         <div style={{background:"#FFF3CD",border:"1px solid #FFD93D",borderRadius:12,padding:"10px 14px",marginBottom:6,fontSize:13,color:"#5D4037",textAlign:"center",lineHeight:1.55}}>
-          🍎 <strong>아이폰에서 음성 입력은 Safari로 열어주세요!</strong><br/>
+          🍎 <strong>아이폰에서 음성 입력을 쓰려면 Safari에서 열어 주세요!</strong><br/>
           <span style={{fontSize:12,color:"#888"}}>Chrome 앱은 마이크 기능을 지원하지 않아요.</span>
         </div>
       )}
