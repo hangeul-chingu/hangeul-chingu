@@ -227,7 +227,25 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "626";
+const APP_VERSION = "627";
+
+// ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
+//   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
+//   ※ 질문 번호(entry.*)와 선택지 글자는 구글 폼과 정확히 같아야 미리 채워짐. 폼을 고치면 여기도 확인할 것.
+const INQUIRY_FORM_BASE = "https://docs.google.com/forms/d/e/1FAIpQLSdu_cCZhAgrpdFpyWFkibvR0SJ0alRcAiUEPZRi70IC7G0NiQ/viewform";
+const FEEDBACK_FORM_URL = "https://forms.gle/Z7RWsogxtRcs4Byd6";
+const INQ_KIND = {
+  org: "기관 도입 (300명 초과 협의)",
+  report: "성과·증빙 서류 요청",
+  cert: "증명서 요청",
+};
+function inquiryFormUrl(kind, detail, email) {
+  let q = "?usp=pp_url";
+  if (kind) q += "&entry.237853281=" + encodeURIComponent(kind);
+  if (email) q += "&entry.656053025=" + encodeURIComponent(email);
+  if (detail) q += "&entry.1293476319=" + encodeURIComponent(detail);
+  return INQUIRY_FORM_BASE + q;
+}
 
 const C = {
   pink:"#FF6B9D", orange:"#FF8C42", yellow:"#FFD93D",
@@ -1652,7 +1670,8 @@ function Footer() {
       <div style={{fontSize:12,fontWeight:800,color:"#555",marginBottom:4}}>한글 친구 (Hangeul Chingu)</div>
       <div style={{fontSize:11,color:"#999",marginBottom:8}}>hangeul-chingu.com</div>
       <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap"}}>
-        <a href="mailto:roh053068@gmail.com" style={{fontSize:11,color:"#999",textDecoration:"underline"}}>문의하기</a>
+        <a href={INQUIRY_FORM_BASE} target="_blank" rel="noopener noreferrer" style={{fontSize:11,color:"#999",textDecoration:"underline"}}>문의하기</a>
+        <a href={FEEDBACK_FORM_URL} target="_blank" rel="noopener noreferrer" style={{fontSize:11,color:"#999",textDecoration:"underline"}}>의견 보내기</a>
         <button onClick={()=>setShowLegal(true)} style={{background:"none",border:"none",fontSize:11,color:"#999",textDecoration:"underline",cursor:"pointer",padding:0}}>
           개인정보처리방침 · 이용약관
         </button>
@@ -18586,23 +18605,9 @@ function QuoteTab({ teacherName }) {
           ※ 비용 명목: 디지털 학습 인프라 구축 및 AI 서버 유지 후원금<br/>
           ※ 300명 초과 기관은 별도 협의&nbsp;
           <button onClick={()=>{
-            const to = "roh053068@gmail.com";
-            const subject = encodeURIComponent("[한글 친구] 300명 초과 기관 도입 협의 요청");
-            const body = encodeURIComponent(
-              "안녕하세요, 한글 친구 담당자님.\n\n" +
-              "저는 " + teacherName + " 입니다.\n" +
-              "300명 초과 규모의 기관 도입을 협의하고 싶어 연락드립니다.\n\n" +
-              "━━━━━━━━━━━━━━━━━━━━\n" +
-              "▪ 기관명: (기관명을 입력해주세요)\n" +
-              "▪ 예상 학습자 수: (인원을 입력해주세요)\n" +
-              "▪ 운영 예정 기간: (기간을 입력해주세요)\n" +
-              "▪ 문의 내용: (자유롭게 작성해주세요)\n" +
-              "━━━━━━━━━━━━━━━━━━━━\n\n" +
-              "감사합니다."
-            );
             window.open(
-              `https://mail.google.com/mail/?view=cm&to=${to}&su=${subject}&body=${body}`,
-              "_blank"
+              inquiryFormUrl(INQ_KIND.org, "저는 " + teacherName + " 입니다.\n(기관명·예상 학습자 수·운영 예정 기간을 적어 주세요)"),
+              "_blank", "noopener,noreferrer"
             );
           }} style={{
             display:"inline-block",
@@ -18624,30 +18629,16 @@ function QuoteTab({ teacherName }) {
           소속 기관에 활동을 보고하시거나 후원 예산에 편성하실 때 필요한 서류(학습자 진도·활동 요약 등)가 있으시면 요청해주세요. 요청 내용에 맞춰 개발자가 직접 만들어 이메일로 회신드립니다.
         </div>
         <button onClick={()=>{
-          const to = "roh053068@gmail.com";
-          const subject = encodeURIComponent("[한글 친구] 성과 보고서/내부 보고용 서류 요청");
-          const body = encodeURIComponent(
-            "안녕하세요, 한글 친구 담당자님.\n\n" +
-            "저는 " + teacherName + " 입니다.\n" +
-            "소속 기관 내부 보고 또는 후원 예산 편성을 위해 아래와 같은 서류를 요청드립니다.\n\n" +
-            "━━━━━━━━━━━━━━━━━━━━\n" +
-            "▪ 소속 기관명: (기관명을 입력해주세요)\n" +
-            "▪ 필요한 서류 종류: (예: 학습자 진도 요약, 이용 현황 확인서 등)\n" +
-            "▪ 용도: (예: 이사회 보고, 후원 예산 편성 등)\n" +
-            "▪ 희망 기간: (필요하신 데이터 기간을 입력해주세요)\n" +
-            "━━━━━━━━━━━━━━━━━━━━\n\n" +
-            "감사합니다."
-          );
           window.open(
-            `https://mail.google.com/mail/?view=cm&to=${to}&su=${subject}&body=${body}`,
-            "_blank"
-          );
+          inquiryFormUrl(INQ_KIND.report, "저는 " + teacherName + " 입니다.\n(소속 기관명·필요한 서류 종류·용도·희망 기간을 적어 주세요)"),
+          "_blank", "noopener,noreferrer"
+        );
         }} style={{
           width:"100%", background:"white", color:"#2E75B6",
           border:"2px solid #2E75B655", borderRadius:16,
           padding:"13px 0", fontSize:14, fontWeight:800, cursor:"pointer"
         }}>
-          📊 성과 보고서 요청 메일 보내기
+          📊 성과 보고서 요청하기
         </button>
       </div>
     </div>
@@ -18759,11 +18750,10 @@ function CertRequestButton({ lang }) {
       setError(ct("errEmail"));
       return;
     }
-    const subject = encodeURIComponent("교육과정 표준 준수 증명서 요청");
-    const body = encodeURIComponent(
-      "안녕하세요,\n\n한글 친구(Hangeul Chingu) 교육과정 표준 준수 증명서를 요청합니다.\n\n요청자 이메일: " + trimmed + "\n\n감사합니다."
+    window.open(
+      inquiryFormUrl(INQ_KIND.cert, "교육과정 표준 준수 증명서를 요청합니다.", trimmed),
+      "_blank", "noopener,noreferrer"
     );
-    window.location.href = `mailto:roh053068@gmail.com?subject=${subject}&body=${body}`;
     setSent(true);
     setError("");
   }
