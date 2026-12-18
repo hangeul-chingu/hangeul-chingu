@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "627";
+const APP_VERSION = "630";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -1670,8 +1670,8 @@ function Footer() {
       <div style={{fontSize:12,fontWeight:800,color:"#555",marginBottom:4}}>한글 친구 (Hangeul Chingu)</div>
       <div style={{fontSize:11,color:"#999",marginBottom:8}}>hangeul-chingu.com</div>
       <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap"}}>
-        <a href={INQUIRY_FORM_BASE} target="_blank" rel="noopener noreferrer" style={{fontSize:11,color:"#999",textDecoration:"underline"}}>문의하기</a>
-        <a href={FEEDBACK_FORM_URL} target="_blank" rel="noopener noreferrer" style={{fontSize:11,color:"#999",textDecoration:"underline"}}>의견 보내기</a>
+        <a href={INQUIRY_FORM_BASE} target="_blank" rel="noopener noreferrer" style={{fontSize:11,color:C.muted,textDecoration:"underline"}}>문의하기</a>
+        <a href={FEEDBACK_FORM_URL} target="_blank" rel="noopener noreferrer" style={{fontSize:11,color:C.muted,textDecoration:"underline"}}>의견 보내기</a>
         <button onClick={()=>setShowLegal(true)} style={{background:"none",border:"none",fontSize:11,color:"#999",textDecoration:"underline",cursor:"pointer",padding:0}}>
           개인정보처리방침 · 이용약관
         </button>
@@ -18735,11 +18735,13 @@ function CertRequestButton({ lang }) {
     //    14개 언어 공통 불일치 발견·수정. 이 요청은 가격 견적이 아니라 커리큘럼의
     //    국제통용 한국어 표준 교육과정 준수를 증명하는 서류 요청임.
     btn:     {ko:"📄 교육과정 표준 준수 증명서 요청",vi:"📄 Yêu cầu chứng nhận chương trình",en:"📄 Request Curriculum Certificate",zh:"📄 请求课程认证证书",ja:"📄 カリキュラム認証依頼",id:"📄 Permintaan Sertifikat Kurikulum",ru:"📄 Запрос сертификата программы",th:"📄 ขอใบรับรองหลักสูตร",mn:"📄 Хөтөлбөрийн гэрчилгээ хүсэлт",uz:"📄 O'quv dasturi sertifikatini so'rash",es:"📄 Solicitar certificado del currículo",fr:"📄 Demander un certificat de programme",ne:"📄 पाठ्यक्रम प्रमाणपत्र अनुरोध",de:"📄 Lehrplan-Zertifikat anfordern",km:"📄 ស្នើសុំវិញ្ញាបនបត្របង្រៀន"},
-    desc:    {ko:"요청자 이메일을 입력하면 개발자에게 요청 메일이 발송됩니다. 증명서는 이메일로 회신드립니다.",vi:"Nhập email của bạn để gửi yêu cầu đến nhà phát triển. Chứng nhận sẽ được gửi qua email.",en:"Enter your email to send a request. The certificate will be sent back by email.",zh:"输入邮箱后将向开发者发送请求邮件，证书将通过邮件回复。",ja:"メールアドレスを入力すると開発者に申請が送られます。証明書はメールで返信されます。",id:"Masukkan email Anda untuk mengirim permintaan ke pengembang. Sertifikat akan dikirim melalui email.",ru:"Введите email для отправки запроса разработчику. Сертификат будет отправлен по email.",th:"ใส่อีเมลเพื่อส่งคำขอไปยังผู้พัฒนา ใบรับรองจะตอบกลับทางอีเมล",mn:"И-мэйлээ оруулбал хөгжүүлэгчид хүсэлт илгээгдэнэ. Гэрчилгээ и-мэйлээр ирнэ.",uz:"Emailingizni kiriting, so'rov ishlab chiquvchiga yuboriladi. Sertifikat email orqali javob beriladi.",es:"Introduce tu correo para enviar la solicitud. El certificado se enviará por correo electrónico.",fr:"Entrez votre e-mail pour envoyer une demande. Le certificat vous sera renvoyé par e-mail.",ne:"अनुरोध पठाउन आफ्नो इमेल राख्नुहोस्। प्रमाणपत्र इमेलबाट पठाइनेछ।",de:"Geben Sie Ihre E-Mail-Adresse ein, um eine Anfrage zu senden. Das Zertifikat wird per E-Mail zurückgesendet.",km:"បញ្ចូលអ៊ីមែលរបស់អ្នកដើម្បីផ្ញើសំណើ។ វិញ្ញាបនបត្រនឹងត្រូវផ្ញើត្រឡប់មកតាមអ៊ីមែល។"},
+    desc: {ko:"요청자 이메일을 입력하고 버튼을 누르면 요청 양식이 새 창으로 열립니다. 양식에서 「제출」 버튼을 눌러야 요청이 접수되며, 증명서는 이메일로 회신드립니다.",vi:"Nhập email của bạn rồi nhấn nút, biểu mẫu yêu cầu sẽ mở trong cửa sổ mới. Yêu cầu chỉ được tiếp nhận sau khi bạn nhấn “Gửi” trong biểu mẫu. Chứng nhận sẽ được gửi qua email.",en:"Enter your email and press the button to open the request form in a new window. Your request is received only after you press Submit in the form. The certificate will be sent back by email.",zh:"输入邮箱并点击按钮，申请表将在新窗口中打开。需在表单中点击“提交”后申请才会被接收，证书将通过邮件回复。",ja:"メールアドレスを入力してボタンを押すと、申請フォームが新しいウィンドウで開きます。フォームで「送信」ボタンを押すと申請が受け付けられ、証明書はメールで返信されます。",id:"Masukkan email Anda lalu tekan tombol; formulir permintaan akan terbuka di jendela baru. Permintaan baru diterima setelah Anda menekan Kirim di formulir. Sertifikat akan dikirim melalui email.",ru:"Введите email и нажмите кнопку — форма запроса откроется в новом окне. Запрос принимается только после нажатия «Отправить» в форме. Сертификат будет отправлен по email.",th:"ใส่อีเมลแล้วกดปุ่ม แบบฟอร์มคำขอจะเปิดในหน้าต่างใหม่ คำขอจะได้รับก็ต่อเมื่อกด “ส่ง” ในแบบฟอร์ม เราจะส่งใบรับรองให้ทางอีเมล",mn:"И-мэйлээ оруулаад товчийг дарвал хүсэлтийн маягт шинэ цонхонд нээгдэнэ. Маягт дээр “Илгээх” товчийг дарсны дараа хүсэлт хүлээн авагдана. Гэрчилгээ и-мэйлээр ирнэ.",uz:"Emailingizni kiriting va tugmani bosing — so'rov shakli yangi oynada ochiladi. So'rov shaklida “Yuborish” tugmasi bosilgandan keyingina qabul qilinadi. Sertifikat elektron pochta orqali yuboriladi.",es:"Introduce tu correo y pulsa el botón: el formulario de solicitud se abrirá en una ventana nueva. La solicitud solo se recibe cuando pulsas Enviar en el formulario. El certificado se enviará por correo electrónico.",fr:"Entrez votre e-mail et appuyez sur le bouton : le formulaire de demande s'ouvre dans une nouvelle fenêtre. La demande n'est reçue qu'après avoir appuyé sur Envoyer dans le formulaire. Le certificat vous sera renvoyé par e-mail.",ne:"इमेल राखेर बटन थिच्नुहोस्; अनुरोध फारम नयाँ विन्डोमा खुल्छ। फारममा “पेश गर्नुहोस्” थिचेपछि मात्र अनुरोध प्राप्त हुन्छ। प्रमाणपत्र इमेलबाट पठाइनेछ।",de:"Geben Sie Ihre E-Mail-Adresse ein und drücken Sie die Schaltfläche; das Anfrageformular öffnet sich in einem neuen Fenster. Die Anfrage geht erst ein, wenn Sie im Formular auf Senden klicken. Das Zertifikat wird per E-Mail zurückgesendet.",km:"បញ្ចូលអ៊ីមែលរបស់អ្នក ហើយចុចប៊ូតុង ទម្រង់សំណើនឹងបើកក្នុងបង្អួចថ្មី។ សំណើនឹងត្រូវបានទទួលបន្ទាប់ពីអ្នកចុច “បញ្ជូន” ក្នុងទម្រង់ប៉ុណ្ណោះ។ វិញ្ញាបនបត្រនឹងត្រូវផ្ញើត្រឡប់មកតាមអ៊ីមែល។"},
     placeholder:{ko:"요청자 이메일 주소",vi:"Địa chỉ email",en:"Your email address",zh:"申请人邮箱地址",ja:"申請者のメールアドレス",id:"Alamat email Anda",ru:"Ваш email адрес",th:"ที่อยู่อีเมลของคุณ",mn:"Таны и-мэйл хаяг",uz:"Sizning elektron pochta manzilingiz",es:"Tu correo electrónico",fr:"Votre adresse e-mail",ne:"तपाईंको इमेल ठेगाना",de:"Ihre E-Mail-Adresse",km:"អាសយដ្ឋានអ៊ីមែលរបស់អ្នក"},
-    sendBtn: {ko:"요청 메일 보내기",vi:"Gửi yêu cầu",en:"Send Request",zh:"发送请求邮件",ja:"申請メールを送る",id:"Kirim Permintaan",ru:"Отправить запрос",th:"ส่งคำขอ",mn:"Хүсэлт илгээх",uz:"So'rov yuborish",es:"Enviar solicitud",fr:"Envoyer la demande",ne:"अनुरोध पठाउनुहोस्",de:"Anfrage senden",km:"ផ្ញើសំណើ"},
+    sendBtn: {ko:"요청 양식 열기",vi:"Mở biểu mẫu yêu cầu",en:"Open Request Form",zh:"打开申请表",ja:"申請フォームを開く",id:"Buka Formulir Permintaan",ru:"Открыть форму запроса",th:"เปิดแบบฟอร์มคำขอ",mn:"Хүсэлтийн маягт нээх",uz:"So'rov shaklini ochish",es:"Abrir formulario de solicitud",fr:"Ouvrir le formulaire de demande",ne:"अनुरोध फारम खोल्नुहोस्",de:"Anfrageformular öffnen",km:"បើកទម្រង់សំណើ"},
     cancel:  {ko:"취소",vi:"Hủy",en:"Cancel",zh:"取消",ja:"キャンセル",id:"Batal",ru:"Отмена",th:"ยกเลิก",mn:"Цуцлах",uz:"Bekor qilish",es:"Cancelar",fr:"Annuler",ne:"रद्द गर्नुहोस्",de:"Abbrechen",km:"បោះបង់"},
-    success: {ko:"✅ 요청이 발송되었습니다! 이메일을 확인해 주세요.",vi:"✅ Yêu cầu đã được gửi! Vui lòng kiểm tra email.",en:"✅ Request sent! Please check your email.",zh:"✅ 请求已发送！请查看您的邮箱。",ja:"✅ 申請が送信されました！メールをご確認ください。",id:"✅ Permintaan terkirim! Silakan periksa email Anda.",ru:"✅ Запрос отправлен! Проверьте email.",th:"✅ ส่งคำขอแล้ว! กรุณาตรวจสอบอีเมล",mn:"✅ Хүсэлт илгээгдлээ! И-мэйлээ шалгана уу.",uz:"✅ So'rov yuborildi! Emailingizni tekshiring.",es:"✅ ¡Solicitud enviada! Revisa tu correo.",fr:"✅ Demande envoyée ! Veuillez vérifier votre e-mail.",ne:"✅ अनुरोध पठाइयो! कृपया आफ्नो इमेल जाँच्नुहोस्।",de:"✅ Anfrage gesendet! Bitte prüfen Sie Ihre E-Mails.",km:"✅ បានផ្ញើសំណើ! សូមពិនិត្យអ៊ីមែលរបស់អ្នក។"},
+    success: {ko:"📝 요청 양식을 새 창으로 열도록 했습니다. 새 창에서 「제출」 버튼을 눌러야 요청이 접수됩니다. 새 창이 보이지 않으면 팝업 차단을 풀고 아래 버튼으로 다시 열어 주세요.",vi:"📝 Đã thử mở biểu mẫu yêu cầu trong cửa sổ mới. Bạn cần nhấn nút “Gửi” trong cửa sổ đó thì yêu cầu mới được tiếp nhận. Nếu không thấy cửa sổ, hãy bỏ chặn cửa sổ bật lên rồi mở lại bằng nút bên dưới.",en:"📝 The request form was set to open in a new window. Your request is received only after you press Submit there. If you don't see the window, allow pop-ups and reopen the form with the button below.",zh:"📝 已尝试在新窗口中打开申请表。需在新窗口中点击“提交”按钮，申请才会被接收。如果没有看到新窗口，请允许弹出窗口后点击下方按钮重新打开。",ja:"📝 申請フォームを新しいウィンドウで開こうとしました。新しいウィンドウで「送信」ボタンを押すと申請が受け付けられます。ウィンドウが表示されない場合は、ポップアップのブロックを解除して下のボタンからもう一度開いてください。",id:"📝 Sudah dicoba membuka formulir permintaan di jendela baru. Permintaan baru diterima setelah Anda menekan tombol Kirim di sana. Jika jendela tidak terlihat, izinkan pop-up lalu buka lagi dengan tombol di bawah.",ru:"📝 Мы попытались открыть форму запроса в новом окне. Запрос принимается только после нажатия кнопки «Отправить» в ней. Если окно не появилось, разрешите всплывающие окна и откройте форму снова кнопкой ниже.",th:"📝 ได้พยายามเปิดแบบฟอร์มคำขอในหน้าต่างใหม่แล้ว คำขอจะได้รับก็ต่อเมื่อกดปุ่ม “ส่ง” ในหน้าต่างนั้น หากไม่เห็นหน้าต่าง ให้อนุญาตป๊อปอัปแล้วเปิดอีกครั้งด้วยปุ่มด้านล่าง",mn:"📝 Хүсэлтийн маягтыг шинэ цонхонд нээхийг оролдлоо. Тэнд “Илгээх” товчийг дарсны дараа л хүсэлт хүлээн авагдана. Цонх харагдахгүй бол попап хаалтыг зөвшөөрөөд доорх товчоор дахин нээнэ үү.",uz:"📝 So'rov shaklini yangi oynada ochishga urinildi. So'rov u yerdagi “Yuborish” tugmasi bosilgandan keyingina qabul qilinadi. Oyna ko'rinmasa, qalqib chiquvchi oynalarga ruxsat berib, quyidagi tugma bilan qayta oching.",es:"📝 Se intentó abrir el formulario de solicitud en una ventana nueva. La solicitud solo se recibe cuando pulsas el botón Enviar allí. Si no ves la ventana, permite las ventanas emergentes y vuelve a abrirlo con el botón de abajo.",fr:"📝 Nous avons essayé d'ouvrir le formulaire de demande dans une nouvelle fenêtre. La demande n'est reçue qu'après avoir appuyé sur le bouton Envoyer. Si vous ne voyez pas la fenêtre, autorisez les pop-ups et rouvrez le formulaire avec le bouton ci-dessous.",ne:"📝 अनुरोध फारम नयाँ विन्डोमा खोल्ने प्रयास गरियो। त्यहाँ “पेश गर्नुहोस्” बटन थिचेपछि मात्र अनुरोध प्राप्त हुन्छ। विन्डो नदेखिए पप-अप अनुमति दिएर तलको बटनले फेरि खोल्नुहोस्।",de:"📝 Es wurde versucht, das Anfrageformular in einem neuen Fenster zu öffnen. Die Anfrage geht erst ein, wenn Sie dort auf die Schaltfläche Senden klicken. Falls Sie das Fenster nicht sehen, erlauben Sie Pop-ups und öffnen Sie das Formular mit der Schaltfläche unten erneut.",km:"📝 បានព្យាយាមបើកទម្រង់សំណើក្នុងបង្អួចថ្មី។ សំណើនឹងត្រូវបានទទួលបន្ទាប់ពីអ្នកចុចប៊ូតុង “បញ្ជូន” នៅទីនោះប៉ុណ្ណោះ។ ប្រសិនបើមិនឃើញបង្អួច សូមអនុញ្ញាតផុស-អាប់ ហើយបើកម្តងទៀតដោយប៊ូតុងខាងក្រោម។"},
+    reopen: {ko:"요청 양식 다시 열기",vi:"Mở lại biểu mẫu",en:"Reopen Request Form",zh:"重新打开申请表",ja:"申請フォームをもう一度開く",id:"Buka Ulang Formulir",ru:"Открыть форму снова",th:"เปิดแบบฟอร์มอีกครั้ง",mn:"Маягтыг дахин нээх",uz:"Shaklni qayta ochish",es:"Reabrir formulario",fr:"Rouvrir le formulaire",ne:"फारम फेरि खोल्नुहोस्",de:"Formular erneut öffnen",km:"បើកទម្រង់ម្តងទៀត"},
+    close: {ko:"닫기",vi:"Đóng",en:"Close",zh:"关闭",ja:"閉じる",id:"Tutup",ru:"Закрыть",th:"ปิด",mn:"Хаах",uz:"Yopish",es:"Cerrar",fr:"Fermer",ne:"बन्द गर्नुहोस्",de:"Schließen",km:"បិទ"},
     errEmail:{ko:"올바른 이메일 주소를 입력해 주세요",vi:"Vui lòng nhập địa chỉ email hợp lệ",en:"Please enter a valid email address",zh:"请输入有效的邮箱地址",ja:"正しいメールアドレスを入力してください",id:"Masukkan alamat email yang valid",ru:"Введите корректный email адрес",th:"กรุณาใส่ที่อยู่อีเมลที่ถูกต้อง",mn:"Зөв и-мэйл хаяг оруулна уу",uz:"To'g'ri elektron pochta manzilini kiriting",es:"Introduce un correo electrónico válido",fr:"Veuillez entrer une adresse e-mail valide",ne:"कृपया मान्य इमेल ठेगाना राख्नुहोस्",de:"Bitte geben Sie eine gültige E-Mail-Adresse ein",km:"សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ"},
   };
   const ct = (key) => CERT_T[key]?.[lc] ?? CERT_T[key]?.en ?? CERT_T[key]?.ko ?? "";
@@ -18758,6 +18760,16 @@ function CertRequestButton({ lang }) {
     setError("");
   }
 
+  // ✅ V629: 팝업이 막혔거나 새 창을 놓쳤을 때 같은 주소로 다시 열기(이메일은 입력창 값 그대로)
+  function handleReopen() {
+    const trimmed = email.trim();
+    if (!trimmed) return;
+    window.open(
+      inquiryFormUrl(INQ_KIND.cert, "교육과정 표준 준수 증명서를 요청합니다.", trimmed),
+      "_blank", "noopener,noreferrer"
+    );
+  }
+
   if (!open) return (
     <button onClick={()=>setOpen(true)} style={{display:"inline-flex",alignItems:"center",gap:8,background:"white",border:"2px solid #2E75B655",borderRadius:50,padding:"11px 22px",color:"#2E75B6",fontWeight:800,fontSize:14,boxShadow:"0 4px 16px #2E75B625",cursor:"pointer",WebkitTapHighlightColor:"transparent"}}>
       {ct("btn")}
@@ -18768,16 +18780,25 @@ function CertRequestButton({ lang }) {
     <div style={{width:"100%",maxWidth:360,background:"white",border:"2px solid #2E75B655",borderRadius:20,padding:"18px 20px",boxShadow:"0 4px 16px #2E75B625"}}>
       <div style={{fontSize:13,fontWeight:800,color:"#2E75B6",marginBottom:4}}>{ct("btn")}</div>
       <div style={{fontSize:12,color:"#888",marginBottom:12,lineHeight:1.6}}>{ct("desc")}</div>
-      {sent ? (
+      {sent ? (<>
         <div style={{background:"#E8F5EE",border:"1px solid #00C896",borderRadius:10,padding:"10px 14px",fontSize:13,color:"#1E6B3C",fontWeight:600}}>
           {ct("success")}
         </div>
-      ) : (<>
+        <div style={{display:"flex",gap:8,marginTop:10}}>
+          <button onClick={handleReopen} style={{flex:1,background:"linear-gradient(135deg,#2E75B6,#1A3A5C)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:14,fontWeight:800,cursor:"pointer"}}>
+            {ct("reopen")}
+          </button>
+          <button onClick={()=>{setOpen(false);setSent(false);setEmail("");setError("");}} style={{padding:"11px 16px",background:"#f5f5f5",border:"none",borderRadius:50,fontSize:13,color:C.muted,cursor:"pointer"}}>
+            {ct("close")}
+          </button>
+        </div>
+      </>) : (<>
         <input
           value={email}
           onChange={e=>{setEmail(e.target.value);setError("");}}
           placeholder={ct("placeholder")}
           type="email"
+          maxLength={254}
           style={{width:"100%",padding:"11px 14px",borderRadius:12,border:`1.5px solid ${error?"#E53935":"#2E75B644"}`,outline:"none",fontSize:14,marginBottom:error?6:10,boxSizing:"border-box"}}
         />
         {error&&<div style={{fontSize:12,color:"#E53935",marginBottom:8}}>{error}</div>}
@@ -19460,6 +19481,24 @@ function SiteMapButton({ role = "learner", current, prev, isAdmin = false, style
         </div>
       )}
     </>
+  );
+}
+
+// ✅ V628: 마이페이지(로그인한 뒤 화면)에서도 문의·의견 폼으로 갈 수 있게 하는 링크 2개.
+//   푸터는 로그인 화면에만 있어 자동 로그인 사용자는 볼 수 없었음. 폼 주소는 V627 상수를 그대로 사용.
+const INQUIRY_LINK_T = {
+  inq: {ko:"문의하기",vi:"Liên hệ",en:"Contact us",zh:"联系我们",ja:"お問い合わせ",id:"Hubungi kami",ru:"Связаться с нами",th:"ติดต่อเรา",mn:"Холбоо барих",uz:"Bog'lanish",es:"Contáctanos",fr:"Nous contacter",ne:"सम्पर्क गर्नुहोस्",de:"Kontakt",km:"ទាក់ទងយើង"},
+  fb:  {ko:"의견 보내기",vi:"Gửi ý kiến",en:"Send feedback",zh:"提交意见",ja:"ご意見を送る",id:"Kirim masukan",ru:"Отправить отзыв",th:"ส่งความคิดเห็น",mn:"Санал илгээх",uz:"Fikr yuborish",es:"Enviar comentarios",fr:"Envoyer un avis",ne:"प्रतिक्रिया पठाउनुहोस्",de:"Feedback senden",km:"ផ្ញើមតិយោបល់"},
+};
+function InquiryLinks({ lang }) {
+  const lc = lang || "ko";
+  const tt = (k) => INQUIRY_LINK_T[k]?.[lc] ?? INQUIRY_LINK_T[k]?.en ?? INQUIRY_LINK_T[k]?.ko ?? "";
+  const st = {fontSize:11,color:C.muted,textDecoration:"underline"};
+  return (
+    <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap",marginTop:12}}>
+      <a href={INQUIRY_FORM_BASE} target="_blank" rel="noopener noreferrer" style={st}>{tt("inq")}</a>
+      <a href={FEEDBACK_FORM_URL} target="_blank" rel="noopener noreferrer" style={st}>{tt("fb")}</a>
+    </div>
   );
 }
 
@@ -42525,6 +42564,7 @@ export default function App() {
               </button>
               {renderPwaAddBtn()}
               <SiteMapButton role="learner" current="mypage" prev={siteMapPrev} lang={hlc} browseMode={browseMode}/>
+              <InquiryLinks lang={hlc}/>
               <AppVersionLabel/>
             </div>
           </div>
@@ -42918,6 +42958,7 @@ export default function App() {
               <button onClick={()=>setShowMyPage(false)} style={{width:"100%",padding:"13px 0",background:"linear-gradient(135deg,#9C6FDE,#C084FC)",border:"none",borderRadius:50,color:"white",fontSize:14,fontWeight:900,cursor:"pointer"}}>{mpt("계속 학습하기 →")}</button>
               {renderPwaAddBtn()}
               <SiteMapButton role="learner" current="mypage" prev={siteMapPrev} lang={hlc} browseMode={browseMode}/>
+              <InquiryLinks lang={hlc}/>
               <AppVersionLabel/>
             </div>
           </div>
@@ -43238,6 +43279,7 @@ export default function App() {
               </button>
               {renderPwaAddBtn()}
               <SiteMapButton role="learner" current="mypage" prev={siteMapPrev} lang={hlc} browseMode={browseMode}/>
+              <InquiryLinks lang={hlc}/>
               <AppVersionLabel/>
             </div>
           </div>
