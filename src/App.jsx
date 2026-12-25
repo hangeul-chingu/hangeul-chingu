@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "632";
+const APP_VERSION = "633";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -35040,7 +35040,7 @@ function SpeakTab({level, uid, unlock, speaking, speak, begReady, browseMode, mi
                 <div style={{fontSize:11,color:"#8860C9",marginBottom:8,lineHeight:1.5}}>{h.definition}</div>
                 <div style={{display:"flex",flexDirection:"column",gap:6}}>
                   {examples.map((ex, i) => (
-                    <button key={i} onClick={()=>{ setInput(ex); setHintsOpen(false); setHintCat(null); }}
+                    <button key={i} onClick={()=>{ setInput(prev => (prev.trim() ? prev.trimEnd() + " " + ex : ex).slice(0, SEC.MAX_LEN)); setHintsOpen(false); setHintCat(null); }}
                       style={{textAlign:"left",padding:"8px 12px",borderRadius:12,border:"1px solid #9C6FDE44",background:"white",color:"#555",fontSize:13,lineHeight:1.5,cursor:"pointer",WebkitTapHighlightColor:"transparent"}}>
                       {ex}
                     </button>
@@ -37429,25 +37429,31 @@ function TopikCertTab({ user, onGoToKiip }) {
 }
 
 // ✅ V341: 화용 퀴즈 데이터 (모듈 2 — 맥락·함의 훈련)
+// ✅ V633: 질문을 하나의 기준으로 고침 · hint = 틀렸을 때 정답보다 먼저 보여 주는 도움말(AI 없음)
 const DISCOURSE_QUIZ = [
   { context:["투안: '오늘 발표가 너무 떨렸어요. 실수도 했고요.'", "마리아: (          )"],
-    q:"마리아의 가장 자연스러운 반응은?",
+    q:"조언하기 전에 상대의 마음을 먼저 알아주는 말은?",
+    hint:"투안은 지금 떨리고 속상해요. 해결 방법보다 투안의 마음을 먼저 말해 주는 문장을 찾아보세요.",
     opts:["'다음엔 잘 하면 되죠.'","'많이 떨리셨겠어요. 그래도 끝까지 하셨잖아요!'","'저도 발표가 싫어요.'","'왜 실수를 했어요?'"],
     ans:1, exp:"상대방이 힘든 감정을 표현할 때는 먼저 공감해 주는 게 자연스러워요. '많이 떨리셨겠어요'처럼 상대의 감정을 인정해 주는 표현이 한국어 대화에서 중요한 역할을 해요. 💡 선택지1('다음엔 잘 하면 되죠')도 틀린 말은 아니지만, 감정을 인정하기 전에 조언부터 하면 차갑게 들릴 수 있어요 — 순서가 중요해요: 공감 먼저, 조언은 그 다음(또는 안 해도 괜찮아요)." },
   { context:["유지: '이번 주말에 같이 등산 갈 수 있어요?'", "마리아: (          )"],
     q:"마리아가 거절할 때 가장 자연스러운 표현은?",
+    hint:"상대가 서운하지 않고, 앞으로도 함께하고 싶은 마음이 느껴지는 문장을 찾아보세요.",
     opts:["'싫어요.'","'등산은 별로예요.'","'이번 주말은 좀 어려울 것 같아요. 다음에 꼭 같이 가요!'","'못 가요.'"],
     ans:2, exp:"한국어에서 거절할 때는 이유를 부드럽게 말하고 다음 기회를 제안하는 게 자연스러워요. '어려울 것 같아요'는 완곡한 거절 표현이고, '다음에 꼭'은 관계를 유지하는 표현이에요. 💡 '싫어요'나 '못 가요'는 문법적으로는 맞지만, 이유와 다음 기회 없이 딱 끝내면 단절처럼 느껴져요 — 한국어 거절은 '완곡한 이유 + 다음 기회 제안'이 한 세트예요." },
-  { context:["투안: '마리아 씨, 한국어 정말 잘하시네요!'", "마리아: (          )"],
-    q:"칭찬을 받았을 때 한국어로 가장 자연스러운 반응은?",
-    opts:["'맞아요, 저 잘하죠?'","'아니에요, 아직 많이 부족해요.'","'고마워요. 당신도 잘해요.'","'별말씀을요. 덕분이에요.'"],
+  { context:["상황: 마리아는 그동안 투안과 함께 연습했어요.", "투안: '마리아 씨, 한국어 정말 잘하시네요!'", "마리아: (          )"],
+    q:"칭찬을 겸손하게 받고 상대의 도움도 떠올리는 말은?",
+    hint:"투안도 그동안 같이 연습했어요. 투안의 도움을 떠올리게 하는 문장을 찾아보세요.",
+    opts:["'맞아요, 저 잘하죠?'","'아, 네. 그런데 점심 뭐 드세요?'","'고마워요. 당신도 잘해요.'","'별말씀을요. 덕분이에요.'"],
     ans:3, exp:"한국 문화에서는 칭찬을 받았을 때 바로 동의하기보다 겸손하게 받는 것이 자연스러워요. '별말씀을요. 덕분이에요'처럼 감사하면서 공을 돌리는 표현이 좋아요. 💡 선택지3('당신도 잘해요')도 나쁘진 않지만, 칭찬을 곧바로 되돌려주면 '내 칭찬을 인정했다'는 느낌이 들 수 있어요. '덕분이에요'처럼 공을 상황·상대에게 돌리며 낮추는 표현이 한국어식 겸손에 더 가까워요." },
   { context:["유지: '이 보고서 검토 좀 해 주실 수 있어요?'", "투안: '(          )'"],
-    q:"부탁을 수락할 때 가장 자연스러운 표현은?",
+    q:"부탁을 들어주면서 언제까지인지도 확인하는 말은?",
+    hint:"일을 맡을 때 '네' 다음에 무엇을 더 확인하면 좋을까요?",
     opts:["'알겠어요.'","'네, 물론이죠! 언제까지 필요해요?'","'왜요?'","'그건 제 일이 아닌데요.'"],
     ans:1, exp:"부탁을 수락할 때 단순히 '알겠어요'보다 '물론이죠!'처럼 적극적인 표현과 함께 '언제까지'처럼 구체적인 확인을 하는 것이 협력적인 대화 자세를 보여줘요. 💡 '알겠어요'도 수락이긴 하지만 다소 사무적으로 들릴 수 있어요. 직장 대화에서는 '수락 + 확인 질문(언제까지·어떻게)'을 한 세트로 묻는 게 '같이 잘 해보자'는 적극적인 신호가 돼요." },
   { context:["마리아: '도와주셔서 정말 감사합니다!'", "유지: (          )"],
-    q:"감사 인사를 받았을 때 가장 자연스러운 반응은?",
+    q:"감사에 답하며 다음에도 돕겠다는 뜻을 전하는 말은?",
+    hint:"상대가 다음에도 편하게 부탁할 수 있는 말을 찾아보세요.",
     opts:["'알아요.'","'천만에요! 또 필요하면 언제든지 말해요.'","'그냥 한 거예요.'","'감사는요, 당연히 해야죠.'"],
     ans:1, exp:"'천만에요'는 감사에 응하는 전통적인 표현이에요. 여기에 '또 필요하면 언제든지'를 더하면 관계를 따뜻하게 유지하는 대화가 완성돼요. 한국어 대화에서 마무리 표현이 중요해요. 💡 선택지3·4('그냥 한 거예요', '감사는요, 당연히 해야죠')도 겸손한 표현이지만, 거기서 대화가 끝나는 느낌이 들어요. '또 필요하면 언제든지'처럼 앞으로의 관계까지 이어주는 마무리가 더 따뜻하게 들려요." },
 ];
@@ -37461,7 +37467,7 @@ const VOCAB_OUTPUT_QUIZ = [
     exp: "'덕분에'는 상대방의 행동 덕분에 좋은 결과가 생겼을 때 쓰는 표현이에요. 감사 표현에 '덕분에 ~했어요'를 붙이면 훨씬 자연스럽고 풍부해져요. 💡 '덕분에 기분이 좋아요'는 친구 사이 일상체 표현이에요. 직장이나 공식적인 자리에서는 '덕분에 좋은 결과를 얻었습니다' 또는 '모두 ○○님 덕분입니다'처럼 격식체로 바꿔 쓰면 더 적절해요.",
     vocab: "덕분에" },
   { situation: "버스에서 자리를 양보받았어요. 자리에 앉으면서 뭐라고 할까요?",
-    q: "이 상황에서 가장 적절한 말은?",
+    q: "고마움과 함께 앉겠다는 뜻을 전하는 말은?",
     opts: ["'왜 주세요?'", "'감사합니다, 앉을게요.'", "'괜찮아요, 저도 곧 내려요.'", "'어, 고마워요.'"],
     ans: 1,
     exp: "'앉을게요'는 상대방의 행동을 자연스럽게 수용하는 표현이에요. 상황에 맞게 '-을게요'를 쓰면 의도를 부드럽게 전달할 수 있어요. 💡 '-을게요'(앉을게요)는 친구·일상 대화에서 쓰는 해요체예요. 회사나 공식 자리에서 같은 의도를 말할 때는 '-겠습니다'로 바꿔서 '앉겠습니다', '하겠습니다'처럼 표현하면 더 격식 있게 들려요.",
@@ -37487,24 +37493,30 @@ const VOCAB_OUTPUT_QUIZ = [
 ];
 
 const PRAGMATIC_QUIZ = [
-  { q:"친구가 갑자기 '밥 먹었어?'라고 문자를 보냈어요. 이 말의 진짜 의미는?",
+  { q:"오랜만에 연락한 선배가 오후 4시에 '잘 지내지? 밥은 먹었어?'라고 했어요. 이 말의 진짜 의미는?",
+    hint:"오랜만에 온 연락이고, 오후 4시는 보통 식사 시간이 아니에요. 선배는 무엇이 궁금할까요?",
     opts:["식사 여부를 묻는 질문이에요","안부를 묻는 인사예요","같이 밥 먹자는 제안이에요","배가 고프다는 표현이에요"],
-    ans:1, exp:"한국어에서 '밥 먹었어?'는 식사 여부보다 '잘 지내?'처럼 안부를 묻는 인사로 쓰일 때가 많아요. 특히 친한 사이에서 자주 써요." },
-  { q:"회의에서 새 프로젝트를 제안했더니 상사가 '생각해 볼게요'라고 했어요. 이 말의 의미는?",
+    ans:1, exp:"한국어에서 '밥 먹었어?'는 식사 여부보다 '잘 지내?'처럼 안부를 묻는 인사로 쓰일 때가 많아요. 특히 친한 사이에서 자주 써요. 다른 상황에서는 다른 뜻이 될 수 있어요." },
+  { q:"회의에서 새 프로젝트를 제안했더니 상사가 눈을 피하며 '음… 생각해 볼게요' 하고 다음 이야기로 넘어갔어요. 회의가 끝날 때까지 그 제안은 다시 나오지 않았어요. 이 말의 의미는?",
+    hint:"상사는 눈을 피하고 바로 다음 이야기로 넘어갔어요. 제안이 마음에 들었다면 어떻게 했을까요?",
     opts:["적극적으로 검토하겠다는 뜻이에요","나중에 다시 얘기하자는 뜻이에요","거절하는 표현일 가능성이 높아요","찬성한다는 뜻이에요"],
-    ans:2, exp:"'생각해 볼게요'는 직접 '싫다'고 말하기 어려울 때 완곡하게 거절하는 표현으로 자주 쓰여요. 한국어에서는 직접 거절보다 이런 간접 표현을 많이 사용해요." },
-  { q:"친구와 카페에 있는데 친구가 '좀 덥다'라고 했어요. 이 말의 진짜 의도는?",
+    ans:2, exp:"'생각해 볼게요'는 직접 '싫다'고 말하기 어려울 때 완곡하게 거절하는 표현으로 자주 쓰여요. 한국어에서는 직접 거절보다 이런 간접 표현을 많이 사용해요. 다른 상황에서는 다른 뜻이 될 수 있어요." },
+  { q:"친구와 카페에 있는데 친구가 손으로 부채질하며 창문 옆에 앉은 나에게 '좀 덥다'라고 했어요. 이 말의 진짜 의도는?",
+    hint:"친구는 손으로 부채질을 하고 있고, 나는 창문 옆에 있어요. 친구는 내가 무엇을 해 주면 좋을까요?",
     opts:["날씨에 대해 이야기하고 싶은 거예요","창문이나 에어컨을 조절해 달라는 뜻이에요","옷을 너무 많이 입었다는 뜻이에요","운동을 너무 많이 했다는 뜻이에요"],
-    ans:1, exp:"'좀 덥다'는 단순한 날씨 이야기가 아니라 '창문 좀 열어줘' 또는 '에어컨 좀 켜줘'처럼 행동을 요청하는 함의가 담겨 있어요. 이것을 '간접 화행'이라고 해요." },
-  { q:"오랜 친구 집에서 이야기하다가 친구가 '시간이 늦었네요'라고 했어요. 이 말의 의미는?",
+    ans:1, exp:"'좀 덥다'는 단순한 날씨 이야기가 아니라 '창문 좀 열어줘' 또는 '에어컨 좀 켜줘'처럼 행동을 요청하는 함의가 담겨 있어요. 이것을 '간접 화행'이라고 해요. 다른 상황에서는 다른 뜻이 될 수 있어요." },
+  { q:"밤 11시에 친구 집에서 이야기하고 있는데, 친구 어머니가 하품하며 찻잔을 치우고 '시간이 늦었네요'라고 하셨어요. 이 말의 의미는?",
+    hint:"밤 11시예요. 친구 어머니가 하품하며 찻잔을 치우는 것은 어떤 마음을 보여 줄까요?",
     opts:["시계가 맞지 않는다는 뜻이에요","약속 시간에 늦었다는 뜻이에요","슬슬 자리를 마무리하자는 신호예요","내일 일찍 일어나야 한다는 뜻이에요"],
-    ans:2, exp:"'시간이 늦었네요'는 직접 '이제 가세요'라고 말하지 않고 방문객이 갈 때가 됐다고 부드럽게 알려주는 표현이에요. 한국에서 자주 쓰는 간접 표현이에요." },
-  { q:"처음 만난 한국인이 헤어질 때 '우리 언제 한번 봐요!'라고 했어요. 이 말은?",
+    ans:2, exp:"'시간이 늦었네요'는 직접 '이제 가세요'라고 말하지 않고 방문객이 갈 때가 됐다고 부드럽게 알려주는 표현이에요. 한국에서 자주 쓰는 간접 표현이에요. 다른 상황에서는 다른 뜻이 될 수 있어요." },
+  { q:"처음 만난 한국인이 헤어질 때 연락처나 날짜를 묻지 않고 손을 흔들며 '언제 한번 봐요!'라고 했어요. 이 말은?",
+    hint:"연락처도 날짜도 묻지 않았어요. 진짜 약속을 잡을 때는 무엇을 물어볼까요?",
     opts:["구체적인 약속을 잡자는 제안이에요","다음에 또 만나고 싶다는 인사예요","연락처를 달라는 뜻이에요","다음 주에 만나자는 뜻이에요"],
-    ans:1, exp:"'우리 언제 한번 봐요'는 실제 약속이 아니라 '또 만나면 좋겠다'는 의미의 사교적 인사예요. 구체적인 날짜나 장소가 없다면 대부분 빈말에 가까운 표현이에요." },
-  { q:"카페에서 주문한 음식이 나왔는데 맛이 별로였어요. 직원이 '맛이 어떠세요?'라고 물었을 때 한국인 친구가 '괜찮아요'라고 했어요. 이 말은?",
+    ans:1, exp:"'언제 한번 봐요'는 실제 약속이 아니라 '또 만나면 좋겠다'는 의미의 사교적 인사예요. 다른 상황에서는 다른 뜻이 될 수 있어요." },
+  { q:"카페에서 직원이 '맛이 어떠세요?'라고 물었어요. 음식을 거의 남긴 친구가 바로 대답하지 못하고 '아… 괜찮아요'라고 했어요. 이 말은?",
+    hint:"친구는 음식을 거의 남겼고, 바로 대답하지 못했어요. 정말 맛있었다면 어떻게 했을까요?",
     opts:["맛이 정말 좋다는 뜻이에요","맛이 보통이거나 별로지만 직접 말하기 어려운 거예요","추가 주문을 하겠다는 뜻이에요","음식에 문제가 없다는 뜻이에요"],
-    ans:1, exp:"'괜찮아요'는 상황에 따라 '좋아요'가 아니라 '별로지만 그냥 먹겠다'는 의미일 때가 많아요. 한국에서는 부정적인 감정을 직접 표현하기보다 '괜찮아요'로 넘기는 경우가 흔해요." },
+    ans:1, exp:"'괜찮아요'는 상황에 따라 '좋아요'가 아니라 '별로지만 직접 말하기 어렵다'는 의미일 때가 많아요. 한국에서는 부정적인 감정을 직접 표현하기보다 '괜찮아요'로 넘기는 경우가 흔해요. 다른 상황에서는 다른 뜻이 될 수 있어요." },
 ];
 
 // ════════════════════════════════════════════════════════
@@ -37646,6 +37658,71 @@ function MyWritings({ uid, lang, onBack }) {
   );
 }
 
+// ✅ V633: 논술 탭 새 안내 문구(고정 문구, AI 없음) — 없는 언어는 영어로
+const WRITE_T = {
+  hintQ: {
+    ko: "요즘 어디에서 무엇을 봤어요?",
+    en: "What have you seen recently, and where?",
+    zh: "你最近在哪里看到了什么？",
+    vi: "Gần đây bạn đã thấy điều gì, ở đâu?",
+  },
+  hintQAdv: {
+    ko: "이 현상은 누구에게, 어떤 상황에서 나타나고 있나요?",
+    en: "Who does this phenomenon affect, and in what situations?",
+    zh: "这种现象出现在哪些人身上、什么情况下？",
+    vi: "Hiện tượng này xảy ra với ai, trong hoàn cảnh nào?",
+  },
+  hintStart: {
+    ko: "이렇게 시작해 보세요. 뒷부분은 직접 써 보세요.",
+    en: "Start like this. Write the rest yourself.",
+    zh: "可以这样开头，后面请自己写。",
+    vi: "Hãy bắt đầu như thế này. Phần sau bạn tự viết nhé.",
+  },
+  topicPicked: { ko: "고른 주제", en: "Your topic", zh: "选择的主题", vi: "Chủ đề đã chọn" },
+  privacy: {
+    ko: "🔐 이름·주소·비자 정보는 빼고 써요",
+    en: "🔐 Leave out your name, address, and visa information when you write",
+    zh: "🔐 写作时请不要写姓名、地址和签证信息",
+    vi: "🔐 Khi viết, vui lòng không viết tên, địa chỉ hay thông tin visa",
+  },
+  checkTitle: { ko: "완성하기 전에 확인해 보세요", en: "Check before you finish", zh: "完成前请检查一下", vi: "Hãy kiểm tra trước khi hoàn thành" },
+  check1: {
+    ko: "내 생각이 처음에 쓴 현상과 관계가 있나요?",
+    en: "Is your opinion connected to the phenomenon you wrote about first?",
+    zh: "你的想法和开头写的现象有关系吗？",
+    vi: "Suy nghĩ của bạn có liên quan đến hiện tượng đã viết ở đầu không?",
+  },
+  check2: {
+    ko: "이유가 내 생각을 잘 설명하나요?",
+    en: "Does your reason explain your opinion well?",
+    zh: "理由能很好地说明你的想法吗？",
+    vi: "Lý do có giải thích rõ suy nghĩ của bạn không?",
+  },
+  check3: {
+    ko: "문장이 자연스럽게 이어지나요? (접속어: 그래서, 하지만 · 지시어: 이것, 그런)",
+    en: "Do your sentences connect naturally? (linking words like 그래서, 하지만 · pointing words like 이것, 그런)",
+    zh: "句子之间衔接自然吗？（连接词：그래서、하지만 · 指示词：이것、그런）",
+    vi: "Các câu có nối với nhau tự nhiên không? (từ nối: 그래서, 하지만 · từ chỉ định: 이것, 그런)",
+  },
+};
+function wtl(key, lang) {
+  const e = WRITE_T[key];
+  return e ? (e[consentLc(lang)] ?? e.en ?? e.ko) : "";
+}
+// 문장 앞부분만 — 완성 문장은 주지 않음
+const WRITE_STARTER = { mid: "요즘 제가 본 것은 …", adv: "최근 우리 사회에서는 …" };
+
+// ✅ V633: 퀴즈에서 틀렸을 때 — 정답 대신 힌트 먼저, 원하면 정답 보기
+function QuizHintBox({ hint, color, bg, onReveal }) {
+  return (
+    <div role="status" style={{background:bg,borderRadius:14,padding:"14px 16px",marginBottom:14,borderLeft:`4px solid ${color}`}}>
+      <div style={{fontSize:12,fontWeight:700,color,marginBottom:4}}>🔎 힌트 — 다시 골라 보세요</div>
+      <div style={{fontSize:13,color:"#444",lineHeight:1.7}}>{hint}</div>
+      <button onClick={onReveal} style={{marginTop:10,background:"white",border:`1.5px solid ${color}`,borderRadius:20,padding:"5px 14px",fontSize:12,color,fontWeight:700,cursor:"pointer",WebkitTapHighlightColor:"transparent"}}>정답과 해설 보기</button>
+    </div>
+  );
+}
+
 function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) { // ✅ V543: preview = 교수자의 '학습자 화면 보기'(저장 안 함)
   const [mode,        setMode]        = useState(null);
   const [wStep,       setWStep]       = useState(0);
@@ -37655,7 +37732,8 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
   const [artFeed,     setArtFeed]     = useState(null);
   const [artLoading,  setArtLoading]  = useState(false);
   const [showTopics,  setShowTopics]  = useState(false);
-  const [hintLoading, setHintLoading] = useState(false);
+  const [hintOpen,    setHintOpen]    = useState(false); // ✅ V633: 문장 시작 힌트 펼침(AI 호출 없음)
+  const [pickedTopic, setPickedTopic] = useState(null);  // ✅ V633: 고른 추천 논제(안내로만 표시, 글에는 넣지 않음)
   const [submitFile,  setSubmitFile]  = useState(null);
   const [submitLoad,  setSubmitLoad]  = useState(false);
   const [submitFeed,  setSubmitFeed]  = useState(null);
@@ -37682,7 +37760,7 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
   const [pqIdx,     setPqIdx]     = useState(0);
   const [pqSel,     setPqSel]     = useState(null);
   const [pqRevealed,setPqRevealed]= useState(false);
-  const [pqScore,   setPqScore]   = useState(0);
+  const [pqTried,   setPqTried]   = useState([]); // ✅ V633: 이 문항에서 고른 오답(점수 대신)
   const [pqFinished,setPqFinished]= useState(false);
   // ✅ V343: 담화 완성 훈련 state
   const dcDoneKey = uid ? `hc_dc_done_${uid}` : null;
@@ -37691,7 +37769,7 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
   const [dcIdx,     setDcIdx]     = useState(0);
   const [dcSel,     setDcSel]     = useState(null);
   const [dcRevealed,setDcRevealed]= useState(false);
-  const [dcScore,   setDcScore]   = useState(0);
+  const [dcTried,   setDcTried]   = useState([]); // ✅ V633: 이 문항에서 고른 오답(점수 대신)
   const [dcFinished,setDcFinished]= useState(false);
   // ✅ V454: m1/pq/dc 완료 여부도 localStorage만 믿지 않고 Firestore(midModulesDone)로
   // 항상 재검증 — SpeakTab의 slDone과 동일한 문제(기기마다 localStorage가 달라
@@ -37718,8 +37796,8 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
   useEffect(()=>{
     if (reviewNonce > 0 && ["m1","pq","dc"].includes(reviewModule)) {
       if (reviewModule === "m1") { setM1Idx(0); setM1Sel(null); setM1Revealed(false); setM1Score(0); setM1Finished(false); setM1Results([]); }
-      if (reviewModule === "pq") { setPqIdx(0); setPqSel(null); setPqRevealed(false); setPqScore(0); setPqFinished(false); }
-      if (reviewModule === "dc") { setDcIdx(0); setDcSel(null); setDcRevealed(false); setDcScore(0); setDcFinished(false); }
+      if (reviewModule === "pq") { setPqIdx(0); setPqSel(null); setPqRevealed(false); setPqTried([]); setPqFinished(false); }
+      if (reviewModule === "dc") { setDcIdx(0); setDcSel(null); setDcRevealed(false); setDcTried([]); setDcFinished(false); }
       setWReviewKey(reviewModule);
     }
   },[reviewNonce]);
@@ -37841,19 +37919,6 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
     setWLoad(false);
   }
 
-  async function getHint() {
-    setHintLoading(true);
-    const topic = wText[0].trim() || "스마트폰 과의존";
-    const isAdv = level === "adv";
-    const sys = isAdv ? "TOPIK 5~6급 글쓰기 코치. 문장 하나만 출력." : "TOPIK 3~4급 글쓰기 코치. 쉬운 문장 하나만 출력.";
-    const prompt = isAdv
-      ? `"${topic}" 현상 단계 첫 문장. '~에 주목할 필요가 있다' 포함. 40자 이내.`
-      : `"${topic}" 현상 단계 첫 문장. 쉬운 고유어로 30자 이내.`;
-    const reply = await callClaude([{role:"user", content:prompt}], sys);
-    const a = [...wText]; a[0] = reply.trim(); setWText(a);
-    setHintLoading(false);
-  }
-
   async function handleSubmit() {
     if (!submitFile || submitLoad) return;
     setSubmitLoad(true); setSubmitFeed(null);
@@ -37866,7 +37931,7 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
     if (wLoad || artLoading || saveState === "saving" || saveState === "slow") return; // ✅ V543: 저장·매핑 중에는 막음
     if (saveState === "error" && !window.confirm("이 글을 아직 저장하지 못했어요. 저장하지 않고 새 글을 쓸까요?")) return;
     wDocId.current = null; wCreated.current = false; pendingRef.current = null; lastArtRef.current = null; setSaveState(null);
-    setWStep(0); setWText(["","",""]); setWFeed(["","",""]); setArtFeed(null); setMode(nextMode === "mine" ? "mine" : null);
+    setWStep(0); setWText(["","",""]); setWFeed(["","",""]); setArtFeed(null); setPickedTopic(null); setHintOpen(false); setMode(nextMode === "mine" ? "mine" : null);
   }
 
   // ✅ V348: 모듈1 어휘 출력 자동화 훈련 — midLevel이고 m1 미완료 시 먼저 보여주기
@@ -38016,6 +38081,7 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
       } else {
         setPqIdx(i => i + 1);
         setPqSel(null);
+        setPqTried([]);
         setPqRevealed(false);
       }
     };
@@ -38023,9 +38089,6 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
       <div style={{padding:"32px 16px",textAlign:"center"}}>
         <div style={{fontSize:48,marginBottom:12}}>🎉</div>
         <div style={{fontSize:18,fontWeight:900,color:"#9C6FDE",marginBottom:8}}>화용 퀴즈 완료!</div>
-        <div style={{fontSize:14,color:"#555",lineHeight:1.7,marginBottom:6}}>
-          {PRAGMATIC_QUIZ.length}문제 중 <span style={{color:"#00C896",fontWeight:900}}>{pqScore}개</span> 정답
-        </div>
         <div style={{fontSize:13,color:"#888",marginBottom:24,lineHeight:1.7}}>
           한국어 대화의 숨겨진 의미를 파악하는 능력이 생겼어요!<br/>
           다음 단계: 대화 흐름 훈련으로 넘어가봐요 💬
@@ -38058,19 +38121,23 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
           {q.opts.map((opt,i)=>{
             const isCorrect = i===q.ans;
             const isSelected = pqSel===i;
+            const isTried = pqTried.includes(i); // ✅ V633
             let bg = "white", border = "#eee", color = "#444";
             if (pqRevealed) {
               if (isCorrect) { bg="#E6FAF4"; border="#00C896"; color="#006B4F"; }
-              else if (isSelected && !isCorrect) { bg="#FEE2E2"; border="#F87171"; color="#991B1B"; }
-            } else if (isSelected) { bg="#F3EEFF"; border="#9C6FDE"; color="#5B21B6"; }
+              else if (isTried) { bg="#FEE2E2"; border="#F87171"; color="#991B1B"; }
+            } else if (isTried) { bg="#F5F5F5"; border="#ddd"; color="#999"; }
+            else if (isSelected) { bg="#F3EEFF"; border="#9C6FDE"; color="#5B21B6"; }
             return (
-              <button key={i} onClick={()=>{ if (pqRevealed) return; setPqSel(i); setPqRevealed(true); if(i===q.ans) setPqScore(s=>s+1); }}
-                style={{width:"100%",display:"block",textAlign:"left",padding:"11px 14px",borderRadius:12,border:`2px solid ${border}`,background:bg,color,fontSize:13,fontWeight:isCorrect&&pqRevealed?700:400,cursor:pqRevealed?"default":"pointer",marginBottom:8,transition:"all .2s",WebkitTapHighlightColor:"transparent"}}>
-                {pqRevealed&&isCorrect?"✅ ":pqRevealed&&isSelected&&!isCorrect?"❌ ":""}{opt}
+              <button key={i} onClick={()=>{ if (pqRevealed || pqTried.includes(i)) return; setPqSel(i); if (i===q.ans) setPqRevealed(true); else setPqTried(t=>[...t,i]); }}
+                style={{width:"100%",display:"block",textAlign:"left",padding:"11px 14px",borderRadius:12,border:`2px solid ${border}`,background:bg,color,fontSize:13,fontWeight:isCorrect&&pqRevealed?700:400,cursor:pqRevealed||isTried?"default":"pointer",marginBottom:8,transition:"all .2s",WebkitTapHighlightColor:"transparent"}}>
+                {pqRevealed&&isCorrect?"✅ ":isTried?"❌ ":""}{opt}
               </button>
             );
           })}
         </div>
+        {/* ✅ V633: 틀리면 정답 대신 힌트 먼저 */}
+        {!pqRevealed&&pqTried.length>0&&<QuizHintBox hint={q.hint} color="#9C6FDE" bg="#F3EEFF" onReveal={()=>setPqRevealed(true)}/>}
         {/* 해설 */}
         {pqRevealed&&(
           <div style={{background:"#F3EEFF",borderRadius:14,padding:"14px 16px",marginBottom:14,borderLeft:"4px solid #9C6FDE"}}>
@@ -38116,6 +38183,7 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
       } else {
         setDcIdx(i => i + 1);
         setDcSel(null);
+        setDcTried([]);
         setDcRevealed(false);
       }
     };
@@ -38123,9 +38191,6 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
       <div style={{padding:"32px 16px",textAlign:"center"}}>
         <div style={{fontSize:48,marginBottom:12}}>💬</div>
         <div style={{fontSize:18,fontWeight:900,color:"#3B82F6",marginBottom:8}}>담화 훈련 완료!</div>
-        <div style={{fontSize:14,color:"#555",lineHeight:1.7,marginBottom:6}}>
-          {DISCOURSE_QUIZ.length}문제 중 <span style={{color:"#00C896",fontWeight:900}}>{dcScore}개</span> 정답
-        </div>
         <div style={{fontSize:13,color:"#888",marginBottom:24,lineHeight:1.7}}>
           대화의 흐름을 읽는 능력이 생겼어요!<br/>
           이제 논술 쓰기를 시작해볼까요? ✍️
@@ -38169,19 +38234,23 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
           {dq.opts.map((opt,i)=>{
             const isCorrect = i===dq.ans;
             const isSelected = dcSel===i;
+            const isTried = dcTried.includes(i); // ✅ V633
             let bg = "white", border = "#eee", color = "#444";
             if (dcRevealed) {
               if (isCorrect) { bg="#E6FAF4"; border="#00C896"; color="#006B4F"; }
-              else if (isSelected && !isCorrect) { bg="#FEE2E2"; border="#F87171"; color="#991B1B"; }
-            } else if (isSelected) { bg="#EFF6FF"; border="#3B82F6"; color="#1D4ED8"; }
+              else if (isTried) { bg="#FEE2E2"; border="#F87171"; color="#991B1B"; }
+            } else if (isTried) { bg="#F5F5F5"; border="#ddd"; color="#999"; }
+            else if (isSelected) { bg="#EFF6FF"; border="#3B82F6"; color="#1D4ED8"; }
             return (
-              <button key={i} onClick={()=>{ if (dcRevealed) return; setDcSel(i); setDcRevealed(true); if(i===dq.ans) setDcScore(s=>s+1); }}
-                style={{width:"100%",display:"block",textAlign:"left",padding:"11px 14px",borderRadius:12,border:`2px solid ${border}`,background:bg,color,fontSize:13,fontWeight:dcRevealed&&(isCorrect||isSelected)?700:400,cursor:dcRevealed?"default":"pointer",marginBottom:8,transition:"all .2s",WebkitTapHighlightColor:"transparent",WebkitAppearance:"none",appearance:"none"}}>
-                {dcRevealed&&isCorrect?"✅ ":dcRevealed&&isSelected&&!isCorrect?"❌ ":""}{opt}
+              <button key={i} onClick={()=>{ if (dcRevealed || dcTried.includes(i)) return; setDcSel(i); if (i===dq.ans) setDcRevealed(true); else setDcTried(t=>[...t,i]); }}
+                style={{width:"100%",display:"block",textAlign:"left",padding:"11px 14px",borderRadius:12,border:`2px solid ${border}`,background:bg,color,fontSize:13,fontWeight:dcRevealed&&(isCorrect||isSelected)?700:400,cursor:dcRevealed||isTried?"default":"pointer",marginBottom:8,transition:"all .2s",WebkitTapHighlightColor:"transparent",WebkitAppearance:"none",appearance:"none"}}>
+                {dcRevealed&&isCorrect?"✅ ":isTried?"❌ ":""}{opt}
               </button>
             );
           })}
         </div>
+        {/* ✅ V633: 틀리면 정답 대신 힌트 먼저 */}
+        {!dcRevealed&&dcTried.length>0&&<QuizHintBox hint={dq.hint} color="#3B82F6" bg="#EFF6FF" onReveal={()=>setDcRevealed(true)}/>}
         {/* 해설 */}
         {dcRevealed&&(
           <div style={{background:"#EFF6FF",borderRadius:14,padding:"14px 16px",marginBottom:14,borderLeft:"4px solid #3B82F6"}}>
@@ -38385,7 +38454,7 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
                 {showTopics&&(
                   <div style={{display:"flex",flexDirection:"column",gap:7}}>
                     {TOPICS.map((t,i)=>(
-                      <button key={i} onClick={()=>{const a=[...wText];a[0]=t.hint;setWText(a);setShowTopics(false);}} style={{background:`${C.orange}0D`,border:`1.5px solid ${C.orange}55`,borderRadius:12,padding:"9px 12px",cursor:"pointer",textAlign:"left",WebkitTapHighlightColor:"transparent",display:"flex",alignItems:"center",gap:10}}>
+                      <button key={i} onClick={()=>{setPickedTopic(i);setShowTopics(false);}} style={{background:`${C.orange}0D`,border:`1.5px solid ${C.orange}55`,borderRadius:12,padding:"9px 12px",cursor:"pointer",textAlign:"left",WebkitTapHighlightColor:"transparent",display:"flex",alignItems:"center",gap:10}}>
                         <span style={{fontSize:22,flexShrink:0}}>{t.icon}</span>
                         <div><div style={{fontSize:13,fontWeight:800,color:C.orange,marginBottom:2}}>{t.title}</div><div style={{fontSize:11,color:"#888"}}>{t.hint}</div></div>
                       </button>
@@ -38394,10 +38463,20 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
                 )}
               </div>
               <div style={{marginBottom:8}}>
-                <button onClick={getHint} disabled={hintLoading} style={{background:"none",border:`1.5px solid ${C.teal}`,borderRadius:20,padding:"5px 14px",fontSize:12,color:C.teal,fontWeight:700,cursor:"pointer",WebkitTapHighlightColor:"transparent",opacity:hintLoading?0.5:1}}>{hintLoading?"생성 중...":"💡 문장 시작 힌트"}{level==="adv"&&" ✦"}</button>
+                <button onClick={()=>setHintOpen(v=>!v)} aria-expanded={hintOpen} style={{background:"none",border:`1.5px solid ${C.teal}`,borderRadius:20,padding:"5px 14px",fontSize:12,color:C.teal,fontWeight:700,cursor:"pointer",WebkitTapHighlightColor:"transparent"}}>{hintOpen?"▲ 힌트 닫기":"💡 문장 시작 힌트"}{level==="adv"&&" ✦"}</button>
+                {/* ✅ V633: 질문 하나 + 문장 앞부분만. 입력칸은 건드리지 않음 */}
+                {hintOpen&&(
+                  <div style={{marginTop:8,background:`${C.teal}10`,borderRadius:12,padding:"10px 14px",fontSize:13,color:"#444",lineHeight:1.8}}>
+                    <div>❓ {wtl(level==="adv"?"hintQAdv":"hintQ", lang)}</div>
+                    <div style={{fontSize:12,color:"#888",marginTop:4}}>{wtl("hintStart", lang)}</div>
+                    <div style={{color:C.teal,fontWeight:700}}>{WRITE_STARTER[level==="adv"?"adv":"mid"]}</div>
+                  </div>
+                )}
               </div>
             </>
           )}
+          {/* ✅ V633: 고른 논제는 안내로만 보여 줌 */}
+          {pickedTopic!==null&&<div style={{background:`${C.orange}0D`,border:`1.5px solid ${C.orange}55`,borderRadius:12,padding:"8px 12px",marginBottom:12,fontSize:13,color:"#555"}}>📌 {wtl("topicPicked", lang)}: <strong style={{color:C.orange}}>{TOPICS[pickedTopic].icon} {TOPICS[pickedTopic].title}</strong></div>}
           <div style={{display:"flex",gap:6,marginBottom:12}}>
             {STEPS.map((s,i)=>(
               <div key={i} style={{flex:1,borderRadius:10,padding:"6px 4px",background:i===wStep?`${s.color}15`:"#f5f5f5",border:`1.5px dashed ${i===wStep?s.color:"#e0e0e0"}`,textAlign:"center"}}>
@@ -38408,9 +38487,17 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
           </div>
           {wStep>0&&<div style={{background:"#f8f8f8",borderRadius:10,padding:"8px 12px",marginBottom:10,fontSize:13,lineHeight:1.7}}>{wText[0]&&<div style={{color:C.teal}}><strong>👀 현상:</strong> {wText[0]}</div>}{wStep>1&&wText[1]&&<div style={{color:C.orange,marginTop:3}}><strong>💭 생각:</strong> {wText[1]}</div>}</div>}
           {wStep===0&&<div style={{fontSize:12,color:preview?"#999":"#2E75B6",marginBottom:8,lineHeight:1.5}}>{preview?"👀 미리보기라 저장하지 않아요.":ctl("wSaveNote", lang)}</div>}{/* ✅ V543: 쓰기 전에 저장된다는 알림(방침 v8.1) */}
+          {wStep===0&&<div style={{fontSize:12,color:"#666",marginBottom:8,lineHeight:1.5}}>{wtl("privacy", lang)}</div>}{/* ✅ V633 */}
           <textarea maxLength={WRITE_MAX} value={wText[wStep]} onChange={e=>{const a=[...wText];a[wStep]=e.target.value.slice(0,WRITE_MAX);setWText(a);}} placeholder={STEPS[wStep].hint} rows={3} style={{width:"100%",padding:"11px 12px",borderRadius:12,border:`2px solid ${STEPS[wStep].color}55`,outline:"none",fontSize:14,resize:"none",boxSizing:"border-box",background:"#fafafa",lineHeight:1.65,WebkitAppearance:"none"}}/>
           {wText[wStep].length>=1200&&<div style={{fontSize:11,color:wText[wStep].length>=WRITE_MAX?"#E53935":"#999",textAlign:"right",marginTop:2}}>{wText[wStep].length}/{WRITE_MAX}</div>}
           {wStep>0&&wFeed[wStep-1]&&<div style={{background:`${STEPS[wStep-1].color}12`,borderRadius:10,padding:"10px 14px",marginTop:8,borderLeft:`3px solid ${STEPS[wStep-1].color}`}}><div style={{fontSize:11,color:STEPS[wStep-1].color,fontWeight:700,marginBottom:6}}>✨ AI 피드백</div>{renderFeedback(wFeed[wStep-1], STEPS[wStep-1].color)}</div>}
+          {/* ✅ V633: 글 완성 전 점검 질문 3개(AI 없음, 안 해도 완성할 수 있음) */}
+          {wStep===2&&(
+            <div style={{background:"#FFFBE8",borderRadius:12,padding:"10px 14px",marginTop:12,fontSize:13,color:"#444",lineHeight:1.8}}>
+              <div style={{fontWeight:800,marginBottom:2}}>📝 {wtl("checkTitle", lang)}</div>
+              {["check1","check2","check3"].map((k,i)=><div key={k}>{i+1}. {wtl(k, lang)}</div>)}
+            </div>
+          )}
           <button onClick={submitStep} disabled={wLoad||!wText[wStep].trim()} style={{marginTop:12,width:"100%",background:`linear-gradient(135deg,${STEPS[wStep].color},${C.yellow})`,color:"white",border:"none",borderRadius:50,padding:"13px 0",fontSize:15,fontWeight:900,cursor:"pointer",opacity:wLoad||!wText[wStep].trim()?0.5:1,WebkitTapHighlightColor:"transparent",touchAction:"manipulation"}}>
             {wLoad?"AI가 읽는 중... 📖":wStep<2?`다음 → ${STEPS[wStep+1].label} ${STEPS[wStep+1].emoji}`:"완성하기 🎉"}
           </button>
