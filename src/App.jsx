@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "644";
+const APP_VERSION = "645";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -43148,6 +43148,8 @@ export default function App() {
   // ✅ V415: TOPIK II 모의고사 자격 확인 — 중급 모듈 5개(m1·pq·dc·sl·m3) 완료 여부(Firestore 원본)
   const [midModulesFirestore, setMidModulesFirestore] = useState(null); // null=확인 전, 이후 {m1,pq,dc,sl,m3:boolean}
   const [browseMode, setBrowseMode] = useState(false); // ✅ V270: daily/work 선택 후 탭 둘러보기 모드
+  // ✅ V645: 둘러보기가 켜진 채 홈(level===null)으로 나오면 둘러보기와 begReady를 함께 끔(어느 경로로 홈에 가도 적용). 꺼져 있던 학습자의 begReady는 그대로.
+  useEffect(() => { if (level === null && browseMode) { setBrowseMode(false); setBegReady(false); } }, [level, browseMode]);
   const [midLevel, setMidLevel] = useState(false); // ✅ V340: 중급 자기선언 여부
   // ✅ V506: 서답형 채점 결과 공개 순서 설정 — "hintFirst"(힌트 먼저) | "full"(정답까지 한 번에, 기본값).
   // 화면 이름을 필드명에 박지 않음 — 표현어휘 훈련 외 다른 서답형 채점 화면에서도 재사용 가능하도록.
@@ -43701,10 +43703,11 @@ export default function App() {
   // ✅ V641: 오늘 시작할 곳 — 기존 입구만 사용(잠금·조건을 건너뛰지 않음)
   function startFromGoal(id) {
     setShowMyPage(false);
-    if (id === "topik2") { setLevel("beg"); }
-    else if (id === "topik4") { setLevel("mid"); }
-    else if (id === "kiip") { setLevel("beg"); setBegReady(true); setTab("kiip"); }
-    else { setLevel("beg"); setBrowseMode(true); setBegReady(true); setTab("speak"); }
+    // ✅ V645: 둘러보기 상태가 남아 있으면 끄고 들어감(topik2는 초급 안내가 보이도록 begReady도 함께, kiip은 begReady true 유지)
+    if (id === "topik2") { if (browseMode) { setBrowseMode(false); setBegReady(false); } setLevel("beg"); }
+    else if (id === "topik4") { if (browseMode) setBrowseMode(false); setLevel("mid"); }
+    else if (id === "kiip") { if (browseMode) setBrowseMode(false); setLevel("beg"); setBegReady(true); setTab("kiip"); }
+    else { setLevel("beg"); setBrowseMode(true); setBegReady(true); setTab("speak"); hcScrollToTabContent(); /* ✅ V645: 말하기 주제 선택이 첫 화면에 보이게 */ }
   }
   // ✅ V641: TOPIK인증 탭으로 마이페이지를 열면 TOPIK 칸이 바로 보이게
   useEffect(() => {
@@ -45270,7 +45273,7 @@ export default function App() {
         if (ea.type === "VOCAB_SET") return <VocabSessionScreen key={ea.id} assignment={ea} teacherId={assignTeacherId} user={user} prog={myEssaySubs[ea.id]} onClose={() => setOpenEssayId(null)} />; /* ✅ V536 */ if (ea.type === "PRON_SET") return <PronSessionScreen key={ea.id} assignment={ea} teacherId={assignTeacherId} user={user} prog={myEssaySubs[ea.id]} onClose={() => setOpenEssayId(null)} />; /* ✅ V539 */ if (ea.type === "SPEAK_TASK") return <SpeakAssignmentScreen key={ea.id} assignment={ea} teacherId={assignTeacherId} user={user} sub={myEssaySubs[ea.id]} fb={myEssayFb[ea.id]} onClose={() => setOpenEssayId(null)} />; /* ✅ V540 */ return <EssayAssignmentScreen key={ea.id} assignment={ea} teacherId={assignTeacherId} user={user} sub={myEssaySubs[ea.id]} fb={myEssayFb[ea.id]} onClose={() => setOpenEssayId(null)} />;
       })()}
 
-      <div id="hc-tab-content" tabIndex={-1} style={{maxWidth:600,margin:"0 auto",padding:`12px 12px ${browseMode?"150px":"80px"}`,boxSizing:"border-box",outline:"none"}}>{/* ✅ V609: 영상 창 [말해 보기]가 이 영역으로 이동 */}
+      <div id="hc-tab-content" tabIndex={-1} style={{maxWidth:600,margin:"0 auto",padding:`12px 12px 80px`,boxSizing:"border-box",outline:"none"}}>{/* ✅ V609: 영상 창 [말해 보기]가 이 영역으로 이동 */}
         {ttsHint&&<div style={{background:"#FFF8E1",border:"1px solid #FFD93D",borderRadius:12,padding:"10px 14px",marginBottom:8,fontSize:13,color:"#5D4037",textAlign:"center"}}>🔇 소리를 들으려면 화면을 터치한 뒤 스피커를 눌러주세요</div>}
         {tab==="speak"&&<SpeakTab level={level} uid={user.uid} unlock={unlock} speaking={speaking} speak={speak} begReady={begReady} browseMode={browseMode} midLevel={midLevel} reviewModule={reviewModule} reviewNonce={reviewNonce}/>}
         {tab==="write"&&((level==="beg" && !midLevel)
@@ -45288,23 +45291,15 @@ export default function App() {
         {tab==="topik"&&<TopikCertTab user={user} onGoToKiip={()=>setTab("kiip")}/>}
 
         {helpLineEl}{helpSheetEl}{/* ✅ V641: 선생님·기관이세요? */}
-        {/* ✅ V270: 둘러보기 모드 하단 고정 배너 */}
+        {/* ✅ V270 → V645: 둘러보기 모드 안내 — 고정 띠를 풀고 내용 맨 아래 작은 한 줄로 */}
         {browseMode&&(
-          <div style={{position:"fixed",bottom:0,left:0,right:0,zIndex:8888,
-            background:"linear-gradient(135deg,#7C3AED,#9C6FDE)",
-            padding:"14px 20px",display:"flex",alignItems:"center",justifyContent:"space-between",
-            boxShadow:"0 -4px 20px rgba(124,58,237,0.3)"}}>
-            <div>
-              <div style={{fontSize:12,color:"rgba(255,255,255,0.8)",fontWeight:600}}>👀 둘러보기 중</div>
-              <div style={{fontSize:11,color:"rgba(255,255,255,0.65)"}}>80시간 기초 과정을 먼저 완료하면 더 잘 할 수 있어요!</div>
-            </div>
+          <div style={{marginTop:16,padding:"10px 12px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,flexWrap:"wrap",background:"#F3EEFF",borderRadius:12}}>
+            <div style={{fontSize:12,color:"#553C9A",lineHeight:1.5,wordBreak:"keep-all"}}>기초 과정을 먼저 살펴볼 수도 있어요</div>
             <button
-              onClick={()=>{setBrowseMode(false);setBegReady(false);}}
-              style={{background:"white",color:"#7C3AED",border:"none",borderRadius:50,
-                padding:"8px 16px",fontSize:12,fontWeight:900,cursor:"pointer",
-                whiteSpace:"nowrap",flexShrink:0,marginLeft:12,
-                boxShadow:"0 2px 8px rgba(0,0,0,0.15)"}}>
-              🏠 기초 과정으로 돌아가기
+              onClick={()=>{setBrowseMode(false);setBegReady(false);try{window.scrollTo(0,0);}catch(e){}}}
+              style={{background:"white",color:"#7C3AED",border:"1.5px solid #7C3AED",borderRadius:50,
+                minHeight:44,padding:"8px 14px",fontSize:12,fontWeight:900,cursor:"pointer",whiteSpace:"nowrap"}}>
+              기초 과정 보기
             </button>
           </div>
         )}
