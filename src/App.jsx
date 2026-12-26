@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "640";
+const APP_VERSION = "641";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -1682,7 +1682,78 @@ function Footer() {
   );
 }
 
-function AuthScreen({ onLogin, lang }) {
+// ✅ V641: 이메일 인증 대기 화면 — 인증 안 한 계정은 앱 입구(App)에서도 이 화면에서 멈춘다. 번역은 초안(원어민 검수 전).
+const HC_VT = (() => {
+  const mk = a => Object.fromEntries(["ko","vi","zh","en","ja","id","ru","th","mn","uz","es","fr","ne","de","km"].map((c, i) => [c, a[i]]));
+  return {
+    title: mk(["인증 메일을 보냈어요!","Đã gửi email xác minh!","验证邮件已发送!","We sent a verification email!","認証メールを送りました!","Email verifikasi sudah dikirim!","Письмо для подтверждения отправлено!","ส่งอีเมลยืนยันแล้ว!","Баталгаажуулах имэйл илгээлээ!","Tasdiqlash xati yuborildi!","¡Hemos enviado un correo de verificación!","Nous avons envoyé un e-mail de vérification !","प्रमाणीकरण इमेल पठाइयो!","Wir haben eine Bestätigungs-E-Mail gesendet!","បានផ្ញើអ៊ីមែលផ្ទៀងផ្ទាត់ហើយ!"]),
+    need: mk(["이메일 인증을 해야 들어갈 수 있어요.","Bạn cần xác minh email để vào ứng dụng.","需要先验证邮箱才能进入。","You need to verify your email to enter.","メール認証をすると入れます。","Anda perlu memverifikasi email untuk masuk.","Чтобы войти, подтвердите адрес электронной почты.","ต้องยืนยันอีเมลก่อนจึงจะเข้าได้","Орохын тулд имэйлээ баталгаажуулах шаардлагатай.","Kirish uchun emailni tasdiqlash kerak.","Debes verificar tu correo para entrar.","Vous devez vérifier votre e-mail pour entrer.","प्रवेश गर्न इमेल प्रमाणित गर्नुपर्छ।","Bitte bestätigen Sie Ihre E-Mail, um fortzufahren.","អ្នកត្រូវផ្ទៀងផ្ទាត់អ៊ីមែលដើម្បីចូល។"]),
+    step: mk(["메일함에서 링크를 누른 뒤, 아래 버튼을 눌러 주세요.","Hãy bấm liên kết trong hộp thư, rồi bấm nút bên dưới.","请点击邮箱中的链接,然后按下面的按钮。","Tap the link in your mailbox, then press the button below.","メールのリンクを押してから、下のボタンを押してください。","Klik tautan di kotak surat, lalu tekan tombol di bawah.","Нажмите ссылку в письме, затем кнопку ниже.","กดลิงก์ในกล่องจดหมาย แล้วกดปุ่มด้านล่าง","Имэйлийнхээ линк дээр дараад доорх товчийг дарна уу.","Pochtadagi havolani bosing, so'ng pastdagi tugmani bosing.","Pulsa el enlace de tu correo y luego el botón de abajo.","Cliquez sur le lien dans votre boîte mail, puis sur le bouton ci-dessous.","इमेलमा रहेको लिङ्कमा थिच्नुहोस्, अनि तलको बटन थिच्नुहोस्।","Tippen Sie auf den Link in der E-Mail und dann auf die Schaltfläche unten.","ចុចតំណក្នុងអ៊ីមែល រួចចុចប៊ូតុងខាងក្រោម។"]),
+    spam: mk(["스팸함도 확인해 주세요.","Hãy kiểm tra cả thư mục thư rác.","也请查看垃圾邮件箱。","Please also check your spam folder.","迷惑メールフォルダも確認してください。","Periksa juga folder spam.","Проверьте также папку «Спам».","กรุณาตรวจสอบในกล่องสแปมด้วย","Спам хавтсыг мөн шалгана уу.","Spam papkasini ham tekshiring.","Revisa también la carpeta de spam.","Vérifiez aussi votre dossier de spam.","स्प्याम फोल्डर पनि हेर्नुहोस्।","Bitte prüfen Sie auch den Spam-Ordner.","សូមពិនិត្យថតសារឥតបានការផងដែរ។"]),
+    done: mk(["인증 완료 확인","Xác nhận đã xác minh","确认已验证","I have verified","認証完了を確認","Saya sudah verifikasi","Я подтвердил(а)","ยืนยันแล้ว","Баталгаажуулсан","Tasdiqladim","Ya verifiqué","J'ai vérifié","मैले प्रमाणित गरें","Ich habe bestätigt","ខ្ញុំបានផ្ទៀងផ្ទាត់ហើយ"]),
+    resend: mk(["메일 다시 보내기","Gửi lại email","重新发送邮件","Resend email","メールを再送する","Kirim ulang email","Отправить письмо ещё раз","ส่งอีเมลอีกครั้ง","Имэйлийг дахин илгээх","Xatni qayta yuborish","Reenviar correo","Renvoyer l'e-mail","इमेल फेरि पठाउनुहोस्","E-Mail erneut senden","ផ្ញើអ៊ីមែលម្តងទៀត"]),
+    logout: mk(["로그아웃","Đăng xuất","退出登录","Log out","ログアウト","Keluar","Выйти","ออกจากระบบ","Гарах","Chiqish","Cerrar sesión","Se déconnecter","लग आउट","Abmelden","ចាកចេញ"]),
+    notYet: mk(["아직 인증이 끝나지 않았어요. 메일함을 확인해 주세요.","Chưa xác minh xong. Hãy kiểm tra hộp thư.","还没有完成验证。请查看邮箱。","Not verified yet. Please check your mailbox.","まだ認証が終わっていません。メールを確認してください。","Belum terverifikasi. Periksa kotak surat Anda.","Подтверждение ещё не завершено. Проверьте почту.","ยังไม่ได้ยืนยัน กรุณาตรวจสอบกล่องจดหมาย","Баталгаажаагүй байна. Имэйлээ шалгана уу.","Hali tasdiqlanmagan. Pochtangizni tekshiring.","Aún no está verificado. Revisa tu correo.","Pas encore vérifié. Vérifiez votre boîte mail.","अझै प्रमाणित भएको छैन। इमेल हेर्नुहोस्।","Noch nicht bestätigt. Bitte prüfen Sie Ihr Postfach.","មិនទាន់បានផ្ទៀងផ្ទាត់ទេ។ សូមពិនិត្យអ៊ីមែល។"]),
+    resent: mk(["인증 메일을 다시 보냈어요.","Đã gửi lại email xác minh.","已重新发送验证邮件。","Verification email sent again.","認証メールを再送しました。","Email verifikasi telah dikirim ulang.","Письмо отправлено повторно.","ส่งอีเมลยืนยันอีกครั้งแล้ว","Баталгаажуулах имэйлийг дахин илгээлээ.","Tasdiqlash xati qayta yuborildi.","Se reenvió el correo de verificación.","L'e-mail de vérification a été renvoyé.","प्रमाणीकरण इमेल फेरि पठाइयो।","Bestätigungs-E-Mail erneut gesendet.","បានផ្ញើអ៊ីមែលផ្ទៀងផ្ទាត់ម្តងទៀតហើយ។"]),
+    later: mk(["잠시 후 다시 시도해 주세요.","Vui lòng thử lại sau ít phút.","请稍后再试。","Please try again in a moment.","しばらくしてからもう一度お試しください。","Silakan coba lagi sebentar lagi.","Повторите попытку чуть позже.","กรุณาลองใหม่อีกครั้งในอีกสักครู่","Түр хүлээгээд дахин оролдоно уу.","Birozdan so'ng qayta urinib ko'ring.","Inténtalo de nuevo en un momento.","Veuillez réessayer dans un instant.","केही बेरपछि फेरि प्रयास गर्नुहोस्।","Bitte versuchen Sie es gleich noch einmal.","សូមព្យាយាមម្តងទៀតបន្តិចក្រោយ។"]),
+    err: mk(["오류가 났어요. 다시 해 주세요.","Đã xảy ra lỗi. Vui lòng thử lại.","出错了。请再试一次。","Something went wrong. Please try again.","エラーが起きました。もう一度お試しください。","Terjadi kesalahan. Silakan coba lagi.","Произошла ошибка. Попробуйте ещё раз.","เกิดข้อผิดพลาด กรุณาลองอีกครั้ง","Алдаа гарлаа. Дахин оролдоно уу.","Xatolik yuz berdi. Qayta urinib ko'ring.","Ocurrió un error. Inténtalo de nuevo.","Une erreur s'est produite. Réessayez.","त्रुटि भयो। फेरि प्रयास गर्नुहोस्।","Es ist ein Fehler aufgetreten. Bitte erneut versuchen.","មានបញ្ហា។ សូមព្យាយាមម្តងទៀត។"]),
+  };
+})();
+function VerifyWaitScreen({ user, lang, onDone, onLogout }) {
+  const lc = lang || "ko";
+  const T = k => { const o = HC_VT[k] || {}; return o[lc] ?? o.en ?? o.ko ?? ""; };
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const doneRef = useRef(false);
+  const inflight = useRef(false);
+  const alive = useRef(true);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  async function check(manual) {
+    if (doneRef.current || !user) return;
+    if (inflight.current) { if (manual) setMsg(T("later")); return; } // 확인이 겹치지 않게
+    inflight.current = true;
+    try {
+      await user.reload();
+      if (user.emailVerified) {
+        doneRef.current = true;
+        try { await user.getIdToken(true); } catch (e) {} // 인증 표시가 담긴 새 토큰
+        if (alive.current) onDone(user);
+      } else if (manual && alive.current) setMsg(T("notYet"));
+    } catch (e) { if (manual && alive.current) setMsg(T("err")); }
+    finally { inflight.current = false; }
+  }
+  useEffect(() => {
+    const id = setInterval(() => check(false), 6000); // 다른 창·기기에서 인증하면 새로고침 없이 들어가게
+    const onVis = () => { if (document.visibilityState === "visible") check(false); };
+    document.addEventListener("visibilitychange", onVis);
+    return () => { clearInterval(id); document.removeEventListener("visibilitychange", onVis); };
+  }, [user]);
+  const btn = { width: "100%", minHeight: 48, borderRadius: 50, fontSize: 15, fontWeight: 800, cursor: "pointer", boxSizing: "border-box" };
+  return (
+    <div style={{ minHeight: "100dvh", background: "linear-gradient(150deg,#FFF8FC,#FFF0F9 50%,#F0FFFE)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "32px 24px", boxSizing: "border-box" }}>
+      <style>{HC_FOCUS_CSS}</style>
+      <div aria-hidden="true" style={{ fontSize: 64, marginBottom: 16 }}>📧</div>
+      <h1 style={{ fontSize: 22, fontWeight: 900, color: "#333", margin: "0 0 10px", textAlign: "center" }}>{T("title")}</h1>
+      <div style={{ fontSize: 14, color: "#444", lineHeight: 1.8, textAlign: "center", marginBottom: 4 }}>{T("need")}</div>
+      <div style={{ fontSize: 14, fontWeight: 800, color: "#C2185B", marginBottom: 8, wordBreak: "break-all", textAlign: "center" }}>{user && user.email}</div>
+      <div style={{ fontSize: 13, color: "#555", lineHeight: 1.8, textAlign: "center" }}>{T("step")}</div>
+      <div style={{ fontSize: 13, color: "#555", fontWeight: 700, lineHeight: 1.8, textAlign: "center", marginBottom: 24 }}>{T("spam")}</div>
+      <div style={{ width: "100%", maxWidth: 320, display: "flex", flexDirection: "column", gap: 12 }}>
+        <button type="button" className="hc-goal-btn" disabled={busy} onClick={async () => { setMsg(""); setBusy(true); await check(true); setBusy(false); }}
+          style={{ ...btn, border: "none", color: "#fff", background: "linear-gradient(135deg,#C2185B,#E65100)" }}>✅ {T("done")}</button>
+        <button type="button" className="hc-goal-btn" onClick={async () => { setMsg(""); try { await sendEmailVerification(user); setMsg(T("resent")); } catch (e) { setMsg(T("later")); } }}
+          style={{ ...btn, background: "#fff", border: "2px solid #00796B", color: "#00796B" }}>📨 {T("resend")}</button>
+        <button type="button" className="hc-goal-btn" onClick={onLogout}
+          style={{ minHeight: 44, background: "none", border: "none", color: "#555", fontSize: 14, cursor: "pointer" }}>{T("logout")}</button>
+      </div>
+      <div role="status" aria-live="polite" style={{ marginTop: 16, minHeight: 20, fontSize: 13, color: "#C2185B", textAlign: "center", fontWeight: 600 }}>{msg}</div>
+    </div>
+  );
+}
+
+// ✅ V641: 가입 중 일시 실패(네트워크 등)를 몇 번 다시 시도
+async function hcRetry(fn, tries = 3) { let last; for (let i = 0; i < tries; i++) { try { return await fn(); } catch (e) { last = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); } } throw last; }
+function AuthScreen({ onLogin, lang, onSignupBusy }) {
   // ✅ V330: 로그인 화면 다국어 번역 테이블
   const AUTH_T = {
     login:       {ko:"로그인",     vi:"Đăng nhập",  en:"Login",        zh:"登录",    ja:"ログイン",   id:"Masuk",        ru:"Войти",        th:"เข้าสู่ระบบ",   mn:"Нэвтрэх",    uz:"Kirish",es:"Iniciar sesión",fr:"Connexion",ne:"लगइन",de:"Anmelden",km:"ចូលគណនី"},
@@ -1759,9 +1830,12 @@ function AuthScreen({ onLogin, lang }) {
     // ✅ V433: 만 14세 미만 가입 정책(반박타파 프로 v2 확정) — 자기신고로 성인이 아니면, 책임 있는 어른의 동의 확인이 필수
     if (tab === "signup" && !isAdult && !minorConsentConfirmed) { setError(at("minorConsentErr")); return; }
     setLoading(true); setError("");
+    let created = false; // ✅ V641: 계정이 만들어진 뒤의 실패를 구분
     try {
       if (tab === "signup") {
+        onSignupBusy?.(true); // 가입 처리가 끝날 때까지 App이 이 화면을 인증 대기 화면으로 바꾸지 않게 함
         const cred = await createUserWithEmailAndPassword(auth, email, password);
+        created = true;
         await updateProfile(cred.user, { displayName: name });
         // ✅ V394: 교수자 선택 시 즉시 권한 부여 금지 — 승인 대기 상태로 저장
         // (교원2급 졸업생 / 원우회 소속 대학원생만 ADMIN 승인 후 실제 instructor 전환)
@@ -1769,7 +1843,7 @@ function AuthScreen({ onLogin, lang }) {
         // ✅ V410: 회원번호(랜덤 코드, 예: HC-7F3K9M) 생성 — 성적표 등에 표기
         // ✅ V520: 회원번호 생성이 실패해도 가입은 끝까지 진행(번호는 다음 로그인 때 재시도)
         const memberNo = await generateUniqueMemberNo(cred.user.uid);
-        await setDoc(doc(db, "users", cred.user.uid), {
+        await hcRetry(() => setDoc(doc(db, "users", cred.user.uid), {
           name, email, role: savedRole,
           requestedRole: role, // 본인이 가입 시 선택한 의도 보존(승인 화면에서 활용)
           ...(memberNo ? { memberNo } : {}),
@@ -1786,17 +1860,21 @@ function AuthScreen({ onLogin, lang }) {
           isAdult,
           ...(!isAdult ? { minorConsentConfirmed: true } : {}),
           ...(!isAdult && guardianName.trim() ? { guardianName: guardianName.trim() } : {}),
+          // ✅ V641-2: 로그인 전에 고른 목표가 있으면 힌트로 함께 저장(확정 목표 learningGoal이 아님)
+          ...(hcReadSessionGoal() ? { pendingGoalHint: hcReadSessionGoal() } : {}),
           createdAt: serverTimestamp(),
           stats: { speak: 0, write: 0, tutor: 0 },
-        });
+        }));
+        hcClearSessionGoal(); // 저장 성공 뒤에만 지움(위 setDoc이 던지면 여기까지 오지 않음)
         // ✅ V541: 동의 이력(실패해도 가입은 계속 — 현재 상태는 users 문서에 있음)
         await logConsent(cred.user.uid, { kind: "terms", on: true });
         if (role === "learner" && isAdult) await logConsent(cred.user.uid, { kind: "research", text: !!resText, voice: !!resVoice });
         // ✅ V284: 이메일 인증 메일 발송
-        await sendEmailVerification(cred.user);
+        try { await sendEmailVerification(cred.user); } catch (e) {} // 실패해도 인증 대기 화면의 「메일 다시 보내기」로 받을 수 있음
         setVerifyUser(cred.user);
         setShowVerify(true);
         setLoading(false);
+        onSignupBusy?.(false); // 여기서부터 App 입구의 인증 대기 화면이 맡음
         return;
       } else {
         const cred = await signInWithEmailAndPassword(auth, email, password);
@@ -1812,12 +1890,18 @@ function AuthScreen({ onLogin, lang }) {
           const pendingGoalHint = sessionStorage.getItem("hc_needs_diag_goal");
           if (pendingGoalHint) {
             await setDoc(doc(db, "users", cred.user.uid), { pendingGoalHint }, { merge: true });
+            try { sessionStorage.removeItem("hc_needs_diag_goal"); } catch (e2) {} // ✅ V641: 공용 기기에서 다음 사람에게 목표가 넘어가지 않게, 계정으로 옮긴 뒤 지움
           }
         } catch (e) {}
         onLogin(cred.user);
       }
     } catch (e) {
-      setError(AUTH_ERRORS[e.code] || "오류가 발생했어요. 다시 시도해줘요");
+      if (created) {
+        // 계정은 만들어졌는데 가입 정보 저장이 끝내 실패 → 반쯤 만들어진 상태로 앱에 들어가지 않게 로그아웃하고 알림
+        try { await signOut(auth); } catch (e2) {}
+        setError(ctl("saveErr", lc));
+      } else setError(AUTH_ERRORS[e.code] || "오류가 발생했어요. 다시 시도해줘요");
+      onSignupBusy?.(false);
     }
     setLoading(false);
   }
@@ -1892,42 +1976,10 @@ function AuthScreen({ onLogin, lang }) {
     );
   }
 
-  // ✅ V284: 이메일 인증 대기 화면
+  // ✅ V284 → V641: 이메일 인증 대기 화면(앱 입구 차단과 같은 화면을 함께 씀)
   if (showVerify && verifyUser) return (
-    <div style={{minHeight:"100dvh",background:`linear-gradient(150deg,${C.bg},#FFF0F9 50%,#F0FFFE)`,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",padding:"20px 24px"}}>
-      <div style={{fontSize:64,marginBottom:16}}>📧</div>
-      <div style={{fontSize:22,fontWeight:900,color:"#333",marginBottom:10,textAlign:"center"}}>인증 메일을 보냈어요!</div>
-      <div style={{fontSize:14,color:"#666",lineHeight:1.8,textAlign:"center",marginBottom:6}}>
-        <span style={{fontWeight:700,color:C.pink}}>{verifyUser.email}</span> 로<br/>인증 메일을 발송했어요.
-      </div>
-      <div style={{fontSize:13,color:"#999",lineHeight:1.8,textAlign:"center",marginBottom:28}}>
-        메일함을 열고 링크를 클릭한 뒤<br/>아래 버튼을 눌러주세요.
-      </div>
-      <div style={{width:"100%",maxWidth:320,display:"flex",flexDirection:"column",gap:12}}>
-        <button onClick={async()=>{
-          setVerifyMsg("");
-          try {
-            await verifyUser.reload();
-            if (verifyUser.emailVerified) { onLogin(verifyUser); }
-            else { setVerifyMsg("아직 인증이 완료되지 않았어요. 메일함을 확인해주세요 📬"); }
-          } catch(e) { setVerifyMsg("오류가 발생했어요. 다시 시도해주세요."); }
-        }} style={{width:"100%",padding:"14px 0",background:`linear-gradient(135deg,${C.pink},${C.orange})`,border:"none",borderRadius:50,color:"white",fontSize:15,fontWeight:900,cursor:"pointer",boxShadow:`0 6px 20px ${C.pink}40`}}>
-          {at("verifyDone")}
-        </button>
-        <button onClick={async()=>{
-          setVerifyMsg("");
-          try { await sendEmailVerification(verifyUser); setVerifyMsg("인증 메일을 다시 보냈어요 📨"); }
-          catch(e) { setVerifyMsg("잠시 후 다시 시도해주세요."); }
-        }} style={{width:"100%",padding:"12px 0",background:"white",border:`2px solid ${C.teal}55`,borderRadius:50,color:C.teal,fontSize:14,fontWeight:700,cursor:"pointer"}}>
-          {at("resend")}
-        </button>
-        <button onClick={async()=>{ await signOut(auth); setShowVerify(false); setVerifyUser(null); setVerifyMsg(""); }}
-          style={{background:"none",border:"none",color:"#bbb",fontSize:13,cursor:"pointer",padding:"8px 0"}}>
-          {at("logout")}
-        </button>
-      </div>
-      {verifyMsg && <div style={{marginTop:16,fontSize:13,color:C.pink,textAlign:"center",fontWeight:600}}>{verifyMsg}</div>}
-    </div>
+    <VerifyWaitScreen user={verifyUser} lang={lc} onDone={onLogin}
+      onLogout={async()=>{ await signOut(auth); hcClearSessionGoal(); setShowVerify(false); setVerifyUser(null); setVerifyMsg(""); }} />
   );
 
   return (
@@ -20159,7 +20211,7 @@ async function recordStat(uid, field) {
 // - 동의 이력: users/{uid}/consentLog (본인 새로 만들기만, 서버 시각 — 보안 규칙 V541)
 // - 새 문구는 ko·en·zh·vi, 그 밖의 언어는 영어로 표시. 방침 전문은 한국어가 기준.
 // ════════════════════════════════════════════════════════
-const POLICY_VERSION = "v8.2"; // ✅ V543: 논술 탭 글 저장 추가(방침 v8.1) / ✅ V631~V632: 문의 접수를 구글 폼으로 바꾼 내용 반영(방침 v8.2)
+const POLICY_VERSION = "v8.3"; // ✅ V543: 논술 탭 글 저장 추가(방침 v8.1) / ✅ V631~V632: 문의 접수를 구글 폼으로 바꾼 내용 반영(방침 v8.2)
 const CONSENT_T = {
   termsAgree: {
     ko: "(필수) 이용약관에 동의하고, 개인정보 처리 안내를 확인했어요",
@@ -20369,7 +20421,7 @@ async function saveResearchConsent(uid, text, voice, extra) {
 }
 
 // ── 방침 전문 보기 ──
-const POLICY_V8_TEXT = "# 한글친구 개인정보처리방침 (v8.2)\n\n한글친구(Hangeul Chingu, 운영자 노치성, 이하 \"한글친구\")는 개인정보 보호법에 따라 이용자의 개인정보를 보호하고, 궁금한 점과 요청을 빠르게 처리하기 위해 이 방침을 공개합니다. 번역본이 있더라도 **한국어 원문이 기준**입니다.\n\n## 제1조 (처리하는 개인정보 — 두 가지로 나눠 알려 드려요)\n\n### 가. 동의 없이 처리하는 개인정보 (이용 계약 이행)\n아래 정보는 한글친구를 쓰는 데 꼭 필요해서, 이용 계약에 따라 처리합니다(개인정보 보호법 제15조 제1항 제4호). 동의 항목과 구분해 알려 드립니다(같은 법 제22조 제3항).\n- 회원 정보: 이메일, 비밀번호(인증 서비스에 암호화되어 저장), 이름, 역할(학습자·교수자), 회원번호, 만 14세 이상인지 여부, (만 14세 미만) 동의해 주신 분 성함(선택), (교수자) 소속 기관(선택)\n- 학습 기록: 학습 진도와 단원 통과, 레벨, 활동 횟수, 발음 테스트 결과와 음성 인식 결과 글, TOPIK 모의고사 답안과 채점 결과, TOPIK 성적 인증 결과(성적표 사진은 판독에만 쓰고 저장하지 않음)\n- 교수자 과제 기록: 고른 답·쓴 답·만든 문장·한 날짜와 걸린 시간, 논술 과제 글(고쳐 쓴 글 포함), 발음 과제 녹음(단어별 하루 최대 2개), 상황 말하기 과제에서 제출한 녹음·준비 메모·스스로 체크한 항목·녹음 횟수와 걸린 시간, 선생님 의견(글·음성)과 학습자 답글\n- 논술 탭 글: 단계별 글쓰기에서 완성한 글과 AI 피드백('내 글 모음'에 저장돼요. 앱에서는 본인만 볼 수 있고 선생님은 볼 수 없으며, 본인이 언제든 지울 수 있음)\n- 반 연결 정보: 어느 교수자의 반에 속해 있는지\n- 문의·의견을 보낼 때: 구글 폼(문의하기·의견 보내기)에 적어 주신 내용 — 문의 종류, (문의하기) 기관·단체 이름 또는 이름과 답변 받을 이메일, (의견 보내기) 답을 원할 때만 적는 이메일, 문의·의견 내용, 그리고 이에 대해 보내 드리는 답변 이메일. 학습 계정의 이메일과는 따로 받습니다.\n- **저장하지 않는 것**: 마중이·프리토킹 대화 내용(횟수만 저장), KIIP 평가지 답안, 말하기 과제에서 제출하기 전의 연습 녹음(기기 안에만 있음), 논술 탭에서 사진·PDF로 올린 글\n\n### 나. 선택 동의를 받아 처리하는 개인정보\n동의하지 않아도 모든 기능을 똑같이 쓸 수 있습니다.\n- 업데이트 소식 이메일 수신 여부\n- 연구 활용 동의(만 14세 이상 학습자): 제4조\n- 나를 소개해요(만 14세 이상 학습자, 모두 선택): 한국어를 공부한 기간, 한국에서 산 기간, 공부하는 이유, 할 줄 아는 다른 언어, 나이대. **모어와 한국계(재외동포)인지 여부**는 민족을 짐작할 수 있는 정보라서 따로 체크한 경우에만 저장합니다.\n- 동의 기록: 언제 무엇에 동의하거나 철회했는지\n\n## 제2조 (처리 목적)\n1. 회원 확인과 로그인\n2. 학습 기능 제공(학습 기록 저장, AI 응답, 자동 채점)\n3. 연결된 교수자가 학습 현황을 보고 과제에 의견을 줄 수 있도록 지원(녹음은 학습자 본인과 과제를 낸 교수자만 들을 수 있음)\n4. 문의와 요청 대응\n5. 서비스 개선을 위한 통계(횟수·비율 같은 집계만, 개인을 알아볼 수 없는 형태)\n6. 연구 활용 — 선택 동의한 사람의 자료만(제4조)\n\n## 제3조 (보유 기간)\n- 회원 정보와 학습 기록: 탈퇴하거나 삭제를 요청할 때까지 보관하고, 요청하면 지체 없이 파기합니다. 법령이 보존을 정한 정보는 그 기간 동안만 보관합니다.\n- 교수자 과제 기록: 교수자가 과제를 [보관하기] 해도 남고, 교수자가 보관함에서 영구 삭제하거나 학습자가 탈퇴·삭제를 요청하면 파기합니다. 제출한 녹음은 기록을 지키기 위해 학습자가 직접 고치거나 지울 수 없으며, 삭제는 요청으로 합니다.\n- 나를 소개해요: 본인이 지우거나 탈퇴할 때까지.\n- 논술 탭 글: 본인이 지우거나 탈퇴할 때까지.\n- 문의·의견 기록(구글 폼 응답과 연결된 스프레드시트, Gmail 문의·답변 메일): 문의에 답변하거나 의견 검토를 마친 날부터 1년 보관한 뒤 파기합니다. 답변을 요청하지 않은 의견은 검토를 마친 날이 기준입니다. 그 전에 삭제를 요청하면 법령상 보존 의무가 있는 경우를 빼고 지체 없이 파기합니다.\n- 동의 기록: 탈퇴할 때 함께 파기합니다.\n\n## 제4조 (연구 활용 — 선택 동의)\n- **누구의 자료를**: 만 14세 이상 학습자가 동의한 경우에만. 만 14세 미만 학습자와 교수자의 자료는 쓰지 않습니다.\n- **무엇을**: ① 과제로 낸 글(고쳐 쓴 글 포함), 말하기 준비 메모, 어휘 과제에서 만든 문장, 발음 인식 결과 글, '나를 소개해요' 정보, 논술 탭에서 완성해 저장된 글(v8.1 이후에 ①에 동의한 경우) ② 과제로 낸 말하기·발음 녹음. 선생님의 의견은 넣지 않습니다.\n- **왜**: 한국어 교육 연구(학술 논문·학회 발표)\n- **어떻게**: 이름·이메일·회원번호를 지우고 무작위 번호로 바꾸며, 글과 녹음 속 이름·연락처 같은 정보는 사람이 확인해 가립니다(가명처리와 안전조치 — 개인정보 보호법 제28조의2, 제28조의4).\n- **공개하지 않음**: 누구나 받을 수 있게 공개하지 않습니다. 다른 연구자에게 줄 일이 생기면 그때 따로 동의를 받습니다.\n- **언제까지**: 동의를 끄거나 탈퇴하면 그때부터 쓰지 않고, 연구용으로 옮긴 자료에서도 빼서 지웁니다(이미 발표된 통계 결과는 되돌릴 수 없습니다). 연구용 자료는 만든 날부터 5년이 지나면 파기합니다.\n- **거부할 권리**: 동의하지 않아도 모든 기능을 똑같이 쓸 수 있고, 선생님의 의견과도 상관없습니다. '내 정보'에서 언제든 켜고 끌 수 있습니다.\n- **예전 동의**: v7까지 가입할 때 받던 \"(필수) 학습 데이터 소유권 귀속 및 활용 동의\"는 v8부터 효력이 없습니다. 한글친구는 이용자의 글·녹음에 대한 소유권을 갖지 않으며, 예전 동의를 근거로 연구에 쓰지 않습니다.\n\n## 제5조 (제3자 제공)\n원칙적으로 외부에 제공하지 않습니다. 다만 이용자가 미리 동의한 경우와 법령에 따른 요구가 있는 경우는 예외입니다. 학습자가 참여한 반의 교수자가 제2조 3호의 목적으로 기록을 보는 것은 서비스 안의 처리이며, 교수자는 이용약관 제5조에 따라 학습 지도 외의 용도로 쓸 수 없습니다.\n\n## 제6조 (처리 위탁과 국외 이전)\n한글친구는 아래 업체의 서버(국외)를 통해 동작합니다. 이용 계약을 이행하는 데 필요한 처리 위탁·보관이라서 이 방침으로 알려 드립니다(개인정보 보호법 제28조의8 제1항 제3호).\n\n### Google LLC — Firebase(회원 인증, 데이터 저장)\n- 이전 항목: 제1조의 회원 정보, 학습 기록, 과제 기록(녹음 포함), 선택 입력 정보, 동의 기록\n- 이전 국가: 미국 등 Google 클라우드 데이터센터가 있는 국가\n- 이전 시기와 방법: 서비스를 이용할 때마다 암호화된 통신으로 전송·저장\n- 받는 자와 연락처: Google LLC, https://support.google.com/policies\n- 받는 자의 이용 목적과 보유 기간: 회원 인증과 데이터 저장, 제3조의 보유 기간 동안\n\n### Google LLC — Google 설문지(Forms)·Gmail(문의 접수와 답변)\n- 이전 항목: 문의하기·의견 보내기 양식에 적어 주신 내용(문의 종류, 이름 또는 기관·단체 이름, 이메일, 문의·의견 내용), 답변 메일\n- 이전 국가: 미국 등 Google 클라우드 데이터센터가 있는 국가\n- 이전 시기와 방법: 양식을 제출할 때 암호화된 통신으로 전송·저장\n- 받는 자와 연락처: Google LLC, https://support.google.com/policies\n- 받는 자의 이용 목적과 보유 기간: 문의 접수와 답변, 제3조의 문의·의견 기록 보유 기간 동안\n\n### Anthropic PBC — Claude API(AI 응답 생성)\n- 이전 항목: AI 응답이 필요한 기능에서 입력한 내용(마중이·프리토킹 대화, 논술 글과 피드백 요청, TOPIK 서술형 답안, TOPIK 성적표 사진, 교수자의 과제 문항·의견 초안 요청)\n- 이전 국가: 미국\n- 이전 시기와 방법: 해당 기능을 쓸 때 암호화된 통신으로 전송\n- 받는 자와 연락처: Anthropic PBC, privacy@anthropic.com\n- 받는 자의 이용 목적과 보유 기간: AI 응답 생성. Anthropic은 받은 내용을 30일 이내에 자동 삭제하고(이용 정책 위반으로 표시된 경우 최대 2년), 허락 없이 AI 학습에 쓰지 않습니다(Anthropic 상업용 데이터 정책 기준).\n\n### Vercel Inc. — 웹사이트 호스팅\n- 이전 항목: 접속 기록(IP 주소, 접속 시각, 요청 주소). AI 요청을 전달하는 한글친구 서버는 요청 내용을 기록하지 않습니다.\n- 이전 국가: 미국 등\n- 이전 시기와 방법: 접속할 때 암호화된 통신으로\n- 받는 자와 연락처: Vercel Inc., privacy@vercel.com\n- 받는 자의 이용 목적과 보유 기간: 웹사이트 제공과 보안, Vercel의 로그 보관 정책에 따른 기간\n\n### 국외 이전을 거부하는 방법과 그 효과\n가입하지 않거나 탈퇴하면 국외 이전이 일어나지 않습니다. 다만 한글친구 전체가 위 업체를 통해 동작하므로 이 경우 서비스를 쓸 수 없습니다. AI 기능을 쓰지 않으면 Anthropic으로의 이전은 일어나지 않습니다.\n\n### 참고 — 음성 입력\n마이크 버튼으로 말해서 글자를 넣는 기능은 기기 브라우저의 음성 인식을 씁니다. Chrome 같은 브라우저는 음성을 브라우저 제공사(예: Google)의 서버에서 글자로 바꿉니다. 한글친구는 음성을 받지 않고 바뀐 글자만 받습니다. (과제 녹음은 이와 달리 제1조대로 저장됩니다.)\n\n## 제7조 (이용자와 법정대리인의 권리)\n이용자(만 14세 미만이면 동의해 주신 분도)는 언제든 개인정보의 열람, 정정, 삭제, 처리 정지, 동의 철회, 그리고 본인 정보를 다른 곳으로 보내 달라는 전송 요구를 할 수 있습니다. 연구 활용 동의와 '나를 소개해요'는 앱의 '내 정보'에서 직접 바꿀 수 있고, 그 밖의 요청은 제12조의 문의처로 해 주세요.\n\n## 제8조 (파기 방법)\n전자 파일 형태의 개인정보는 복구할 수 없는 방법으로 영구 삭제합니다.\n\n## 제9조 (아동의 개인정보 보호)\n가입할 때 나이 확인 단계에서 만 14세 미만 이용자를 확인합니다. 만 14세 미만 이용자는 부모님 또는 그 학습자를 실제로 돌보고 있는 책임 있는 어른(담임교사, 사회복지사, 선교사 등 교육·돌봄 담당자)의 동의를 확인한 뒤 이용할 수 있습니다. 보호자와 떨어져 지내는 학습자도 배제되지 않도록 하기 위함입니다. 만 14세 미만 학습자에게는 연구 활용 동의와 '나를 소개해요'를 묻지 않습니다.\n\n## 제10조 (안전성 확보 조치)\n- 접근 권한: 데이터베이스 보안 규칙으로 본인, 연결된 교수자(필요한 범위), 관리자만 읽을 수 있게 제한합니다. 논술 탭 글은 앱에서 본인만 읽을 수 있고, 운영자는 삭제 요청과 연구 동의 처리 때만 다룹니다.\n- 암호화: 모든 통신은 암호화되며, 비밀번호는 인증 서비스가 암호화해 보관합니다.\n- 연구용 자료: 가명처리한 자료와 원래 정보를 분리해 보관하고, 처리 기록을 남깁니다.\n\n## 제11조 (자동화된 결정)\nAI 채점과 피드백은 학습을 돕는 참고용이며, 이용자의 권리나 의무에 영향을 주는 결정에 쓰지 않습니다. 교수자 과제의 평가는 교수자가 합니다.\n\n## 제12조 (개인정보 보호책임자와 문의처)\n- 성명: 노치성\n- 문의처: 앱의 「문의하기」 양식(구글 폼) — 학습자는 마이페이지 아래쪽, 교수자는 교수자 화면 아래쪽, 로그인 전에는 로그인 화면 아래쪽에 있습니다. 개인정보 열람·정정·삭제·처리 정지·동의 철회·전송 요구는 문의 종류에서 「기타」를 골라 요청 내용을 적어 주세요. 운영자의 개인 이메일 주소는 공개하지 않으며, 양식으로 받은 요청은 확인한 뒤 적어 주신 이메일로 답변드립니다.\n\n## 제13조 (방침의 변경)\n이 방침은 시행일부터 적용되며, 바뀌면 앱 안에서 알려 드립니다. 중요한 내용이 바뀌면 다음 로그인 때 확인을 받습니다.\n\n# 한글친구 이용약관 (v8.2)\n\n## 제1조 (목적)\n이 약관은 한글친구가 제공하는 AI 기반 한국어 학습 서비스의 이용에 관한 한글친구와 이용자의 권리, 의무, 책임을 정합니다.\n\n## 제2조 (정의)\n- \"이용자\"는 이 약관에 따라 서비스를 이용하는 학습자와 교수자입니다.\n- \"교수자\"는 클래스 코드를 발급해 학습자를 초대하고 관리하는 이용자입니다(관리자 승인 후).\n- \"학습자\"는 클래스 코드로 교수자와 연결되거나 혼자 서비스를 이용하는 이용자입니다.\n\n## 제3조 (서비스의 내용)\nAI 캐릭터와의 대화형 한국어 학습, 커리큘럼 학습, TOPIK Ⅰ·Ⅱ 모의고사와 자동 채점, KIIP 평가지와 자동 채점, 교수자 과제와 클래스 관리 기능 등을 제공합니다. 서비스는 계속 개발 중이어서 일부 기능은 바뀌거나 잠시 멈출 수 있습니다.\n\n## 제4조 (이용 계약의 성립)\n이용 계약은 이용자가 이 약관에 동의하고 개인정보 처리 안내를 확인한 뒤 회원가입을 마치면 성립합니다. 만 14세 미만 이용자는 개인정보처리방침 제9조의 확인 절차를 거칩니다.\n\n## 제5조 (이용자의 의무)\n- 다른 사람의 정보를 도용하거나 거짓 정보를 등록하지 않습니다.\n- 서비스에서 얻은 정보를 한글친구의 사전 승인 없이 영리 목적으로 쓰지 않습니다.\n- 교수자는 연결된 학습자의 정보를 학습 지도 외의 용도로 쓰지 않습니다.\n\n## 제6조 (한글친구의 의무와 책임의 한계)\n- 한글친구는 안정적인 서비스를 위해 노력하지만, 서버나 외부 AI 서비스 장애로 인한 일시적인 중단에는 책임을 지지 않습니다.\n- AI(마중이, 자동 채점 등)의 응답은 학습을 돕기 위한 것이며 항상 정확하지는 않습니다. 중요한 학습·평가 결정은 본인의 판단과 공식 시험 결과를 우선해 주세요.\n- 서비스는 무료로 제공되며, 유료로 바뀌게 되면 미리 알려 드립니다.\n\n## 제7조 (계약 해지와 이용 제한)\n이용자는 언제든 탈퇴(삭제 요청)로 계약을 해지할 수 있습니다. 한글친구는 이용자가 약관을 어긴 경우 미리 알린 뒤 이용을 제한할 수 있습니다.\n\n## 제8조 (지식재산권)\n- 서비스의 커리큘럼, 문제, 콘텐츠의 저작권은 한글친구에 있으며, 사전 동의 없이 복제·배포·2차 저작물 제작을 할 수 없습니다.\n- **이용자가 쓴 글과 녹음의 권리는 이용자에게 있습니다.** 한글친구는 서비스 제공(저장, 연결된 교수자에게 보여 주기, AI 응답 생성)에 필요한 범위에서만 이용하며, 연구 활용은 개인정보처리방침 제4조의 선택 동의에 따릅니다.\n\n## 제9조 (분쟁 해결)\n분쟁이 생기면 서로 협의해 해결하도록 노력하고, 협의가 되지 않으면 관계 법령에 따릅니다.\n\n부칙: 이 방침과 약관은 앱 버전 V541이 게시된 날(2026년 9월)부터 시행합니다. v7까지의 \"학습 데이터 소유권 귀속 및 활용 동의\"는 이날부터 효력이 없습니다.\n\nv8.2 (2026년 12월, 앱 V632): 문의·의견을 구글 폼으로 받게 되어 문의 처리 항목(제1조), 문의·의견 기록의 보유 기간(제3조, 처리 후 1년), 구글 설문지·Gmail의 처리 위탁과 국외 이전(제6조), 문의처(제12조: 개인 이메일 대신 문의하기 양식)를 고쳤습니다. 이용약관 내용은 그대로이고 버전 표기만 맞췄습니다.\n\nv8.1 (2026년 10월, 앱 V543): 논술 탭 단계별 글쓰기에서 완성한 글을 '내 글 모음'에 저장하는 기능을 더하고, 이를 처리 항목(제1조)·보유 기간(제3조)·연구 활용 ①의 대상(제4조)·안전성 확보 조치(제10조)에 넣었습니다. 글쓰기 화면에서 저장된다는 사실을 먼저 알려 드립니다."; // ✅ V631: v8.2 본문(claude/한글친구_개인정보처리방침_이용약관_v8.2_261219.md와 같음) — V543: v8.1 본문(…_v8.1_261002.md)
+const POLICY_V8_TEXT = "# 한글친구 개인정보처리방침 (v8.3)\n\n한글친구(Hangeul Chingu, 운영자 노치성, 이하 \"한글친구\")는 개인정보 보호법에 따라 이용자의 개인정보를 보호하고, 궁금한 점과 요청을 빠르게 처리하기 위해 이 방침을 공개합니다. 번역본이 있더라도 **한국어 원문이 기준**입니다.\n\n## 제1조 (처리하는 개인정보 — 두 가지로 나눠 알려 드려요)\n\n### 가. 동의 없이 처리하는 개인정보 (이용 계약 이행)\n아래 정보는 한글친구를 쓰는 데 꼭 필요해서, 이용 계약에 따라 처리합니다(개인정보 보호법 제15조 제1항 제4호). 동의 항목과 구분해 알려 드립니다(같은 법 제22조 제3항).\n- 회원 정보: 이메일, 비밀번호(인증 서비스에 암호화되어 저장), 이름, 역할(학습자·교수자), 회원번호, 만 14세 이상인지 여부, (만 14세 미만) 동의해 주신 분 성함(선택), (교수자) 소속 기관(선택)\n- 학습 기록: 학습 진도와 단원 통과, 레벨, 활동 횟수, 학습 목표(고른 경우), 발음 테스트 결과와 음성 인식 결과 글, TOPIK 모의고사 답안과 채점 결과, TOPIK 성적 인증 결과(성적표 사진은 판독에만 쓰고 저장하지 않음)\n- 교수자 과제 기록: 고른 답·쓴 답·만든 문장·한 날짜와 걸린 시간, 논술 과제 글(고쳐 쓴 글 포함), 발음 과제 녹음(단어별 하루 최대 2개), 상황 말하기 과제에서 제출한 녹음·준비 메모·스스로 체크한 항목·녹음 횟수와 걸린 시간, 선생님 의견(글·음성)과 학습자 답글\n- 논술 탭 글: 단계별 글쓰기에서 완성한 글과 AI 피드백('내 글 모음'에 저장돼요. 앱에서는 본인만 볼 수 있고 선생님은 볼 수 없으며, 본인이 언제든 지울 수 있음)\n- 반 연결 정보: 어느 교수자의 반에 속해 있는지\n- 문의·의견을 보낼 때: 구글 폼(문의하기·의견 보내기)에 적어 주신 내용 — 문의 종류, (문의하기) 기관·단체 이름 또는 이름과 답변 받을 이메일, (의견 보내기) 답을 원할 때만 적는 이메일, 문의·의견 내용, 그리고 이에 대해 보내 드리는 답변 이메일. 학습 계정의 이메일과는 따로 받습니다.\n- **저장하지 않는 것**: 마중이·프리토킹 대화 내용(횟수만 저장), KIIP 평가지 답안, 말하기 과제에서 제출하기 전의 연습 녹음(기기 안에만 있음), 논술 탭에서 사진·PDF로 올린 글\n\n### 나. 선택 동의를 받아 처리하는 개인정보\n동의하지 않아도 모든 기능을 똑같이 쓸 수 있습니다.\n- 업데이트 소식 이메일 수신 여부\n- 연구 활용 동의(만 14세 이상 학습자): 제4조\n- 나를 소개해요(만 14세 이상 학습자, 모두 선택): 한국어를 공부한 기간, 한국에서 산 기간, 공부하는 이유, 할 줄 아는 다른 언어, 나이대. **모어와 한국계(재외동포)인지 여부**는 민족을 짐작할 수 있는 정보라서 따로 체크한 경우에만 저장합니다.\n- 동의 기록: 언제 무엇에 동의하거나 철회했는지\n\n## 제2조 (처리 목적)\n1. 회원 확인과 로그인\n2. 학습 기능 제공(학습 기록 저장, AI 응답, 자동 채점)\n3. 연결된 교수자가 학습 현황을 보고 과제에 의견을 줄 수 있도록 지원(녹음은 학습자 본인과 과제를 낸 교수자만 들을 수 있음)\n4. 문의와 요청 대응\n5. 서비스 개선을 위한 통계(횟수·비율 같은 집계만, 개인을 알아볼 수 없는 형태)\n6. 연구 활용 — 선택 동의한 사람의 자료만(제4조)\n\n## 제3조 (보유 기간)\n- 회원 정보와 학습 기록: 탈퇴하거나 삭제를 요청할 때까지 보관하고, 요청하면 지체 없이 파기합니다. 법령이 보존을 정한 정보는 그 기간 동안만 보관합니다.\n- 교수자 과제 기록: 교수자가 과제를 [보관하기] 해도 남고, 교수자가 보관함에서 영구 삭제하거나 학습자가 탈퇴·삭제를 요청하면 파기합니다. 제출한 녹음은 기록을 지키기 위해 학습자가 직접 고치거나 지울 수 없으며, 삭제는 요청으로 합니다.\n- 나를 소개해요: 본인이 지우거나 탈퇴할 때까지.\n- 논술 탭 글: 본인이 지우거나 탈퇴할 때까지.\n- 문의·의견 기록(구글 폼 응답과 연결된 스프레드시트, Gmail 문의·답변 메일): 문의에 답변하거나 의견 검토를 마친 날부터 1년 보관한 뒤 파기합니다. 답변을 요청하지 않은 의견은 검토를 마친 날이 기준입니다. 그 전에 삭제를 요청하면 법령상 보존 의무가 있는 경우를 빼고 지체 없이 파기합니다.\n- 동의 기록: 탈퇴할 때 함께 파기합니다.\n\n## 제4조 (연구 활용 — 선택 동의)\n- **누구의 자료를**: 만 14세 이상 학습자가 동의한 경우에만. 만 14세 미만 학습자와 교수자의 자료는 쓰지 않습니다.\n- **무엇을**: ① 과제로 낸 글(고쳐 쓴 글 포함), 말하기 준비 메모, 어휘 과제에서 만든 문장, 발음 인식 결과 글, '나를 소개해요' 정보, 논술 탭에서 완성해 저장된 글(v8.1 이후에 ①에 동의한 경우) ② 과제로 낸 말하기·발음 녹음. 선생님의 의견은 넣지 않습니다.\n- **왜**: 한국어 교육 연구(학술 논문·학회 발표)\n- **어떻게**: 이름·이메일·회원번호를 지우고 무작위 번호로 바꾸며, 글과 녹음 속 이름·연락처 같은 정보는 사람이 확인해 가립니다(가명처리와 안전조치 — 개인정보 보호법 제28조의2, 제28조의4).\n- **공개하지 않음**: 누구나 받을 수 있게 공개하지 않습니다. 다른 연구자에게 줄 일이 생기면 그때 따로 동의를 받습니다.\n- **언제까지**: 동의를 끄거나 탈퇴하면 그때부터 쓰지 않고, 연구용으로 옮긴 자료에서도 빼서 지웁니다(이미 발표된 통계 결과는 되돌릴 수 없습니다). 연구용 자료는 만든 날부터 5년이 지나면 파기합니다.\n- **거부할 권리**: 동의하지 않아도 모든 기능을 똑같이 쓸 수 있고, 선생님의 의견과도 상관없습니다. '내 정보'에서 언제든 켜고 끌 수 있습니다.\n- **예전 동의**: v7까지 가입할 때 받던 \"(필수) 학습 데이터 소유권 귀속 및 활용 동의\"는 v8부터 효력이 없습니다. 한글친구는 이용자의 글·녹음에 대한 소유권을 갖지 않으며, 예전 동의를 근거로 연구에 쓰지 않습니다.\n\n## 제5조 (제3자 제공)\n원칙적으로 외부에 제공하지 않습니다. 다만 이용자가 미리 동의한 경우와 법령에 따른 요구가 있는 경우는 예외입니다. 학습자가 참여한 반의 교수자가 제2조 3호의 목적으로 기록을 보는 것은 서비스 안의 처리이며, 교수자는 이용약관 제5조에 따라 학습 지도 외의 용도로 쓸 수 없습니다.\n\n## 제6조 (처리 위탁과 국외 이전)\n한글친구는 아래 업체의 서버(국외)를 통해 동작합니다. 이용 계약을 이행하는 데 필요한 처리 위탁·보관이라서 이 방침으로 알려 드립니다(개인정보 보호법 제28조의8 제1항 제3호).\n\n### Google LLC — Firebase(회원 인증, 데이터 저장)\n- 이전 항목: 제1조의 회원 정보, 학습 기록, 과제 기록(녹음 포함), 선택 입력 정보, 동의 기록\n- 이전 국가: 미국 등 Google 클라우드 데이터센터가 있는 국가\n- 이전 시기와 방법: 서비스를 이용할 때마다 암호화된 통신으로 전송·저장\n- 받는 자와 연락처: Google LLC, https://support.google.com/policies\n- 받는 자의 이용 목적과 보유 기간: 회원 인증과 데이터 저장, 제3조의 보유 기간 동안\n\n### Google LLC — Google 설문지(Forms)·Gmail(문의 접수와 답변)\n- 이전 항목: 문의하기·의견 보내기 양식에 적어 주신 내용(문의 종류, 이름 또는 기관·단체 이름, 이메일, 문의·의견 내용), 답변 메일\n- 이전 국가: 미국 등 Google 클라우드 데이터센터가 있는 국가\n- 이전 시기와 방법: 양식을 제출할 때 암호화된 통신으로 전송·저장\n- 받는 자와 연락처: Google LLC, https://support.google.com/policies\n- 받는 자의 이용 목적과 보유 기간: 문의 접수와 답변, 제3조의 문의·의견 기록 보유 기간 동안\n\n### Anthropic PBC — Claude API(AI 응답 생성)\n- 이전 항목: AI 응답이 필요한 기능에서 입력한 내용(마중이·프리토킹 대화, 논술 글과 피드백 요청, TOPIK 서술형 답안, TOPIK 성적표 사진, 교수자의 과제 문항·의견 초안 요청)\n- 이전 국가: 미국\n- 이전 시기와 방법: 해당 기능을 쓸 때 암호화된 통신으로 전송\n- 받는 자와 연락처: Anthropic PBC, privacy@anthropic.com\n- 받는 자의 이용 목적과 보유 기간: AI 응답 생성. Anthropic은 받은 내용을 30일 이내에 자동 삭제하고(이용 정책 위반으로 표시된 경우 최대 2년), 허락 없이 AI 학습에 쓰지 않습니다(Anthropic 상업용 데이터 정책 기준).\n\n### Vercel Inc. — 웹사이트 호스팅\n- 이전 항목: 접속 기록(IP 주소, 접속 시각, 요청 주소). AI 요청을 전달하는 한글친구 서버는 요청 내용을 기록하지 않습니다.\n- 이전 국가: 미국 등\n- 이전 시기와 방법: 접속할 때 암호화된 통신으로\n- 받는 자와 연락처: Vercel Inc., privacy@vercel.com\n- 받는 자의 이용 목적과 보유 기간: 웹사이트 제공과 보안, Vercel의 로그 보관 정책에 따른 기간\n\n### 국외 이전을 거부하는 방법과 그 효과\n가입하지 않거나 탈퇴하면 국외 이전이 일어나지 않습니다. 다만 한글친구 전체가 위 업체를 통해 동작하므로 이 경우 서비스를 쓸 수 없습니다. AI 기능을 쓰지 않으면 Anthropic으로의 이전은 일어나지 않습니다.\n\n### 참고 — 음성 입력\n마이크 버튼으로 말해서 글자를 넣는 기능은 기기 브라우저의 음성 인식을 씁니다. Chrome 같은 브라우저는 음성을 브라우저 제공사(예: Google)의 서버에서 글자로 바꿉니다. 한글친구는 음성을 받지 않고 바뀐 글자만 받습니다. (과제 녹음은 이와 달리 제1조대로 저장됩니다.)\n\n## 제7조 (이용자와 법정대리인의 권리)\n이용자(만 14세 미만이면 동의해 주신 분도)는 언제든 개인정보의 열람, 정정, 삭제, 처리 정지, 동의 철회, 그리고 본인 정보를 다른 곳으로 보내 달라는 전송 요구를 할 수 있습니다. 연구 활용 동의와 '나를 소개해요'는 앱의 '내 정보'에서 직접 바꿀 수 있고, 그 밖의 요청은 제12조의 문의처로 해 주세요.\n\n## 제8조 (파기 방법)\n전자 파일 형태의 개인정보는 복구할 수 없는 방법으로 영구 삭제합니다.\n\n## 제9조 (아동의 개인정보 보호)\n가입할 때 나이 확인 단계에서 만 14세 미만 이용자를 확인합니다. 만 14세 미만 이용자는 부모님 또는 그 학습자를 실제로 돌보고 있는 책임 있는 어른(담임교사, 사회복지사, 선교사 등 교육·돌봄 담당자)의 동의를 확인한 뒤 이용할 수 있습니다. 보호자와 떨어져 지내는 학습자도 배제되지 않도록 하기 위함입니다. 만 14세 미만 학습자에게는 연구 활용 동의와 '나를 소개해요'를 묻지 않습니다.\n\n## 제10조 (안전성 확보 조치)\n- 접근 권한: 데이터베이스 보안 규칙으로 본인, 연결된 교수자(필요한 범위), 관리자만 읽을 수 있게 제한합니다. 논술 탭 글은 앱에서 본인만 읽을 수 있고, 운영자는 삭제 요청과 연구 동의 처리 때만 다룹니다.\n- 암호화: 모든 통신은 암호화되며, 비밀번호는 인증 서비스가 암호화해 보관합니다.\n- 연구용 자료: 가명처리한 자료와 원래 정보를 분리해 보관하고, 처리 기록을 남깁니다.\n\n## 제11조 (자동화된 결정)\nAI 채점과 피드백은 학습을 돕는 참고용이며, 이용자의 권리나 의무에 영향을 주는 결정에 쓰지 않습니다. 교수자 과제의 평가는 교수자가 합니다.\n\n## 제12조 (개인정보 보호책임자와 문의처)\n- 성명: 노치성\n- 문의처: 앱의 「문의하기」 양식(구글 폼) — 학습자는 마이페이지 아래쪽, 교수자는 교수자 화면 아래쪽, 로그인 전에는 로그인 화면 아래쪽에 있습니다. 개인정보 열람·정정·삭제·처리 정지·동의 철회·전송 요구는 문의 종류에서 「기타」를 골라 요청 내용을 적어 주세요. 운영자의 개인 이메일 주소는 공개하지 않으며, 양식으로 받은 요청은 확인한 뒤 적어 주신 이메일로 답변드립니다.\n\n## 제13조 (방침의 변경)\n이 방침은 시행일부터 적용되며, 바뀌면 앱 안에서 알려 드립니다. 중요한 내용이 바뀌면 다음 로그인 때 확인을 받습니다.\n\n# 한글친구 이용약관 (v8.3)\n\n## 제1조 (목적)\n이 약관은 한글친구가 제공하는 AI 기반 한국어 학습 서비스의 이용에 관한 한글친구와 이용자의 권리, 의무, 책임을 정합니다.\n\n## 제2조 (정의)\n- \"이용자\"는 이 약관에 따라 서비스를 이용하는 학습자와 교수자입니다.\n- \"교수자\"는 클래스 코드를 발급해 학습자를 초대하고 관리하는 이용자입니다(관리자 승인 후).\n- \"학습자\"는 클래스 코드로 교수자와 연결되거나 혼자 서비스를 이용하는 이용자입니다.\n\n## 제3조 (서비스의 내용)\nAI 캐릭터와의 대화형 한국어 학습, 커리큘럼 학습, TOPIK Ⅰ·Ⅱ 모의고사와 자동 채점, KIIP 평가지와 자동 채점, 교수자 과제와 클래스 관리 기능 등을 제공합니다. 서비스는 계속 개발 중이어서 일부 기능은 바뀌거나 잠시 멈출 수 있습니다.\n\n## 제4조 (이용 계약의 성립)\n이용 계약은 이용자가 이 약관에 동의하고 개인정보 처리 안내를 확인한 뒤 회원가입을 마치면 성립합니다. 만 14세 미만 이용자는 개인정보처리방침 제9조의 확인 절차를 거칩니다.\n\n## 제5조 (이용자의 의무)\n- 다른 사람의 정보를 도용하거나 거짓 정보를 등록하지 않습니다.\n- 서비스에서 얻은 정보를 한글친구의 사전 승인 없이 영리 목적으로 쓰지 않습니다.\n- 교수자는 연결된 학습자의 정보를 학습 지도 외의 용도로 쓰지 않습니다.\n\n## 제6조 (한글친구의 의무와 책임의 한계)\n- 한글친구는 안정적인 서비스를 위해 노력하지만, 서버나 외부 AI 서비스 장애로 인한 일시적인 중단에는 책임을 지지 않습니다.\n- AI(마중이, 자동 채점 등)의 응답은 학습을 돕기 위한 것이며 항상 정확하지는 않습니다. 중요한 학습·평가 결정은 본인의 판단과 공식 시험 결과를 우선해 주세요.\n- 서비스는 무료로 제공되며, 유료로 바뀌게 되면 미리 알려 드립니다.\n\n## 제7조 (계약 해지와 이용 제한)\n이용자는 언제든 탈퇴(삭제 요청)로 계약을 해지할 수 있습니다. 한글친구는 이용자가 약관을 어긴 경우 미리 알린 뒤 이용을 제한할 수 있습니다.\n\n## 제8조 (지식재산권)\n- 서비스의 커리큘럼, 문제, 콘텐츠의 저작권은 한글친구에 있으며, 사전 동의 없이 복제·배포·2차 저작물 제작을 할 수 없습니다.\n- **이용자가 쓴 글과 녹음의 권리는 이용자에게 있습니다.** 한글친구는 서비스 제공(저장, 연결된 교수자에게 보여 주기, AI 응답 생성)에 필요한 범위에서만 이용하며, 연구 활용은 개인정보처리방침 제4조의 선택 동의에 따릅니다.\n\n## 제9조 (분쟁 해결)\n분쟁이 생기면 서로 협의해 해결하도록 노력하고, 협의가 되지 않으면 관계 법령에 따릅니다.\n\n부칙: 이 방침과 약관은 앱 버전 V541이 게시된 날(2026년 9월)부터 시행합니다. v7까지의 \"학습 데이터 소유권 귀속 및 활용 동의\"는 이날부터 효력이 없습니다.\n\nv8.3 (2026년 12월, 앱 V641): 학습자가 고른 학습 목표를 계정에 저장하게 되어 처리 항목(제1조 학습 기록)에 넣었습니다. 이용약관 내용은 그대로이고 버전 표기만 맞췄습니다.\n\nv8.2 (2026년 12월, 앱 V632): 문의·의견을 구글 폼으로 받게 되어 문의 처리 항목(제1조), 문의·의견 기록의 보유 기간(제3조, 처리 후 1년), 구글 설문지·Gmail의 처리 위탁과 국외 이전(제6조), 문의처(제12조: 개인 이메일 대신 문의하기 양식)를 고쳤습니다. 이용약관 내용은 그대로이고 버전 표기만 맞췄습니다.\n\nv8.1 (2026년 10월, 앱 V543): 논술 탭 단계별 글쓰기에서 완성한 글을 '내 글 모음'에 저장하는 기능을 더하고, 이를 처리 항목(제1조)·보유 기간(제3조)·연구 활용 ①의 대상(제4조)·안전성 확보 조치(제10조)에 넣었습니다. 글쓰기 화면에서 저장된다는 사실을 먼저 알려 드립니다."; // ✅ V631: v8.2 본문(claude/한글친구_개인정보처리방침_이용약관_v8.2_261219.md와 같음) — V543: v8.1 본문(…_v8.1_261002.md)
 function PolicyText() {
   const lines = POLICY_V8_TEXT.split("\n");
   const bold = (s) => s.split("**").map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : <span key={i}>{part}</span>);
@@ -20835,6 +20887,178 @@ function InquiryLinks({ lang }) {
   );
 }
 
+// ✅ V641: 학습 목표 저장·시작 카드·도움 창 (번역은 초안 — 원어민 검수 전)
+const HC_GOALS = [
+  {id:"topik2", emoji:"🏆", ko:"TOPIK 2급 달성하기"},
+  {id:"kiip",   emoji:"🏛️", ko:"KIIP(사회통합프로그램) 준비하기"},
+  {id:"topik4", emoji:"🏆", ko:"TOPIK 4급 달성하기"},
+  {id:"daily",  emoji:"💬", ko:"일상 한국어 자유롭게 말하기"},
+  {id:"work",   emoji:"💼", ko:"직장·현장 한국어 익히기"},
+  {id:"life",   emoji:"🏠", ko:"한국 생활 적응하기"},
+  {id:"family", emoji:"👨‍👩‍👧", ko:"가족과 소통하기"},
+];
+const HC_GOAL_IDS = HC_GOALS.map(g => g.id);
+// ✅ V641-2: 로그인 전에 고른 목표(sessionStorage) 읽기·지우기 — 읽기는 미리 선택용일 뿐 저장·확정이 아님
+function hcReadSessionGoal() { try { const v = sessionStorage.getItem("hc_needs_diag_goal"); return HC_GOAL_IDS.includes(v) ? v : null; } catch (e) { return null; } }
+function hcClearSessionGoal() { try { sessionStorage.removeItem("hc_needs_diag_goal"); } catch (e) {} }
+const HC_BROCHURE_URL = "https://drive.google.com/drive/folders/1y0sn_JmQWQAqD2i91RWZYmhY3fbemqCa?usp=sharing";
+const HC_GT_LANGS = ["ko","vi","zh","en","ja","id","ru","th","mn","uz","es","fr","ne","de","km"];
+const HC_GT = (() => {
+  const mk = a => Object.fromEntries(HC_GT_LANGS.map((c, i) => [c, a[i]]));
+  return {
+    q:      mk(["무엇을 하러 왔어요?","Bạn đến đây để làm gì?","你来这里想做什么?","What brings you here?","何をしに来ましたか?","Apa tujuan Anda datang?","Зачем вы пришли?","คุณมาเพื่ออะไร?","Та юу хийхээр ирсэн бэ?","Bu yerga nima uchun keldingiz?","¿A qué has venido?","Qu'êtes-vous venu faire ?","तपाईं यहाँ के गर्न आउनुभएको हो?","Was möchten Sie hier tun?","តើអ្នកមកទីនេះដើម្បីធ្វើអ្វី?"]),
+    browse: mk(["먼저 둘러보기","Xem thử trước","先看看","Look around first","まず見てみる","Lihat-lihat dulu","Сначала осмотреться","ขอดูก่อน","Эхлээд харах","Avval ko'rib chiqish","Mirar primero","Explorer d'abord","पहिले हेर्नुहोस्","Erst mal umsehen","មើលជុំវិញសិនទៅ"]),
+    mine:   mk(["내 목표","Mục tiêu của tôi","我的目标","My goal","私の目標","Tujuan saya","Моя цель","เป้าหมายของฉัน","Миний зорилго","Mening maqsadim","Mi meta","Mon objectif","मेरो लक्ष्य","Mein Ziel","គោលដៅរបស់ខ្ញុំ"]),
+    change: mk(["바꾸기","Đổi","更改","Change","変更","Ubah","Изменить","เปลี่ยน","Солих","O'zgartirish","Cambiar","Changer","परिवर्तन गर्नुहोस्","Ändern","ប្តូរ"]),
+    today:  mk(["오늘 시작할 곳","Nơi bắt đầu hôm nay","今天从这里开始","Where to start today","今日の始めどころ","Mulai dari sini hari ini","С чего начать сегодня","จุดเริ่มต้นวันนี้","Өнөөдөр эндээс эхлэх","Bugun shu yerdan boshlang","Dónde empezar hoy","Par où commencer aujourd'hui","आज यहाँबाट सुरु गर्नुहोस्","Hier starten Sie heute","កន្លែងចាប់ផ្តើមថ្ងៃនេះ"]),
+    go_beg: mk(["초급 80시간 시작하기","Bắt đầu sơ cấp 80 giờ","开始初级80小时","Start Beginner 80 hours","初級80時間を始める","Mulai pemula 80 jam","Начать начальный курс (80 часов)","เริ่มระดับต้น 80 ชั่วโมง","Анхан 80 цаг эхлэх","Boshlang'ich 80 soatni boshlash","Empezar nivel inicial de 80 horas","Commencer le niveau débutant 80 h","प्रारम्भिक ८० घण्टा सुरु गर्नुहोस्","Anfängerkurs 80 Stunden starten","ចាប់ផ្តើមកម្រិតដំបូង ៨០ ម៉ោង"]),
+    go_mid: mk(["중급 시작하기","Bắt đầu trung cấp","开始中级","Start Intermediate","中級を始める","Mulai tingkat menengah","Начать средний уровень","เริ่มระดับกลาง","Дунд шат эхлэх","O'rta darajani boshlash","Empezar nivel intermedio","Commencer le niveau intermédiaire","मध्यम स्तर सुरु गर्नुहोस्","Mittelstufe starten","ចាប់ផ្តើមកម្រិតមធ្យម"]),
+    go_speak: mk(["프리토킹 시작하기","Bắt đầu nói chuyện tự do","开始自由对话","Start Free Talking","フリートークを始める","Mulai bicara bebas","Начать свободный разговор","เริ่มคุยอิสระ","Чөлөөт яриа эхлэх","Erkin suhbatni boshlash","Empezar conversación libre","Commencer la conversation libre","स्वतन्त्र कुराकानी सुरु गर्नुहोस्","Freies Sprechen starten","ចាប់ផ្តើមនិយាយសេរី"]),
+    go_kiip: mk(["KIIP 연습 시작하기","Bắt đầu luyện KIIP","开始KIIP练习","Start KIIP practice","KIIPの練習を始める","Mulai latihan KIIP","Начать практику KIIP","เริ่มฝึก KIIP","KIIP дадлага эхлэх","KIIP mashqini boshlash","Empezar práctica de KIIP","Commencer l'entraînement KIIP","KIIP अभ्यास सुरु गर्नुहोस्","KIIP-Übung starten","ចាប់ផ្តើមហាត់ KIIP"]),
+    helpq:  mk(["선생님·기관이세요?","Bạn là giáo viên hoặc cơ quan?","您是老师或机构吗?","Are you a teacher or an organization?","先生・機関の方ですか?","Apakah Anda guru atau lembaga?","Вы преподаватель или организация?","คุณเป็นครูหรือหน่วยงานหรือไม่?","Та багш эсвэл байгууллага уу?","Siz o'qituvchi yoki tashkilotmisiz?","¿Es docente o institución?","Vous êtes enseignant ou institution ?","तपाईं शिक्षक वा संस्था हुनुहुन्छ?","Sind Sie Lehrkraft oder Einrichtung?","តើអ្នកជាគ្រូ ឬស្ថាប័នមែនទេ?"]),
+    helpT:  mk(["도움이 필요해요","Tôi cần giúp đỡ","我需要帮助","I need help","助けが必要です","Saya butuh bantuan","Мне нужна помощь","ฉันต้องการความช่วยเหลือ","Надад тусламж хэрэгтэй","Menga yordam kerak","Necesito ayuda","J'ai besoin d'aide","मलाई मद्दत चाहिन्छ","Ich brauche Hilfe","ខ្ញុំត្រូវការជំនួយ"]),
+    brochure: mk(["소개자료","Tài liệu giới thiệu","介绍资料","Introduction materials","紹介資料","Materi pengenalan","Ознакомительные материалы","เอกสารแนะนำ","Танилцуулга материал","Tanishtiruv materiallari","Material informativo","Documents de présentation","परिचय सामग्री","Informationsmaterial","ឯកសារណែនាំ"]),
+    classcode: mk(["선생님 클래스 코드","Mã lớp của giáo viên","老师的班级代码","Teacher's class code","先生のクラスコード","Kode kelas guru","Код класса от преподавателя","รหัสคลาสของครู","Багшийн ангийн код","O'qituvchining sinf kodi","Código de clase del docente","Code de classe de l'enseignant","शिक्षकको कक्षा कोड","Klassencode der Lehrkraft","កូដថ្នាក់របស់គ្រូ"]),
+    close:  mk(["닫기","Đóng","关闭","Close","閉じる","Tutup","Закрыть","ปิด","Хаах","Yopish","Cerrar","Fermer","बन्द गर्नुहोस्","Schließen","បិទ"]),
+    ok:     mk(["확인","Xác nhận","确认","Confirm","確認","Konfirmasi","Подтвердить","ยืนยัน","Батлах","Tasdiqlash","Confirmar","Confirmer","पुष्टि गर्नुहोस्","Bestätigen","បញ្ជាក់"]),
+    saveErr: mk(["저장하지 못했어요. 다시 눌러 주세요.","Không lưu được. Hãy bấm lại.","没能保存。请再点一次。","Could not save. Please tap again.","保存できませんでした。もう一度押してください。","Gagal menyimpan. Silakan tekan lagi.","Не удалось сохранить. Нажмите ещё раз.","บันทึกไม่ได้ กรุณากดอีกครั้ง","Хадгалж чадсангүй. Дахин дарна уу.","Saqlab bo'lmadi. Qayta bosing.","No se pudo guardar. Vuelve a pulsar.","Échec de l'enregistrement. Appuyez à nouveau.","सुरक्षित गर्न सकिएन। फेरि थिच्नुहोस्।","Speichern fehlgeschlagen. Bitte noch einmal tippen.","រក្សាទុកមិនបាន។ សូមចុចម្តងទៀត។"]),
+    badcode: mk(["올바른 코드를 입력해 주세요","Vui lòng nhập mã hợp lệ","请输入正确的代码","Please enter a valid code","正しいコードを入力してください","Masukkan kode yang benar","Введите правильный код","กรุณากรอกรหัสที่ถูกต้อง","Зөв код оруулна уу","To'g'ri kodni kiriting","Introduce un código válido","Saisissez un code valide","सही कोड प्रविष्ट गर्नुहोस्","Bitte geben Sie einen gültigen Code ein","សូមបញ្ចូលកូដត្រឹមត្រូវ"]),
+  };
+})();
+function hcGT(k, lc) { const o = HC_GT[k] || {}; return o[lc] ?? o.en ?? o.ko ?? ""; }
+const HC_FOCUS_CSS = ".hc-goal-btn:focus-visible{outline:3px solid #7C3AED;outline-offset:2px}";
+// 목표 시작 버튼 문구 키 (기존 입구만 사용)
+function hcGoalStartKey(id) { return id === "topik2" ? "go_beg" : id === "topik4" ? "go_mid" : id === "kiip" ? "go_kiip" : "go_speak"; }
+
+function HcGoalList({ lc, selId, onPick }) {
+  return (
+    <div role="group" aria-label={hcGT("q", lc)} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      {HC_GOALS.map(g => {
+        const sel = g.id === selId;
+        return (
+          <button key={g.id} type="button" className="hc-goal-btn" aria-pressed={sel}
+            onClick={e => { e.stopPropagation(); onPick(g.id); }}
+            style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", minHeight: 48, boxSizing: "border-box", textAlign: "left", padding: "10px 14px", borderRadius: 14, border: sel ? "2.5px solid #7C3AED" : "1.5px solid #D9CFF0", background: sel ? "#F3EAFF" : "#fff", color: "#2D2250", fontSize: 14, fontWeight: sel ? 900 : 700, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
+            <span aria-hidden="true" style={{ fontSize: 20 }}>{g.emoji}</span>
+            <span style={{ flex: 1, lineHeight: 1.4 }}>{txUI(g.ko, { code: lc })}</span>
+            {sel && <span aria-hidden="true" style={{ color: "#7C3AED", fontWeight: 900 }}>✓</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// ✅ V641: 레벨 선택 화면 목표 카드. g = {loaded, id, confirmed}. 읽는 중(loaded=false)에는 아무것도 그리지 않아 깜빡임이 없다.
+function HcGoalCard({ lang, g, onPick, onStart }) {
+  const lc = lang || "ko";
+  const T = k => hcGT(k, lc);
+  const [changing, setChanging] = useState(false);
+  const [skipped, setSkipped] = useState(false);
+  if (!g || !g.loaded) return null;
+  const confirmed = !!g.confirmed && HC_GOAL_IDS.includes(g.id);
+  if (skipped && !changing) return null;
+  const card = { width: "100%", maxWidth: 340, boxSizing: "border-box", background: "#fff", border: "1.5px solid #E3D8F7", borderRadius: 16, padding: "14px 14px", marginBottom: 14 };
+  if (confirmed && !changing) {
+    const cur = HC_GOALS.find(x => x.id === g.id);
+    return (
+      <div style={card}>
+        <style>{HC_FOCUS_CSS}</style>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+          <div style={{ fontSize: 13, fontWeight: 800, color: "#2D2250", lineHeight: 1.5 }}>{T("mine")}: {txUI(cur.ko, { code: lc })}</div>
+          <button type="button" className="hc-goal-btn" onClick={e => { e.stopPropagation(); setChanging(true); }}
+            style={{ minHeight: 44, minWidth: 44, background: "none", border: "none", color: "#6D28D9", fontSize: 13, fontWeight: 800, textDecoration: "underline", cursor: "pointer", flexShrink: 0 }}>{T("change")}</button>
+        </div>
+        <div style={{ fontSize: 12, color: "#555", margin: "6px 0 8px" }}>{T("today")}</div>
+        <button type="button" className="hc-goal-btn" onClick={e => { e.stopPropagation(); onStart(g.id); }}
+          style={{ width: "100%", minHeight: 48, boxSizing: "border-box", background: "#7C3AED", color: "#fff", border: "none", borderRadius: 12, padding: "10px 14px", fontSize: 14, fontWeight: 900, cursor: "pointer" }}>{T(hcGoalStartKey(g.id))} →</button>
+        {g.id === "kiip" && (
+          <button type="button" className="hc-goal-btn" onClick={e => { e.stopPropagation(); setSkipped(true); }}
+            style={{ width: "100%", minHeight: 44, marginTop: 6, background: "none", border: "1.5px solid #D9CFF0", borderRadius: 12, color: "#555", fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{T("browse")}</button>
+        )}
+      </div>
+    );
+  }
+  return (
+    <div style={card}>
+      <style>{HC_FOCUS_CSS}</style>
+      <div style={{ fontSize: 14, fontWeight: 900, color: "#2D2250", marginBottom: 10, textAlign: "center" }}>{T("q")}</div>
+      <HcGoalList lc={lc} selId={g.id} onPick={id => { setChanging(false); onPick(id); }} />
+      {g.saveErr && <div role="alert" style={{ fontSize: 12, color: "#B3261E", marginTop: 8, textAlign: "center" }}>{T("saveErr")}</div>}
+      <button type="button" className="hc-goal-btn" onClick={e => { e.stopPropagation(); if (confirmed) setChanging(false); else setSkipped(true); }}
+        style={{ width: "100%", minHeight: 44, marginTop: 10, background: "none", border: "1.5px solid #D9CFF0", borderRadius: 12, color: "#555", fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{confirmed ? T("close") : T("browse")}</button>
+    </div>
+  );
+}
+
+// ✅ V641: 「선생님·기관이세요?」 한 줄 + 「도움이 필요해요」 작은 창 (문의·소개자료·사이트맵·클래스 코드)
+function HcHelpSheet({ lang, userRole, siteMapCurrent, browseMode, onJoin, onClose }) {
+  const lc = lang || "ko";
+  const T = k => hcGT(k, lc);
+  const [code, setCode] = useState("");
+  const [err, setErr] = useState(false);
+  const closeRef = useRef(null);
+  const dlgRef = useRef(null);
+  useEffect(() => {
+    const opener = document.activeElement; // 닫을 때 부른 버튼으로 초점 복귀
+    try { closeRef.current && closeRef.current.focus(); } catch (e) {}
+    return () => { try { opener && opener.focus && opener.focus(); } catch (e) {} };
+  }, []);
+  const onKey = e => {
+    const inner = e.target && e.target.closest ? e.target.closest("[role=dialog]") : null;
+    if (inner && inner !== dlgRef.current) return; // 안쪽 사이트맵 창의 키는 그 창이 처리
+    if (e.key === "Escape") { e.stopPropagation(); onClose(); return; }
+    if (e.key !== "Tab" || !dlgRef.current) return;
+    const f = [...dlgRef.current.querySelectorAll("button, a[href], input")].filter(x => !x.disabled);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+  };
+  const linkSt = { display: "flex", alignItems: "center", minHeight: 44, boxSizing: "border-box", padding: "8px 12px", borderRadius: 12, border: "1.5px solid #D9CFF0", background: "#fff", color: "#2D2250", fontSize: 14, fontWeight: 700, textDecoration: "none" };
+  return (
+    <div onClick={onClose} onKeyDown={onKey}
+      style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 99990, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+      <style>{HC_FOCUS_CSS}</style>
+      <div ref={dlgRef} role="dialog" aria-modal="true" aria-labelledby="hc-help-title" onClick={e => e.stopPropagation()}
+        style={{ background: "#fff", borderRadius: 20, padding: "20px 18px", width: "100%", maxWidth: 400, maxHeight: "85dvh", overflowY: "auto", boxSizing: "border-box" }}>
+        <div id="hc-help-title" style={{ fontSize: 17, fontWeight: 900, color: "#2D2250", marginBottom: 12 }}>{T("helpT")}</div>
+        <InquiryLinks lang={lc} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 12 }}>
+          <a className="hc-goal-btn" href={HC_BROCHURE_URL} target="_blank" rel="noopener noreferrer" style={linkSt}>📄 {T("brochure")}</a>
+          <SiteMapButton role="learner" current={siteMapCurrent} prev={siteMapCurrent} lang={lc} browseMode={browseMode} style={{ ...linkSt, width: "100%", cursor: "pointer", fontFamily: "inherit" }} />
+        </div>
+        {userRole === "learner" && (
+          <div style={{ marginTop: 14 }}>
+            <label htmlFor="hc-help-code" style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#2D2250", marginBottom: 6 }}>🔑 {T("classcode")}</label>
+            <div style={{ display: "flex", gap: 8 }}>
+              <input id="hc-help-code" value={code} maxLength={6} placeholder="DXC6QX" autoComplete="off"
+                onChange={e => { setCode(e.target.value.toUpperCase().slice(0, 6)); setErr(false); }}
+                style={{ flex: 1, minHeight: 44, boxSizing: "border-box", border: "1.5px solid #bbb", borderRadius: 12, padding: "8px 12px", fontSize: 15, fontWeight: 800, letterSpacing: 2, textAlign: "center", color: "#1A3A5C" }} />
+              <button type="button" className="hc-goal-btn"
+                onClick={() => { const c = code.trim().toUpperCase(); if (c.length < 4) { setErr(true); return; } onJoin(c); }}
+                style={{ minHeight: 44, minWidth: 64, background: "#1A3A5C", color: "#fff", border: "none", borderRadius: 12, padding: "0 16px", fontSize: 13, fontWeight: 900, cursor: "pointer" }}>{T("ok")}</button>
+            </div>
+            {err && <div role="alert" style={{ fontSize: 12, color: "#B3261E", marginTop: 6 }}>{T("badcode")}</div>}
+          </div>
+        )}
+        <button ref={closeRef} type="button" className="hc-goal-btn" onClick={onClose}
+          style={{ width: "100%", minHeight: 48, marginTop: 16, background: "#F3EEFF", color: "#5B21B6", border: "none", borderRadius: 12, fontSize: 14, fontWeight: 900, cursor: "pointer" }}>{T("close")}</button>
+      </div>
+    </div>
+  );
+}
+function HcHelpLine({ lang, onOpen }) {
+  const lc = lang || "ko";
+  return (
+    <div style={{ textAlign: "center", margin: "6px 0" }}>
+      <style>{HC_FOCUS_CSS}</style>
+      <button type="button" className="hc-goal-btn" onClick={e => { e.stopPropagation(); onOpen(); }} aria-haspopup="dialog"
+        style={{ minHeight: 44, padding: "8px 14px", background: "none", border: "none", color: "#555", fontSize: 12, fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}>{hcGT("helpq", lc)}</button>
+    </div>
+  );
+}
+
 function AppVersionLabel() {
   return <div style={{textAlign:"center",fontSize:10,color:"#b5b5b5",marginTop:10,lineHeight:1.2}}>앱 버전 V{APP_VERSION}</div>;
 }
@@ -21168,15 +21392,17 @@ function BegScreen({ user, onBack, begSpeak=false, onReady, onBrowse, onMidLevel
     (async () => {
       try {
         const snap = await getDoc(doc(db, "users", user.uid));
-        const hint = snap.data()?.pendingGoalHint;
+        const sd = snap.data() || {};
+        const saved = HC_GOAL_IDS.includes(sd.learningGoal) ? sd.learningGoal : null; // ✅ V641: 저장된 목표가 먼저, 없으면 힌트
+        const hint = saved || (HC_GOAL_IDS.includes(sd.pendingGoalHint) ? sd.pendingGoalHint : null) || hcReadSessionGoal(); // ✅ V641-2: 마지막 차례로 로그인 전 선택
         if (!cancelled && hint) {
-          setStudyGoal(hint);
-          setPendingGoalHint(hint);
+          setStudyGoal(prev => prev || hint); // 학습자가 그사이 직접 고른 목표는 덮지 않음
+          if (!saved) setPendingGoalHint(prev => prev || hint);
         }
-      } catch (e) {}
+      } catch (e) { const sg = hcReadSessionGoal(); if (!cancelled && sg) { setStudyGoal(prev => prev || sg); setPendingGoalHint(prev => prev || sg); } }
     })();
     return () => { cancelled = true; };
-  }, [step]);
+  }, [step, user?.uid]);
 
   const [showResetModal, setShowResetModal] = useState(false);
   const [showGoalWarning, setShowGoalWarning] = useState(false); // ✅ V262: daily/work 경고 팝업
@@ -21662,6 +21888,8 @@ function BegScreen({ user, onBack, begSpeak=false, onReady, onBrowse, onMidLevel
 
   function confirmPlan() {
     setGoalDate(calcGoalDate(daysPerWeek, minPerDay, studyGoal));
+    // ✅ V641: 목표 확정 시 계정에 저장(실패해도 화면은 그대로)
+    try { if (user?.uid && HC_GOAL_IDS.includes(studyGoal)) setDoc(doc(db, "users", user.uid), { learningGoal: studyGoal }, { merge: true }).catch(() => {}); } catch (e) {}
     const groupA = ["topik2", "life", "family", "topik4", "work", "kiip"]; // ✅ V487: topik4·work·kiip 편입 — 라벨 정직성 원칙(선택한 목표 라벨을 그대로 유지한 채 구조화 트랙으로 연결)
     if (groupA.includes(studyGoal) || (studyGoal==="daily" && dailyOptedStructured)) {
       setStep("pronContents"); // ✅ V268: 발음 목차 화면 먼저
@@ -38862,7 +39090,7 @@ const WRITE_MAX = 1500;           // 단계마다 글 길이(입력칸 제한과
 const WRITE_FB_MAX = 2000;        // AI 피드백 저장 길이
 const WRITE_ART_MAX = 300;        // 감정·칭찬 저장 길이
 const WRITE_PAGE = 20;            // 내 글 모음 한 번에 불러오는 개수
-const ESSAY_RESEARCH_VERSIONS = ["v8.1", "v8.2"]; // 논술 탭 글을 연구 ①에 넣을 수 있는 동의 버전(버전이 늘면 추가)
+const ESSAY_RESEARCH_VERSIONS = ["v8.1", "v8.2", "v8.3"]; // 논술 탭 글을 연구 ①에 넣을 수 있는 동의 버전(버전이 늘면 추가)
 // callClaude가 실패할 때 돌려주는 문장(공용 함수는 고치지 않고 여기서 알아봄)
 function writeIsAiErr(s) {
   const t = String(s || "").trim();
@@ -43196,8 +43424,61 @@ export default function App() {
     return ()=>unsub();
   },[]);
 
+  // ✅ V641: 학습 목표(users/{uid}.learningGoal → 없으면 pendingGoalHint는 미리 선택만) 읽기
+  const [goalState, setGoalState] = useState({ loaded: false, id: null, confirmed: false, uid: null });
+  const [showHelp, setShowHelp] = useState(false);
+  const [signupBusy, setSignupBusy] = useState(false); // ✅ V641: 가입 처리 중(문서 저장·동의 기록·메일 발송이 끝날 때까지 가입 화면 유지)
+  const [mpFocusTopik, setMpFocusTopik] = useState(false);
+  useEffect(() => {
+    const uid = user?.uid;
+    if (!uid) { setGoalState(s => (s.loaded || s.id || s.uid) ? { loaded: false, id: null, confirmed: false, uid: null } : s); return; }
+    let cancelled = false;
+    (async () => {
+      let next = null;
+      const sg = hcReadSessionGoal(); // ✅ V641-2: 계정에 아직 없을 때만 쓰는 미리 선택(저장 순서가 늦어도 보이게)
+      try {
+        const d = (await getDoc(doc(db, "users", uid))).data() || {};
+        const saved = HC_GOAL_IDS.includes(d.learningGoal) ? d.learningGoal : null;
+        const hint = HC_GOAL_IDS.includes(d.pendingGoalHint) ? d.pendingGoalHint : null;
+        next = { loaded: true, id: saved || hint || sg || null, confirmed: !!saved, uid };
+      } catch (e) { if (sg) next = { loaded: true, id: sg, confirmed: false, uid }; }
+      if (cancelled) return;
+      // 읽기 실패 시: 같은 사람의 앞선 값이 있으면 유지, 없으면 '목표 없음'으로 두어 화면이 막히지 않게 한다
+      setGoalState(s => next || (s.uid === uid ? s : { loaded: true, id: null, confirmed: false, uid }));
+    })();
+    return () => { cancelled = true; };
+  }, [user?.uid, level]);
+  async function saveLearningGoal(id) {
+    if (!user?.uid || !HC_GOAL_IDS.includes(id)) return;
+    const uid = user.uid;
+    setGoalState({ loaded: true, id, confirmed: false, uid, saveErr: false }); // 저장이 끝나기 전에는 '확정'으로 보이지 않게
+    try {
+      await setDoc(doc(db, "users", uid), { learningGoal: id }, { merge: true });
+      setGoalState(s => (s.uid === uid && s.id === id) ? { loaded: true, id, confirmed: true, uid } : s);
+    } catch (e) {
+      setGoalState(s => (s.uid === uid && s.id === id) ? { loaded: true, id, confirmed: false, uid, saveErr: true } : s);
+    }
+  }
+  // ✅ V641: 오늘 시작할 곳 — 기존 입구만 사용(잠금·조건을 건너뛰지 않음)
+  function startFromGoal(id) {
+    setShowMyPage(false);
+    if (id === "topik2") { setLevel("beg"); }
+    else if (id === "topik4") { setLevel("mid"); }
+    else if (id === "kiip") { setLevel("beg"); setBegReady(true); setTab("kiip"); }
+    else { setLevel("beg"); setBrowseMode(true); setBegReady(true); setTab("speak"); }
+  }
+  // ✅ V641: TOPIK인증 탭으로 마이페이지를 열면 TOPIK 칸이 바로 보이게
+  useEffect(() => {
+    if (!showMyPage) { if (mpFocusTopik) setMpFocusTopik(false); return; }
+    if (!mpFocusTopik) return;
+    const t = setTimeout(() => { try { document.getElementById("hc-mypage-topik")?.scrollIntoView({ block: "start" }); } catch (e) {} }, 80);
+    return () => clearTimeout(t);
+  }, [showMyPage, mpFocusTopik]);
+
   async function handleLogout() {
     await signOut(auth);
+    hcClearSessionGoal(); // ✅ V641-2: 공용 기기에서 다음 사람에게 넘어가지 않게
+    setGoalState({ loaded: false, id: null, confirmed: false, uid: null }); setShowHelp(false); setMpFocusTopik(false); // ✅ V641: 이전 사람의 목표가 화면에 남지 않게
     setLevel(null); setTab("speak"); setShowTopikChoice(false); setBegReady(false); setShowTopik2Choice(false); setShowCurricPreview(false); setBrowseMode(false);
   }
 
@@ -43206,6 +43487,13 @@ export default function App() {
       <div style={{fontSize:40}}>🇰🇷</div>
     </div>
   );
+
+  // ✅ V641: 이메일 인증을 안 한 계정은 어느 경로로 들어와도(가입 직후·로그인·새로고침·재방문) 학습 화면에 못 들어가게 앱 입구에서 막는다.
+  if (user && !signupBusy && user.emailVerified === false && (user.providerData || []).some(p => p && p.providerId === "password")) return (
+    <VerifyWaitScreen user={user} lang={onboardingLang || "ko"} onLogout={handleLogout}
+      onDone={(u) => { setUser(undefined); setTimeout(() => setUser(u), 0); /* 인증 뒤 로드 효과를 처음부터 다시 돌려 권한 문제로 비었던 읽기를 되살림 */ }} />
+  );
+
 
   // ✅ V275: 온보딩 — 로그인 전, 최초 1회
   // ✅ V336: PWA 설치 유도 팝업
@@ -43416,7 +43704,7 @@ export default function App() {
     />
   );
 
-  if (!user) return <AuthScreen onLogin={setUser} lang={onboardingLang}/>;
+  if (!user || signupBusy) return <AuthScreen onLogin={setUser} lang={onboardingLang} onSignupBusy={setSignupBusy}/>;
 
   // ✅ V148: 기존 가입자 마이그레이션 팝업
   // ✅ V514/V517 학습자 과제 배너 → ✅ V521: 함수로 분리해 C 블록(탭 화면)과 A 블록(레벨 선택 전)에서 함께 사용.
@@ -43490,7 +43778,7 @@ export default function App() {
       <PolicyUpdateCard user={user} me={meDoc} userRole={userRole} lang={onboardingLang}
         onDone={(upd)=>{ setMeDoc(prev => ({ ...(prev || {}), ...upd })); setMeRefresh(n => n + 1); }}
         onSkip={()=>setResearchCardSkip(true)}
-        onReject={async()=>{ try { await signOut(auth); } catch(e) {} setUser(null); }}/>
+        onReject={async()=>{ try { await signOut(auth); } catch(e) {} hcClearSessionGoal(); setUser(null); }}/>
     );
   }
 
@@ -43649,6 +43937,14 @@ export default function App() {
   );
 
   // ✅ V126: beg는 탭 화면으로 진입 (BegScreen은 프리토킹 탭 안에서 제공)
+
+  // ✅ V641: 목표 카드·도움 한 줄·도움 창 (레벨 미선택 / 초급 / 탭 화면 3곳에서 같은 것을 사용)
+  const goalNow = (goalState.uid && user && goalState.uid === user.uid) ? goalState : { loaded: false };
+  const helpSheetEl = showHelp ? (
+    <HcHelpSheet lang={hlc} userRole={userRole} siteMapCurrent={siteMapPrev} browseMode={browseMode}
+      onJoin={(c) => { setJoinCode(c); setShowHelp(false); }} onClose={() => setShowHelp(false)} />
+  ) : null;
+  const helpLineEl = <HcHelpLine lang={hlc} onOpen={() => setShowHelp(true)} />;
 
   if (!level) return (
     <div onClick={unlock} style={{minHeight:"100dvh",background:`linear-gradient(150deg,${C.bg},#FFF0F9 50%,#F0FFFE)`,display:"flex",flexDirection:"column",alignItems:"center",padding:"32px 24px 40px",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",position:"relative"}}>
@@ -44017,6 +44313,7 @@ export default function App() {
 
       {/* ✅ V521: 레벨 선택 전 화면에도 과제 배너·목록·논술 화면 */}
       {learnerAssignments.length > 0 && <div style={{width:"100%",maxWidth:600,marginBottom:12}}>{renderAssignmentBanner()}</div>}
+      <HcGoalCard lang={hlc} g={goalNow} onPick={saveLearningGoal} onStart={startFromGoal} />{/* ✅ V641: 목표 카드 */}
       <SelfStudySection user={user} />{/* ✅ V572 독학 코너 */}
       {showAssignmentModal && (
         <LearnerAssignmentModal
@@ -44186,7 +44483,9 @@ export default function App() {
       )}
 
       <div style={{fontSize:11,color:"#ccc",textAlign:"center",marginBottom:4,lineHeight:1.6,padding:"0 20px"}}>{ht("levelNote")}</div>
+      {helpLineEl}
       <button onClick={handleLogout} style={{marginTop:8,background:"none",border:"none",color:"#ccc",fontSize:13,cursor:"pointer"}}>{ht("logout")}</button>
+      {helpSheetEl}
     </div>
   );
 
@@ -44215,6 +44514,7 @@ export default function App() {
     return (
       <>
         <BegScreen user={user} onBack={()=>setLevel(null)} onReady={()=>setBegReady(true)} onBrowse={()=>{setBrowseMode(true);setBegReady(true);}} onMidLevel={()=>{setMidLevel(true);setBegReady(true);}} onMyPage={()=>setShowMyPage(true)} initLang={onboardingLang||null} onExamView={(v)=>setExamView(v)} assignBanner={learnerAssignments.length > 0 ? renderAssignmentBanner() : null}/>
+        {helpLineEl}{helpSheetEl}{/* ✅ V641: 선생님·기관이세요? */}
         {showMyPage&&(
           <div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"rgba(0,0,0,0.5)",zIndex:99999,display:"flex",alignItems:"flex-end",justifyContent:"center"}}
             onClick={()=>setShowMyPage(false)}>
@@ -44571,7 +44871,7 @@ export default function App() {
                   style={{width:"100%",background:"linear-gradient(135deg,#2E9E6B,#00A878)",color:"white",border:"none",borderRadius:50,padding:"11px 0",fontSize:13,fontWeight:900,cursor:"pointer"}}>{mpt("🇰🇷 KIIP 학습·응시하러 가기 →")}</button>
               </div>
               {/* TOPIK 인증 */}
-              <div style={{background:"white",border:"2px solid #2E75B622",borderRadius:16,padding:"16px",marginBottom:16,boxShadow:"0 2px 12px rgba(46,117,182,.08)"}}>
+              <div id="hc-mypage-topik" style={{background:"white",border:"2px solid #2E75B622",borderRadius:16,padding:"16px",marginBottom:16,boxShadow:"0 2px 12px rgba(46,117,182,.08)"}}>
                 <div style={{fontSize:13,fontWeight:900,color:"#2E75B6",marginBottom:10}}>{mpt("🏆 TOPIK 인증")}</div>
                 <div style={{fontSize:12,color:"#555",lineHeight:1.8,marginBottom:12}}>{mpt("TOPIK 성적표를 제출하면 학습 이력에 등록됩니다.")}<br/>{mpt("관리자 확인 후 인증 배지가 발급됩니다.")}</div>
                 <button onClick={()=>{setShowMyPage(false);setTab("topik");}}
@@ -44742,7 +45042,7 @@ export default function App() {
       <div style={{maxWidth:600,margin:"0 auto",width:"100%"}}>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",background:"white",boxShadow:"0 2px 10px rgba(0,0,0,.07)",gap:1,backgroundColor:"#ebebeb",borderRadius:"0 0 16px 16px",overflow:"hidden"}}>
           {[["speak","🗣️","프리토킹",C.pink,"#FCE8F3"],["write","✍️","논술",C.teal,"#E8FAF8"],["tutor","🎓","하이터치",C.purple,"#F3EEFF"],["game","🎮","게임",C.yellow,"#FFFBE8"],["topik","🏆","TOPIK인증","#2E75B6","#F0F4FF"]].filter(([k])=>!(browseMode&&k==="topik")).map(([k,emoji,label,col,bg])=>(
-            <button key={k} onClick={()=>{ if(k==="topik"){ setShowMyPage(true); } else if(k!==tab){ setTab(k); hcScrollToTabContent(); /* ✅ V616: 탭을 바꾸면 바뀐 내용 시작점으로 이동 */ } }} style={{padding:"16px 0 12px",border:"none",background:tab===k?bg:"white",cursor:"pointer",transition:"all .2s",WebkitTapHighlightColor:"transparent",display:"flex",flexDirection:"column",alignItems:"center",gap:6}}>
+            <button key={k} onClick={()=>{ if(k==="topik"){ setMpFocusTopik(true); setShowMyPage(true); } else if(k!==tab){ setTab(k); hcScrollToTabContent(); /* ✅ V616: 탭을 바꾸면 바뀐 내용 시작점으로 이동 */ } }} style={{padding:"16px 0 12px",border:"none",background:tab===k?bg:"white",cursor:"pointer",transition:"all .2s",WebkitTapHighlightColor:"transparent",display:"flex",flexDirection:"column",alignItems:"center",gap:6}}>
               <div style={{width:52,height:52,borderRadius:"50%",background:tab===k?bg:"#f5f5f5",border:tab===k?`2.5px solid ${col}`:"2px solid #e8e8e8",display:"flex",alignItems:"center",justifyContent:"center",fontSize:24,transition:"all .2s",boxShadow:tab===k?`0 4px 12px ${col}33`:"none"}}>
                 {emoji}
               </div>
@@ -44812,6 +45112,7 @@ export default function App() {
         {tab==="kiip"&&<KiipTab user={user} onFocusChange={setKiipFocus}/>}
         {tab==="topik"&&<TopikCertTab user={user} onGoToKiip={()=>setTab("kiip")}/>}
 
+        {helpLineEl}{helpSheetEl}{/* ✅ V641: 선생님·기관이세요? */}
         {/* ✅ V270: 둘러보기 모드 하단 고정 배너 */}
         {browseMode&&(
           <div style={{position:"fixed",bottom:0,left:0,right:0,zIndex:8888,
