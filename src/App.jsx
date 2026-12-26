@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "647";
+const APP_VERSION = "648";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -20217,6 +20217,8 @@ async function recordStat(uid, field) {
 // ════════════════════════════════════════════════════════
 const POLICY_VERSION = "v8.3"; // ✅ V543: 논술 탭 글 저장 추가(방침 v8.1) / ✅ V631~V632: 문의 접수를 구글 폼으로 바꾼 내용 반영(방침 v8.2)
 const CONSENT_T = {
+  // ✅ V648: 동의·고지가 영어로 나오는 11개 언어에만 보이는 안내(ko·en·zh·vi에는 값이 없어 표시되지 않음)
+  enNotice: { ja: "以下の同意・お知らせの内容は、現在英語で表示されます。", id: "Isi persetujuan dan pemberitahuan di bawah ini saat ini ditampilkan dalam bahasa Inggris.", ru: "Тексты согласия и уведомлений ниже пока доступны только на английском языке.", th: "ข้อความความยินยอมและประกาศด้านล่างนี้ ขณะนี้แสดงเป็นภาษาอังกฤษ", mn: "Доорх зөвшөөрөл болон мэдэгдлийн агуулга одоогоор англи хэлээр байна.", uz: "Quyidagi rozilik va bildirishnoma matnlari hozircha ingliz tilida ko'rsatiladi.", es: "El contenido de consentimiento y los avisos de abajo se muestran por ahora en inglés.", fr: "Les textes de consentement et les avis ci-dessous sont pour l'instant affichés en anglais.", ne: "तलको सहमति र सूचनाको विवरण हाल अंग्रेजीमा देखाइन्छ।", de: "Die Einwilligungs- und Hinweistexte unten werden derzeit auf Englisch angezeigt.", km: "ខ្លឹមសារការយល់ព្រម និងសេចក្តីជូនដំណឹងខាងក្រោម បច្ចុប្បន្នបង្ហាញជាភាសាអង់គ្លេស។" },
   termsAgree: {
     ko: "(필수) 이용약관에 동의하고, 개인정보 처리 안내를 확인했어요",
     en: "(Required) I agree to the Terms of Use and have read the Privacy Policy",
@@ -20300,7 +20302,7 @@ const CONSENT_T = {
     vi: "Đồng ý dùng cho nghiên cứu nay là tuỳ chọn. Hãy bật nếu bạn muốn — không bật cũng không có gì thay đổi.",
   },
   confirm: { ko: "확인했어요", en: "OK", zh: "确认", vi: "Đã hiểu" },
-  save: { ko: "저장하기", en: "Save", zh: "保存", vi: "Lưu" },
+  save: { ko: "저장하기", en: "Save", zh: "保存", vi: "Lưu", ja: "保存する", id: "Simpan", ru: "Сохранить", th: "บันทึก", mn: "Хадгалах", uz: "Saqlash", es: "Guardar", fr: "Enregistrer", ne: "सेभ गर्नुहोस्", de: "Speichern", km: "រក្សាទុក" },
   rejectOut: {
     ko: "약관에 동의하지 않아요 (로그아웃)",
     en: "I do not agree (log out)",
@@ -20319,7 +20321,7 @@ const CONSENT_T = {
     zh: "💬 此对话不会保存在韩文朋友，也不会用于AI训练。",
     vi: "💬 Cuộc trò chuyện này không được Hangeul Chingu lưu và không dùng để huấn luyện AI.",
   },
-  myInfo: { ko: "🔒 내 정보와 동의", en: "🔒 My info & consent", zh: "🔒 我的信息与同意", vi: "🔒 Thông tin & đồng ý của tôi" },
+  myInfo: { ko: "🔒 내 정보와 동의", en: "🔒 My info & consent", zh: "🔒 我的信息与同意", vi: "🔒 Thông tin & đồng ý của tôi", ja: "🔒 私の情報と同意", id: "🔒 Info saya & persetujuan", ru: "🔒 Мои данные и согласие", th: "🔒 ข้อมูลของฉันและความยินยอม", mn: "🔒 Миний мэдээлэл ба зөвшөөрөл", uz: "🔒 Ma'lumotlarim va rozilik", es: "🔒 Mis datos y consentimiento", fr: "🔒 Mes informations et mon consentement", ne: "🔒 मेरो जानकारी र सहमति", de: "🔒 Meine Daten & Einwilligung", km: "🔒 ព័ត៌មានរបស់ខ្ញុំ និងការយល់ព្រម" },
   under14: {
     ko: "연구 활용 동의와 '나를 소개해요'는 만 14세 이상 학습자만 선택할 수 있어요.",
     en: "Research use and 'About me' are only for learners aged 14 or older.",
@@ -20332,7 +20334,7 @@ const CONSENT_T = {
     zh: "如需行使个人信息查阅、更正、删除、限制处理、撤回同意或转移个人信息等权利，请使用“我的页面”底部的“联系我们”表单，并选择“其他”提交请求。",
     vi: "Để thực hiện quyền truy cập, chỉnh sửa, xóa dữ liệu cá nhân, yêu cầu hạn chế xử lý, rút lại sự đồng ý hoặc yêu cầu chuyển dữ liệu cá nhân, hãy dùng biểu mẫu “Liên hệ” ở cuối trang Cá nhân và chọn “Khác”.",
   },
-  pfTitle: { ko: "🙋 나를 소개해요", en: "🙋 About me", zh: "🙋 介绍我自己", vi: "🙋 Giới thiệu bản thân" },
+  pfTitle: { ko: "🙋 나를 소개해요", en: "🙋 About me", zh: "🙋 介绍我自己", vi: "🙋 Giới thiệu bản thân", ja: "🙋 自己紹介", id: "🙋 Perkenalan diri", ru: "🙋 О себе", th: "🙋 แนะนำตัว", mn: "🙋 Өөрийн танилцуулга", uz: "🙋 O'zim haqimda", es: "🙋 Sobre mí", fr: "🙋 À propos de moi", ne: "🙋 मेरो परिचय", de: "🙋 Über mich", km: "🙋 ណែនាំខ្លួន" },
   pfLead: {
     ko: "선생님이 나를 더 잘 도울 수 있어요. 모두 선택이고, 건너뛰어도 돼요. 연결된 선생님도 볼 수 있어요.",
     en: "This helps your teacher help you. Everything is optional and you can skip it. Your connected teacher can see it.",
@@ -20359,10 +20361,10 @@ const CONSENT_T = {
   pfOther: { ko: "할 줄 아는 다른 언어 — 여러 개 골라도 돼요", en: "Other languages you speak — choose all that apply", zh: "会说的其他语言 — 可多选", vi: "Ngôn ngữ khác bạn biết — có thể chọn nhiều" },
   pfAge: { ko: "나이대", en: "Age group", zh: "年龄段", vi: "Nhóm tuổi" },
   pfSkip: { ko: "다음에 할게요", en: "Maybe later", zh: "下次再说", vi: "Để sau" },
-  pfEdit: { ko: "나를 소개해요 보기·고치기", en: "View / edit 'About me'", zh: "查看/修改“介绍我自己”", vi: "Xem / sửa 'Giới thiệu bản thân'" },
+  pfEdit: { ko: "나를 소개해요 보기·고치기", en: "View / edit 'About me'", zh: "查看/修改“介绍我自己”", vi: "Xem / sửa 'Giới thiệu bản thân'", ja: "「自己紹介」を見る・編集する", id: "Lihat / ubah 'Perkenalan diri'", ru: "Посмотреть / изменить «О себе»", th: "ดู / แก้ไข \"แนะนำตัว\"", mn: "«Өөрийн танилцуулга» үзэх / засах", uz: "\"O'zim haqimda\"ni ko'rish / tahrirlash", es: "Ver / editar «Sobre mí»", fr: "Voir / modifier « À propos de moi »", ne: "\"मेरो परिचय\" हेर्ने / सम्पादन", de: "„Über mich“ ansehen / bearbeiten", km: "មើល / កែ \"ណែនាំខ្លួន\"" },
   pfClear: { ko: "모두 지우기", en: "Delete all", zh: "全部删除", vi: "Xoá tất cả" },
   pfSaved: { ko: "저장했어요", en: "Saved", zh: "已保存", vi: "Đã lưu" },
-  close: { ko: "닫기", en: "Close", zh: "关闭", vi: "Đóng" },
+  close: { ko: "닫기", en: "Close", zh: "关闭", vi: "Đóng", ja: "閉じる", id: "Tutup", ru: "Закрыть", th: "ปิด", mn: "Хаах", uz: "Yopish", es: "Cerrar", fr: "Fermer", ne: "बन्द गर्नुहोस्", de: "Schließen", km: "បិទ" },
 };
 function consentLc(lang) {
   const c = typeof lang === "string" ? lang : (lang && lang.code) || "ko";
@@ -20488,10 +20490,17 @@ function ConsentCheck({ on, onToggle, children, color = "#00C896", disabled = fa
 }
 
 // ── 연구 활용 2칸(가입 화면·안내 카드·내 정보 공통) ──
-function ResearchConsentBoxes({ text, voice, onChange, lang, disabled = false }) {
+// ✅ V648: 「아래 동의·고지는 영어」 안내
+function EnNotice({ lang }) {
+  const msg = ctl("enNotice", lang);
+  if (!msg) return null;
+  return <div role="note" style={{ fontSize: 12, fontWeight: 700, color: "#2D2250", lineHeight: 1.6, background: "#FFF8E6", border: "1px solid #F0D58A", borderRadius: 10, padding: "8px 12px", marginBottom: 10 }}>{msg}</div>;
+}
+function ResearchConsentBoxes({ text, voice, onChange, lang, disabled = false, hideNotice = false }) {
   const [more, setMore] = useState(false);
   return (
     <div style={{ background: "#F7FAFF", border: "1.5px solid #D6E4F5", borderRadius: 12, padding: "12px 12px 4px", marginBottom: 10 }}>
+      {!hideNotice && <EnNotice lang={lang} />}
       <div style={{ fontSize: 12, fontWeight: 800, color: "#2E75B6", marginBottom: 8 }}>{ctl("resTitle", lang)}</div>
       <ConsentCheck on={text} disabled={disabled} color="#2E75B6" onToggle={() => onChange(!text, voice)}>
         <div style={{ fontSize: 12, fontWeight: 700, color: "#333", lineHeight: 1.5 }}>{ctl("resText", lang)}</div>
@@ -20551,6 +20560,7 @@ function PolicyUpdateCard({ user, me, userRole, lang, onReject, onDone, onSkip }
           <div style={{ fontSize: 16, fontWeight: 900, color: "white" }}>{ctl("updTitle", lang)}</div>
         </div>
         <div style={{ padding: "16px 18px 18px" }}>
+          <EnNotice lang={lang} />
           <div style={{ fontSize: 12, color: "#444", lineHeight: 1.7, marginBottom: 10 }}>{need.terms ? ctl("updBody", lang) : ctl("resAskBody", lang)}</div>
           {need.terms && (
             <div style={{ fontSize: 11, color: "#666", lineHeight: 1.6, background: "#FAFAFA", borderRadius: 10, padding: "10px 12px", marginBottom: 10 }}>
@@ -20563,7 +20573,7 @@ function PolicyUpdateCard({ user, me, userRole, lang, onReject, onDone, onSkip }
                 <div style={{ fontSize: 12, fontWeight: 700, color: "#333" }}>{ctl("ageCheck", lang)}</div>
               </ConsentCheck>
             )}
-            <ResearchConsentBoxes text={text} voice={voice} lang={lang} disabled={!canResearch}
+            <ResearchConsentBoxes text={text} voice={voice} lang={lang} disabled={!canResearch} hideNotice
               onChange={(t, v) => { setText(t); setVoice(v); }} />
           </>)}
           {err && <div style={{ background: "#FFF0F0", border: "1px solid #FFCCCC", borderRadius: 10, padding: "8px 12px", fontSize: 12, color: "#E53935", marginBottom: 10 }}>{err}</div>}
@@ -21199,13 +21209,14 @@ function MyInfoSection({ user, me, userRole, lang }) {
   return (
     <div style={{ background: "white", border: "2px solid #2E75B622", borderRadius: 16, padding: 16, marginBottom: 12 }}>
       <div style={{ fontSize: 13, fontWeight: 900, color: "#2E75B6", marginBottom: 10 }}>{ctl("myInfo", lang)}</div>
+      <EnNotice lang={lang} />
       {isLearner && me && (<>
         {adult ? (<>
           <button onClick={() => setShowPf(true)} style={{ width: "100%", textAlign: "left", background: "#F7FAFF", border: "1.5px solid #D6E4F5", borderRadius: 12, padding: "11px 14px", marginBottom: 10, cursor: "pointer" }}>
             <div style={{ fontSize: 12, fontWeight: 800, color: "#1A3A5C" }}>{ctl("pfEdit", lang)} ›</div>
             {profileSummary(me.profile) && <div style={{ fontSize: 11, color: "#777", marginTop: 3 }}>{profileSummary(me.profile)}</div>}
           </button>
-          <ResearchConsentBoxes text={!!rc.text} voice={!!rc.voice} lang={lang} disabled={busy} onChange={change} />
+          <ResearchConsentBoxes text={!!rc.text} voice={!!rc.voice} lang={lang} disabled={busy} onChange={change} hideNotice />
         </>) : me.isAdult === false ? (
           <div style={{ fontSize: 11, color: "#777", lineHeight: 1.6, marginBottom: 10 }}>{ctl("under14", lang)}</div>
         ) : (<>
@@ -35741,13 +35752,13 @@ const DAILY_TOPICS = [
 ];
 
 const CHARS = [
-  {key:"jake",  emoji:"👦", name:"제이크",     sub:"활기찬 대학생 친구",  color:C.sky,    bg:"#EBF8FF", initMsg:"어~ 안녕하세요! 😊 저 제이크예요, 반가워요! 지금 어디 사세요? 한국어 얼마나 배우셨어요?"},
-  {key:"miso",  emoji:"👩‍🏫", name:"미소 선생님",sub:"다정한 한국어 선생님",color:C.pink,   bg:"#FFF0F6", initMsg:"안녕하세요, 학습자님 😊 저는 미소 선생님이에요. 오늘 어떤 주제로 이야기해 볼까요?"},
-  {key:"haneul",emoji:"🎒", name:"하늘이",     sub:"귀여운 어린이 친구",  color:C.yellow, bg:"#FFFBEB", initMsg:"안녕하세요~! 🎈 나는 하늘이예요! 같이 놀아요! 오늘 뭐 했어요?"},
+  {key:"jake",  emoji:"👦", name:"제이크",     sub:"활기찬 대학생 친구",  nameColor:"#1864AB", color:C.sky,    bg:"#EBF8FF", initMsg:"어~ 안녕하세요! 😊 저 제이크예요, 반가워요! 지금 어디 사세요? 한국어 얼마나 배우셨어요?"},
+  {key:"miso",  emoji:"👩‍🏫", name:"미소 선생님",sub:"다정한 한국어 선생님",nameColor:"#C2255C", color:C.pink,   bg:"#FFF0F6", initMsg:"안녕하세요, 학습자님 😊 저는 미소 선생님이에요. 오늘 어떤 주제로 이야기해 볼까요?"},
+  {key:"haneul",emoji:"🎒", name:"하늘이",     sub:"귀여운 어린이 친구",  nameColor:"#8A5A00", color:C.yellow, bg:"#FFFBEB", initMsg:"안녕하세요~! 🎈 나는 하늘이예요! 같이 놀아요! 오늘 뭐 했어요?"},
 ];
 
 const CHARS_VIETNAM = [
-  {key:"jake_vietnam", emoji:"👦", name:"제이크 (베트남 특화)", sub:"한-베트남 문화 브릿지", color:C.sky, bg:"#EBF8FF", initMsg:"안녕하세요! 😊 저 제이크예요! 베트남에서 오셨어요? 반가워요! 베트남 음식 중에 뭘 제일 좋아해요?"},
+  {key:"jake_vietnam", emoji:"👦", name:"제이크 (베트남 특화)", sub:"한-베트남 문화 브릿지", nameColor:"#1864AB", color:C.sky, bg:"#EBF8FF", initMsg:"안녕하세요! 😊 저 제이크예요! 베트남에서 오셨어요? 반가워요! 베트남 음식 중에 뭘 제일 좋아해요?"},
 ];
 
 // ✅ V545: 논술 피드백의 마크다운 표·인용(>)·글머리(-)가 기호 그대로 보이던 문제(실기기 10/02)
@@ -36652,7 +36663,7 @@ function SpeakTab({level, uid, unlock, speaking, speak, begReady, browseMode, mi
           <button key={ch.key} onClick={() => selectChar(ch)} style={{width:"100%",marginBottom:12,background:ch.bg,border:`2px solid ${ch.color}55`,borderRadius:18,padding:"16px 18px",cursor:"pointer",textAlign:"left",display:"flex",alignItems:"center",gap:14,WebkitTapHighlightColor:"transparent",touchAction:"manipulation"}}>
             <div style={{fontSize:40,flexShrink:0}}>{ch.emoji}</div>
             <div>
-              <div style={{fontSize:17,fontWeight:900,color:ch.color,marginBottom:2}}>{ch.name}</div>
+              <div style={{fontSize:17,fontWeight:900,color:ch.nameColor||ch.color,marginBottom:2}}>{ch.name}</div>
               <div style={{fontSize:13,color:"#777"}}>{ch.sub}</div>
             </div>
             <div style={{marginLeft:"auto",fontSize:20,color:ch.color,opacity:.5}}>›</div>
