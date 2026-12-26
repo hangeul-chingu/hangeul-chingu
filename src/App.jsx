@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "648";
+const APP_VERSION = "649";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -2049,6 +2049,8 @@ function AuthScreen({ onLogin, lang, onSignupBusy }) {
         {/* ✅ V520: 보안질문 입력 제거 — 필수 동의부터 */}
         {tab==="signup"&&(<>
           {/* ✅ V541: 필수 — 약관 동의 + 개인정보 처리 안내 확인(동의가 아니라 안내, 제15조①4호·제22조③) */}
+          {/* ✅ V649: 영어로 보이는 언어에는 필수 동의 위에서 한 번만 안내 */}
+          <EnNotice lang={lc}/>
           <ConsentCheck on={termsAgreed} onToggle={()=>setTermsAgreed(p=>!p)}>
             <div style={{fontSize:12,fontWeight:700,color:"#333",marginBottom:3}}>{ctl("termsAgree", lc)}</div>
             <div style={{fontSize:11,color:"#777",lineHeight:1.6}}>{ctl("termsDesc", lc)} <PolicyLink lang={lc}/></div>
@@ -2086,7 +2088,7 @@ function AuthScreen({ onLogin, lang, onSignupBusy }) {
           )}
           {/* ✅ V541: (선택) 연구 활용 — 만 14세 이상 학습자에게만, 기본 꺼짐 */}
           {role==="learner" && isAdult && (
-            <ResearchConsentBoxes text={resText} voice={resVoice} lang={lc} onChange={(t,v)=>{setResText(t); setResVoice(v);}}/>
+            <ResearchConsentBoxes text={resText} voice={resVoice} lang={lc} hideNotice onChange={(t,v)=>{setResText(t); setResVoice(v);}}/>
           )}
         </>)}
 
