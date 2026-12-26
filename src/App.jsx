@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "641";
+const APP_VERSION = "642";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -21059,6 +21059,118 @@ function HcHelpLine({ lang, onOpen }) {
   );
 }
 
+// ✅ V642: 가입 전 3분 맛보기 문구(15개 언어 초안 — 원어민 검수 전). 순서: ko vi zh en ja id ru th mn uz es fr ne de km
+const HC_TS = (() => {
+  const L = ["ko","vi","zh","en","ja","id","ru","th","mn","uz","es","fr","ne","de","km"];
+  const raw = {"t_title":["수업 미리 보기","Xem trước bài học","课程预览","Lesson preview","授業のプレビュー","Pratinjau pelajaran","Предпросмотр урока","ดูตัวอย่างบทเรียน","Хичээлийн урьдчилсан үзүүлбэр","Darsni oldindan ko'rish","Vista previa de la clase","Aperçu du cours","पाठको पूर्वावलोकन","Vorschau auf den Unterricht","មើលមេរៀនជាមុន"],"t_sub":["점수와 관계없이 수업을 미리 살짝 보는 시간이에요.","Không liên quan đến điểm số — chỉ là xem trước bài học một chút.","与分数无关,只是提前看一下课程。","It has nothing to do with scores. It's just a quick look at a lesson.","点数とは関係なく、授業を少し先に見てみる時間です。","Tidak terkait nilai. Hanya melihat sekilas pelajaran.","Это не связано с оценками. Просто короткий взгляд на урок.","ไม่เกี่ยวกับคะแนน เป็นเพียงการดูบทเรียนล่วงหน้าเล็กน้อย","Оноотой холбоогүй. Хичээлийг ердөө түр урьдчилан харах юм.","Ball bilan bog'liq emas. Darsni oldindan bir ko'rib qo'yish xolos.","No tiene que ver con notas. Es solo un vistazo a una clase.","Cela n'a rien à voir avec une note. Juste un petit aperçu d'un cours.","यो अंकसँग सम्बन्धित छैन। पाठको सानो झलक मात्र हो।","Das hat nichts mit Noten zu tun. Nur ein kurzer Blick in den Unterricht.","មិនទាក់ទងនឹងពិន្ទុទេ គ្រាន់តែមើលមេរៀនមួយភ្លែតជាមុន។"],"t_skip":["건너뛰기","Bỏ qua","跳过","Skip","スキップ","Lewati","Пропустить","ข้าม","Алгасах","O'tkazib yuborish","Omitir","Passer","छोड्नुहोस्","Überspringen","រំលង"],"t_signup":["가입하고 계속하기","Đăng ký và tiếp tục","注册并继续","Sign up and continue","登録して続ける","Daftar dan lanjutkan","Зарегистрироваться и продолжить","สมัครแล้วไปต่อ","Бүртгүүлээд үргэлжлүүлэх","Ro'yxatdan o'tib davom etish","Registrarse y continuar","S'inscrire et continuer","दर्ता गरेर जारी राख्नुहोस्","Registrieren und weitermachen","ចុះឈ្មោះ ហើយបន្ត"],"t_pick":["어떻게 말할까요? 하나 골라 보세요.","Bạn sẽ nói thế nào? Hãy chọn một câu.","你会怎么说?请选一句。","How would you say it? Pick one.","どう言いますか?ひとつ選んでください。","Bagaimana Anda mengatakannya? Pilih satu.","Как бы вы это сказали? Выберите один вариант.","คุณจะพูดอย่างไร เลือกหนึ่งประโยค","Та яаж хэлэх вэ? Нэгийг сонгоно уу.","Qanday aytasiz? Bittasini tanlang.","¿Cómo lo dirías? Elige una.","Comment le diriez-vous ? Choisissez une phrase.","तपाईं कसरी भन्नुहुन्छ? एउटा छान्नुहोस्।","Wie würden Sie es sagen? Wählen Sie einen Satz.","តើអ្នកនឹងនិយាយយ៉ាងដូចម្តេច? សូមជ្រើសរើសមួយ។"],"t_good":["좋아요! 이 상황에서 자연스럽게 쓸 수 있는 말이에요.","Tốt lắm! Đây là câu có thể dùng một cách tự nhiên trong tình huống này.","很好!这是在这种情况下可以自然使用的话。","Nice! This is something you can say naturally in this situation.","いいですね!この場面で自然に使える言葉です。","Bagus! Ini kalimat yang bisa dipakai dengan wajar dalam situasi ini.","Хорошо! Эту фразу можно естественно сказать в такой ситуации.","ดีมาก! เป็นประโยคที่พูดได้อย่างเป็นธรรมชาติในสถานการณ์นี้","Сайн байна! Энэ нөхцөлд байгалиар нь хэлж болох үг.","Yaxshi! Bu holatda tabiiy ishlatsa bo'ladigan gap.","¡Bien! Es algo que puedes decir con naturalidad en esta situación.","Bien ! C'est une phrase que l'on peut dire naturellement dans cette situation.","राम्रो! यो अवस्थामा स्वाभाविक रूपमा भन्न सकिने वाक्य हो।","Gut! Das kann man in dieser Situation ganz natürlich sagen.","ល្អណាស់! នេះជាប្រយោគដែលអាចនិយាយបានយ៉ាងធម្មជាតិក្នុងស្ថានការណ៍នេះ។"],"t_try":["원하면 내 문장도 써 보세요. (선택)","Nếu muốn, hãy thử viết câu của bạn. (Không bắt buộc)","想的话,也可以写一句自己的话。(选填)","If you like, write your own sentence. (Optional)","よければ自分の文も書いてみてください。(任意)","Jika mau, tulis kalimat Anda sendiri. (Opsional)","Если хотите, напишите своё предложение. (Необязательно)","ถ้าต้องการ ลองเขียนประโยคของคุณเอง (ไม่บังคับ)","Хүсвэл өөрийн өгүүлбэрийг бичиж үзээрэй. (Заавал биш)","Xohlasangiz, o'z gapingizni yozing. (Ixtiyoriy)","Si quieres, escribe tu propia frase. (Opcional)","Si vous le souhaitez, écrivez votre propre phrase. (Facultatif)","चाहनुहुन्छ भने आफ्नै वाक्य लेख्नुहोस्। (ऐच्छिक)","Wenn Sie möchten, schreiben Sie einen eigenen Satz. (Freiwillig)","បើចង់ សូមសរសេរប្រយោគរបស់អ្នក។ (ជាជម្រើស)"],"t_ph":["여기에 한 문장 써 보세요","Hãy viết một câu ở đây","在这里写一句话","Write one sentence here","ここに一文書いてみてください","Tulis satu kalimat di sini","Напишите здесь одно предложение","เขียนหนึ่งประโยคที่นี่","Энд нэг өгүүлбэр бичээрэй","Bu yerga bitta gap yozing","Escribe aquí una frase","Écrivez une phrase ici","यहाँ एउटा वाक्य लेख्नुहोस्","Schreiben Sie hier einen Satz","សរសេរប្រយោគមួយនៅទីនេះ"],"t_cmp":["비교해 보기","Xem so sánh","对比一下","Compare","比べてみる","Bandingkan","Сравнить","เปรียบเทียบ","Харьцуулах","Solishtirish","Comparar","Comparer","तुलना गर्नुहोस्","Vergleichen","ប្រៀបធៀប"],"t_mine":["내 문장","Câu của tôi","我的句子","My sentence","私の文","Kalimat saya","Моё предложение","ประโยคของฉัน","Миний өгүүлбэр","Mening gapim","Mi frase","Ma phrase","मेरो वाक्य","Mein Satz","ប្រយោគរបស់ខ្ញុំ"],"t_nosave":["쓴 문장은 저장하거나 보내지 않아요. 점수도 없어요.","Câu bạn viết không được lưu hay gửi đi. Cũng không có điểm.","你写的句子不会被保存或发送,也没有分数。","Your sentence is not saved or sent. There is no score.","書いた文は保存も送信もされません。点数もありません。","Kalimat yang Anda tulis tidak disimpan atau dikirim. Tidak ada nilai.","Написанное предложение не сохраняется и не отправляется. Оценки нет.","ประโยคที่เขียนจะไม่ถูกบันทึกหรือส่งออก และไม่มีคะแนน","Бичсэн өгүүлбэр хадгалагдахгүй, илгээгдэхгүй. Оноо байхгүй.","Yozgan gapingiz saqlanmaydi va yuborilmaydi. Ball ham yo'q.","Tu frase no se guarda ni se envía. Tampoco hay nota.","Votre phrase n'est ni enregistrée ni envoyée. Il n'y a pas de note.","लेखेको वाक्य सुरक्षित वा पठाइँदैन। अंक पनि हुँदैन।","Ihr Satz wird weder gespeichert noch gesendet. Es gibt keine Note.","ប្រយោគដែលអ្នកសរសេរមិនត្រូវបានរក្សាទុក ឬផ្ញើទេ។ ក៏គ្មានពិន្ទុដែរ។"],"t_more":["실제로는 대화가 이어져요. 가입하고 이어서 연습해 봐요.","Thực tế cuộc trò chuyện sẽ còn tiếp tục. Hãy đăng ký và luyện tập tiếp.","实际上对话会继续。注册后接着练习吧。","In real life the conversation goes on. Sign up and keep practicing.","実際には会話は続きます。登録して続きを練習しましょう。","Dalam kenyataan percakapan berlanjut. Daftar dan lanjutkan berlatih.","В жизни разговор продолжается. Зарегистрируйтесь и продолжайте практиковаться.","ในความเป็นจริงบทสนทนาจะต่อไปอีก สมัครแล้วฝึกต่อกันเถอะ","Бодит амьдрал дээр яриа үргэлжилнэ. Бүртгүүлээд үргэлжлүүлэн дадлагажаарай.","Haqiqatda suhbat davom etadi. Ro'yxatdan o'tib, mashq qilishda davom eting.","En la vida real la conversación continúa. Regístrate y sigue practicando.","Dans la réalité, la conversation continue. Inscrivez-vous et continuez à pratiquer.","वास्तवमा कुराकानी अगाडि बढ्छ। दर्ता गरेर अभ्यास जारी राख्नुहोस्।","In Wirklichkeit geht das Gespräch weiter. Registrieren Sie sich und üben Sie weiter.","ជាក់ស្តែង ការសន្ទនានឹងបន្ត។ សូមចុះឈ្មោះ ហើយបន្តហាត់។"],"t_right":["좋아요!","Tốt lắm!","很好!","Nice!","いいですね!","Bagus!","Хорошо!","ดีมาก!","Сайн байна!","Yaxshi!","¡Bien!","Bien !","राम्रो!","Gut!","ល្អណាស់!"],"t_wrong":["괜찮아요! 이런 문제도 차근차근 연습해 볼 수 있어요.","Không sao! Dạng bài này cũng có thể luyện từng bước.","没关系!这样的题也可以一步一步练习。","That's okay! You can practice questions like this step by step.","大丈夫です!こんな問題も少しずつ練習できます。","Tidak apa-apa! Soal seperti ini juga bisa dilatih selangkah demi selangkah.","Ничего страшного! Такие задания тоже можно отрабатывать шаг за шагом.","ไม่เป็นไร! โจทย์แบบนี้ก็ค่อย ๆ ฝึกได้","Зүгээр! Ийм асуултыг ч алхам алхмаар дадлагажуулж болно.","Mayli! Bunday savollarni ham asta-sekin mashq qilish mumkin.","¡No pasa nada! Este tipo de preguntas también se puede practicar poco a poco.","Ce n'est pas grave ! On peut aussi s'entraîner à ce type de question pas à pas.","ठीक छ! यस्ता प्रश्न पनि बिस्तारै अभ्यास गर्न सकिन्छ।","Kein Problem! Auch solche Aufgaben kann man Schritt für Schritt üben.","មិនអីទេ! សំណួរបែបនេះក៏អាចហាត់បន្តិចម្តងៗបានដែរ។"],"t_expl":["해설","Giải thích","解析","Explanation","解説","Penjelasan","Объяснение","คำอธิบาย","Тайлбар","Izoh","Explicación","Explication","व्याख्या","Erklärung","ការពន្យល់"],"t_ans":["정답은 「{a}」예요.","Đáp án là 「{a}」.","答案是「{a}」。","The answer is 「{a}」.","答えは「{a}」です。","Jawabannya 「{a}」.","Правильный ответ: 「{a}」.","คำตอบคือ 「{a}」","Зөв хариулт: 「{a}」.","To'g'ri javob: 「{a}」.","La respuesta es 「{a}」.","La réponse est 「{a}」.","सही उत्तर 「{a}」 हो।","Die richtige Antwort ist 「{a}」.","ចម្លើយត្រឹមត្រូវគឺ 「{a}」។"],"np_note":["가입 정보를 찾지 못했어요. 약관과 나이를 다시 확인한 뒤 계속할 수 있어요.","Không tìm thấy thông tin đăng ký. Hãy xác nhận lại điều khoản và độ tuổi rồi tiếp tục.","没有找到注册信息。请重新确认条款和年龄后继续。","We could not find your sign-up information. Please confirm the terms and your age again to continue.","登録情報が見つかりませんでした。規約と年齢をもう一度確認してから続けられます。","Informasi pendaftaran tidak ditemukan. Konfirmasi ulang ketentuan dan usia Anda untuk melanjutkan.","Данные регистрации не найдены. Подтвердите условия и возраст ещё раз, чтобы продолжить.","ไม่พบข้อมูลการสมัคร กรุณายืนยันข้อกำหนดและอายุอีกครั้งเพื่อดำเนินการต่อ","Бүртгэлийн мэдээлэл олдсонгүй. Үргэлжлүүлэхийн тулд нөхцөл болон насаа дахин баталгаажуулна уу.","Ro'yxatdan o'tish ma'lumotlari topilmadi. Davom etish uchun shartlar va yoshingizni qayta tasdiqlang.","No encontramos tus datos de registro. Confirma de nuevo los términos y tu edad para continuar.","Nous n'avons pas trouvé vos informations d'inscription. Confirmez à nouveau les conditions et votre âge pour continuer.","दर्ताको जानकारी भेटिएन। जारी राख्न सर्त र उमेर फेरि पुष्टि गर्नुहोस्।","Ihre Anmeldedaten wurden nicht gefunden. Bitte bestätigen Sie die Bedingungen und Ihr Alter erneut, um fortzufahren.","រកមិនឃើញព័ត៌មានចុះឈ្មោះទេ។ សូមបញ្ជាក់លក្ខខណ្ឌ និងអាយុម្តងទៀត ដើម្បីបន្ត។"],"x1":["글에 「아침」과 「여덟 시」가 나와요. 둘 다 시간에 대한 말이라서 정답은 「시간」이에요.","Trong bài có 「buổi sáng」 và 「tám giờ」. Cả hai đều nói về thời gian nên đáp án là 「thời gian」.","文中出现了「早晨」和「八点」。两者都与时间有关,所以答案是「时间」。","The text says 「morning」 and 「eight o'clock」. Both are about time, so the answer is 「time」.","文に「朝」と「8時」が出てきます。どちらも時間の話なので、答えは「時間」です。","Di teks ada 「pagi」 dan 「pukul delapan」. Keduanya tentang waktu, jadi jawabannya 「waktu」.","В тексте есть «утро» и «восемь часов». Оба слова про время, поэтому ответ — «время».","ในข้อความมี 「ตอนเช้า」 และ 「แปดโมง」 ทั้งสองคำเกี่ยวกับเวลา คำตอบจึงเป็น 「เวลา」","Текстэд «өглөө», «найман цаг» гэж байна. Хоёулаа цаг хугацааны тухай тул зөв хариулт нь «цаг хугацаа».","Matnda «ertalab» va «soat sakkiz» bor. Ikkalasi ham vaqt haqida, shuning uchun javob «vaqt».","El texto dice «la mañana» y «las ocho». Ambos hablan del tiempo, así que la respuesta es «la hora».","Le texte mentionne « le matin » et « huit heures ». Les deux parlent du temps, donc la réponse est « l'heure ».","पाठमा 「बिहान」 र 「आठ बजे」 छ। दुवै समयसँग सम्बन्धित भएकाले उत्तर 「समय」 हो।","Im Text stehen „Morgen“ und „acht Uhr“. Beides betrifft die Zeit, deshalb ist die Antwort „Zeit“.","ក្នុងអត្ថបទមាន 「ពេលព្រឹក」 និង 「ម៉ោងប្រាំបី」។ ទាំងពីរនិយាយអំពីពេលវេលា ដូច្នេះចម្លើយគឺ 「ពេលវេលា」។"],"x2":["정답은 「나눴다」예요. 「지하철을 타고 가다가 친구를 만나서」 뒤에 이어지는 일이라서 「이야기를 나눴다」로 문장이 자연스럽게 이어져요.","Đáp án là 「나눴다」. Vì đây là việc nối tiếp sau 「đang đi tàu điện ngầm thì gặp bạn」 nên 「이야기를 나눴다」 (đã trò chuyện) làm câu nối tiếp tự nhiên.","答案是「나눴다」。这是接在「坐地铁去的路上遇到朋友」之后的事,所以「이야기를 나눴다」(聊了天)让句子自然衔接。","The answer is 「나눴다」. It follows 「met a friend while riding the subway」, so 「이야기를 나눴다」 (had a chat) connects naturally.","答えは「나눴다」です。「地下鉄に乗っていて友達に会って」に続くことなので、「이야기를 나눴다」(話をした)で自然につながります。","Jawabannya 「나눴다」. Ini lanjutan dari 「bertemu teman saat naik kereta bawah tanah」, jadi 「이야기를 나눴다」 (mengobrol) terhubung dengan wajar.","Ответ — 「나눴다」. Это продолжение фразы «встретил друга в метро», поэтому 「이야기를 나눴다」 («поговорили») звучит естественно.","คำตอบคือ 「나눴다」 เป็นเรื่องที่ต่อจาก 「นั่งรถไฟใต้ดินแล้วเจอเพื่อน」 ดังนั้น 「이야기를 나눴다」 (คุยกัน) จึงต่อกันได้เป็นธรรมชาติ","Хариулт нь 「나눴다」. Энэ нь «метроогоор явж байхдаа найзтайгаа тааралдаад» гэсний үргэлжлэл тул 「이야기를 나눴다」 (ярилцсан) гэж холбогдоно.","Javob 「나눴다」. Bu «metroda ketayotib do'stni uchratib» gapining davomi, shuning uchun 「이야기를 나눴다」 («suhbatlashdi») tabiiy bog'lanadi.","La respuesta es 「나눴다」. Continúa «subí al metro y me encontré con un amigo», así que 「이야기를 나눴다」 («conversamos») encaja de forma natural.","La réponse est 「나눴다」. La phrase prolonge « en prenant le métro, j'ai rencontré un ami », donc 「이야기를 나눴다」 (« nous avons discuté ») s'enchaîne naturellement.","उत्तर 「나눴다」 हो। यो 「मेट्रोमा जाँदा साथीलाई भेटेर」 पछिको कुरा भएकाले 「이야기를 나눴다」 (कुराकानी गर्यौं) स्वाभाविक रूपमा जोडिन्छ।","Die Antwort ist 「나눴다」. Der Satz setzt „in der U-Bahn einen Freund getroffen“ fort, daher passt 「이야기를 나눴다」 („unterhalten“) natürlich.","ចម្លើយគឺ 「나눴다」។ វាបន្តពី 「ជិះរថភ្លើងក្រោមដីហើយជួបមិត្តភក្តិ」 ដូច្នេះ 「이야기를 나눴다」 (បាននិយាយគ្នា) តភ្ជាប់បានធម្មជាតិ។"],"x3":["태극기, 애국가, 무궁화는 모두 한국을 나타내는 상징이에요. 그래서 정답은 「국가상징」이에요.","Taegeukgi, Aegukga và hoa Mugunghwa đều là biểu tượng của Hàn Quốc. Vì vậy đáp án là 「biểu tượng quốc gia」.","太极旗、爱国歌、木槿花都是代表韩国的象征,所以答案是「国家象征」。","The Taegukgi, the national anthem and the mugunghwa all represent Korea, so the answer is 「national symbols」.","太極旗、愛国歌、ムクゲはどれも韓国を表す象徴です。だから答えは「国家象徴」です。","Taegeukgi, lagu kebangsaan, dan bunga mugunghwa semuanya melambangkan Korea, jadi jawabannya 「simbol negara」.","Тхэгыкки, гимн и мугунхва — всё это символы Кореи, поэтому ответ — «государственные символы».","แทกึกกี เพลงชาติ และดอกมูกุงฮวา ล้วนเป็นสัญลักษณ์ของเกาหลี คำตอบจึงเป็น 「สัญลักษณ์ประจำชาติ」","Тхэгыкги, төрийн дуулал, мугунхва цэцэг гурвуулаа Солонгосыг төлөөлдөг тэмдэг тул хариулт нь «төрийн бэлгэ тэмдэг».","Taegukgi, davlat madhiyasi va mugunhva gulining hammasi Koreyaning ramzi, shuning uchun javob «davlat ramzlari».","La Taegukgi, el himno y la flor mugunghwa representan a Corea, así que la respuesta es «símbolos nacionales».","Le Taegukgi, l'hymne national et le mugunghwa représentent tous la Corée ; la réponse est donc « symboles nationaux ».","ताइगुक्गी, राष्ट्रिय गान र मुगुङ्ग्वा फूल तीनै वटा कोरियाका प्रतीक हुन्, त्यसैले उत्तर 「राष्ट्रिय प्रतीक」 हो।","Taegukgi, Nationalhymne und Mugunghwa stehen alle für Korea, deshalb ist die Antwort „Nationalsymbole“.","តេហ្គឹកគី ភ្លេងជាតិ និងផ្កាមូហ្គុងហ្វា សុទ្ធតែជានិមិត្តសញ្ញារបស់កូរ៉េ ដូច្នេះចម្លើយគឺ 「និមិត្តសញ្ញាជាតិ」។"],"s_daily":["카페에서 커피를 주문해요. 직원에게 뭐라고 말할까요?","Bạn gọi cà phê ở quán cà phê. Bạn sẽ nói gì với nhân viên?","你在咖啡店点咖啡。你会对店员说什么?","You are ordering coffee at a café. What do you say to the staff?","カフェでコーヒーを注文します。店員さんに何と言いますか?","Anda memesan kopi di kafe. Apa yang Anda katakan kepada pegawai?","Вы заказываете кофе в кафе. Что вы скажете сотруднику?","คุณสั่งกาแฟที่ร้านกาแฟ คุณจะพูดอะไรกับพนักงาน","Та кафед кофе захиалж байна. Ажилтанд юу гэж хэлэх вэ?","Siz kafeda kofe buyurtma qilyapsiz. Xodimga nima deysiz?","Estás pidiendo un café en una cafetería. ¿Qué le dices al empleado?","Vous commandez un café dans un café. Que dites-vous à l'employé ?","तपाईं क्याफेमा कफी अर्डर गर्दै हुनुहुन्छ। कर्मचारीलाई के भन्नुहुन्छ?","Sie bestellen Kaffee in einem Café. Was sagen Sie zum Personal?","អ្នកកំពុងកុម្ម៉ង់កាហ្វេនៅហាងកាហ្វេ។ តើអ្នកនិយាយអ្វីទៅកាន់បុគ្គលិក?"],"s_work":["회사에 조금 늦을 것 같아요. 팀장님께 뭐라고 말할까요?","Có vẻ bạn sẽ đến công ty trễ một chút. Bạn sẽ nói gì với trưởng nhóm?","你上班可能要晚一点。你会对组长说什么?","You think you will be a little late to work. What do you say to your team leader?","会社に少し遅れそうです。チーム長に何と言いますか?","Sepertinya Anda akan terlambat sedikit ke kantor. Apa yang Anda katakan kepada ketua tim?","Кажется, вы немного опоздаете на работу. Что вы скажете руководителю группы?","ดูเหมือนคุณจะไปบริษัทสายเล็กน้อย คุณจะพูดอะไรกับหัวหน้าทีม","Та ажилдаа бага зэрэг хоцрох шиг байна. Багийн даргад юу гэж хэлэх вэ?","Ishga biroz kechikadigan ko'rinasiz. Jamoa rahbariga nima deysiz?","Parece que llegarás un poco tarde al trabajo. ¿Qué le dices a tu jefe de equipo?","Vous allez sans doute arriver un peu en retard au travail. Que dites-vous à votre chef d'équipe ?","तपाईं कार्यालयमा अलि ढिलो पुग्ने जस्तो छ। टिम लिडरलाई के भन्नुहुन्छ?","Sie kommen wohl etwas zu spät zur Arbeit. Was sagen Sie Ihrem Teamleiter?","ហាក់ដូចជាអ្នកនឹងទៅដល់ក្រុមហ៊ុនយឺតបន្តិច។ តើអ្នកនិយាយអ្វីទៅកាន់ប្រធានក្រុម?"],"s_life":["구청에 가는 길을 몰라요. 지나가는 사람에게 뭐라고 물을까요?","Bạn không biết đường đến văn phòng quận. Bạn sẽ hỏi người đi đường thế nào?","你不知道去区政府的路。你会怎么问路人?","You don't know the way to the district office. What do you ask a passer-by?","区役所への行き方がわかりません。通りがかりの人に何と聞きますか?","Anda tidak tahu jalan ke kantor distrik. Apa yang Anda tanyakan kepada orang yang lewat?","Вы не знаете, как пройти в районную администрацию. Что вы спросите у прохожего?","คุณไม่รู้ทางไปที่ว่าการเขต คุณจะถามคนที่เดินผ่านไปมาอย่างไร","Та дүүргийн захиргаанд хэрхэн явахаа мэдэхгүй байна. Хажуугаар өнгөрч буй хүнээс юу гэж асуух вэ?","Siz tuman hokimiyatiga yo'lni bilmaysiz. O'tib ketayotgan odamdan nima deb so'raysiz?","No sabes cómo llegar a la oficina del distrito. ¿Qué le preguntas a un transeúnte?","Vous ne savez pas comment aller à la mairie d'arrondissement. Que demandez-vous à un passant ?","तपाईंलाई जिल्ला कार्यालय जाने बाटो थाहा छैन। बाटो हिंड्ने मानिसलाई के सोध्नुहुन्छ?","Sie wissen nicht, wie Sie zum Bezirksamt kommen. Was fragen Sie einen Passanten?","អ្នកមិនដឹងផ្លូវទៅការិយាល័យស្រុកទេ។ តើអ្នកសួរអ្នកដើរកាត់យ៉ាងដូចម្តេច?"],"s_family":["가족에게 주말 계획을 제안하고 싶어요. 뭐라고 말할까요?","Bạn muốn đề xuất kế hoạch cuối tuần với gia đình. Bạn sẽ nói gì?","你想向家人提议周末的计划。你会怎么说?","You want to suggest a weekend plan to your family. What do you say?","家族に週末の計画を提案したいです。何と言いますか?","Anda ingin mengusulkan rencana akhir pekan kepada keluarga. Apa yang Anda katakan?","Вы хотите предложить семье план на выходные. Что вы скажете?","คุณอยากเสนอแผนวันหยุดสุดสัปดาห์ให้ครอบครัว คุณจะพูดอย่างไร","Та гэр бүлдээ амралтын өдрийн төлөвлөгөө санал болгохыг хүсэж байна. Юу гэж хэлэх вэ?","Siz oilangizga dam olish kuni rejasini taklif qilmoqchisiz. Nima deysiz?","Quieres proponer a tu familia un plan para el fin de semana. ¿Qué dices?","Vous voulez proposer un programme de week-end à votre famille. Que dites-vous ?","तपाईं परिवारलाई सप्ताहन्तको योजना प्रस्ताव गर्न चाहनुहुन्छ। के भन्नुहुन्छ?","Sie möchten Ihrer Familie einen Plan fürs Wochenende vorschlagen. Was sagen Sie?","អ្នកចង់ស្នើផែនការចុងសប្តាហ៍ទៅគ្រួសារ។ តើអ្នកនិយាយអ្វី?"],"d_a":["아메리카노 한 잔 주세요.","Cho tôi một ly Americano.","请给我一杯美式咖啡。","One Americano, please.","アメリカーノを一杯ください。","Tolong satu Americano.","Один американо, пожалуйста.","ขออเมริกาโน่หนึ่งแก้ว","Нэг американо өгөөч.","Bitta Amerikano bering.","Un americano, por favor.","Un americano, s'il vous plaît.","कृपया एक अमेरिकानो दिनुहोस्।","Einen Americano, bitte.","សូមអាមេរិកាណូមួយកែវ។"],"d_b":["아이스 아메리카노 한 잔 주세요.","Cho tôi một ly Americano đá.","请给我一杯冰美式。","One iced Americano, please.","アイスアメリカーノを一杯ください。","Tolong satu es Americano.","Один айс-американо, пожалуйста.","ขออเมริกาโน่เย็นหนึ่งแก้ว","Нэг мөстэй американо өгөөч.","Bitta muzli Amerikano bering.","Un americano con hielo, por favor.","Un americano glacé, s'il vous plaît.","कृपया एक आइस अमेरिकानो दिनुहोस्।","Einen Eis-Americano, bitte.","សូមអាមេរិកាណូទឹកកកមួយកែវ។"],"d_c":["따뜻한 아메리카노 한 잔 주세요.","Cho tôi một ly Americano nóng.","请给我一杯热美式。","One hot Americano, please.","温かいアメリカーノを一杯ください。","Tolong satu Americano panas.","Один горячий американо, пожалуйста.","ขออเมริกาโน่ร้อนหนึ่งแก้ว","Нэг халуун американо өгөөч.","Bitta issiq Amerikano bering.","Un americano caliente, por favor.","Un americano chaud, s'il vous plaît.","कृपया एक तातो अमेरिकानो दिनुहोस्।","Einen heißen Americano, bitte.","សូមអាមេរិកាណូក្តៅមួយកែវ។"],"w_a":["죄송합니다. 지하철이 늦게 와서 조금 늦을 것 같습니다.","Xin lỗi. Tàu điện ngầm đến muộn nên có lẽ tôi sẽ đến trễ một chút.","对不起。地铁来得晚,我可能会晚到一会儿。","I'm sorry. The subway came late, so I think I'll be a little late.","申し訳ありません。地下鉄が遅く来たので、少し遅れそうです。","Maaf. Kereta bawah tanah datang terlambat, jadi sepertinya saya akan sedikit terlambat.","Извините. Метро пришло с опозданием, поэтому, кажется, я немного опоздаю.","ขอโทษ รถไฟใต้ดินมาช้า คิดว่าจะไปสายเล็กน้อย","Уучлаарай. Метро хожим ирсэн тул бага зэрэг хоцрох шиг байна.","Kechirasiz. Metro kech keldi, shuning uchun biroz kechikaman shekilli.","Lo siento. El metro llegó tarde, así que creo que llegaré un poco tarde.","Je suis désolé. Le métro est arrivé en retard, je crois que je serai un peu en retard.","माफ गर्नुहोस्। मेट्रो ढिलो आएकाले अलि ढिलो पुग्ने जस्तो छ।","Entschuldigung. Die U-Bahn kam spät, ich komme wohl etwas später.","សូមទោស។ រថភ្លើងក្រោមដីមកយឺត ខ្ញុំគិតថានឹងទៅដល់យឺតបន្តិច។"],"w_b":["죄송해요. 조금 늦을 것 같아요.","Xin lỗi. Có lẽ tôi sẽ đến trễ một chút.","对不起。我可能会晚一点。","Sorry. I think I'll be a little late.","すみません。少し遅れそうです。","Maaf. Sepertinya saya akan sedikit terlambat.","Извините. Кажется, я немного опоздаю.","ขอโทษ คิดว่าจะไปสายเล็กน้อย","Уучлаарай. Бага зэрэг хоцрох шиг байна.","Kechirasiz. Biroz kechikaman shekilli.","Lo siento. Creo que llegaré un poco tarde.","Désolé. Je crois que je vais être un peu en retard.","माफ गर्नुहोस्। अलि ढिलो हुने जस्तो छ।","Entschuldigung. Ich komme wohl etwas später.","សូមទោស។ ខ្ញុំគិតថានឹងយឺតបន្តិច។"],"w_c":["팀장님, 조금 늦게 도착할 것 같습니다.","Trưởng nhóm, có lẽ tôi sẽ đến trễ một chút.","组长,我可能会晚一点到。","Team leader, I think I'll arrive a little late.","チーム長、少し遅れて到着しそうです。","Ketua tim, sepertinya saya akan tiba sedikit terlambat.","Руководитель, кажется, я приду немного позже.","หัวหน้าทีม คิดว่าจะไปถึงสายเล็กน้อย","Багийн дарга аа, бага зэрэг хоцорч очих шиг байна.","Jamoa rahbari, biroz kech yetib boraman shekilli.","Jefe de equipo, creo que llegaré un poco tarde.","Chef d'équipe, je crois que j'arriverai un peu en retard.","टिम लिडर, म अलि ढिलो पुग्ने जस्तो छ।","Teamleiter, ich komme wohl etwas später an.","ប្រធានក្រុម ខ្ញុំគិតថានឹងទៅដល់យឺតបន្តិច។"],"l_a":["실례합니다. 구청이 어디에 있어요?","Xin lỗi. Văn phòng quận ở đâu ạ?","打扰一下,区政府在哪里?","Excuse me. Where is the district office?","すみません。区役所はどこにありますか?","Permisi. Di mana kantor distrik?","Извините. Где находится районная администрация?","ขอโทษนะ ที่ว่าการเขตอยู่ที่ไหน","Уучлаарай. Дүүргийн захиргаа хаана байдаг вэ?","Kechirasiz. Tuman hokimiyati qayerda?","Disculpe, ¿dónde está la oficina del distrito?","Excusez-moi, où est la mairie ?","माफ गर्नुहोस्, जिल्ला कार्यालय कहाँ छ?","Entschuldigung, wo ist das Bezirksamt?","សូមទោស ការិយាល័យស្រុកនៅឯណា?"],"l_b":["실례합니다. 구청에 어떻게 가요?","Xin lỗi. Đến văn phòng quận đi như thế nào ạ?","打扰一下,去区政府怎么走?","Excuse me. How do I get to the district office?","すみません。区役所にはどう行きますか?","Permisi. Bagaimana cara ke kantor distrik?","Извините. Как пройти в районную администрацию?","ขอโทษนะ ไปที่ว่าการเขตอย่างไร","Уучлаарай. Дүүргийн захиргаанд яаж очих вэ?","Kechirasiz. Tuman hokimiyatiga qanday borsam bo'ladi?","Disculpe, ¿cómo llego a la oficina del distrito?","Excusez-moi, comment aller à la mairie ?","माफ गर्नुहोस्, जिल्ला कार्यालय कसरी जाने?","Entschuldigung, wie komme ich zum Bezirksamt?","សូមទោស តើទៅការិយាល័យស្រុកយ៉ាងម៉េច?"],"l_c":["죄송합니다. 구청에 가는 길을 알려 주세요.","Xin lỗi. Làm ơn chỉ giúp tôi đường đến văn phòng quận.","对不起,请告诉我去区政府的路。","Sorry. Please tell me the way to the district office.","すみません。区役所への行き方を教えてください。","Maaf. Tolong beri tahu jalan ke kantor distrik.","Извините. Подскажите, пожалуйста, как пройти в районную администрацию.","ขอโทษ ช่วยบอกทางไปที่ว่าการเขตหน่อย","Уучлаарай. Дүүргийн захиргаанд очих замыг хэлж өгнө үү.","Kechirasiz. Tuman hokimiyatiga yo'lni ko'rsatib yuboring.","Disculpe. Por favor, dígame cómo llegar a la oficina del distrito.","Excusez-moi. Pouvez-vous m'indiquer le chemin de la mairie ?","माफ गर्नुहोस्। जिल्ला कार्यालय जाने बाटो बताइदिनुहोस्।","Entschuldigung. Bitte sagen Sie mir den Weg zum Bezirksamt.","សូមទោស។ សូមប្រាប់ផ្លូវទៅការិយាល័យស្រុក។"],"f_a":["이번 주말에는 공원에 가면 어때요?","Cuối tuần này đi công viên thì sao?","这个周末去公园怎么样?","How about going to the park this weekend?","今週末は公園に行くのはどうですか?","Bagaimana kalau akhir pekan ini ke taman?","Как насчёт парка в эти выходные?","สุดสัปดาห์นี้ไปสวนสาธารณะดีไหม","Энэ амралтын өдөр цэцэрлэгт хүрээлэнд явбал яасан бэ?","Shu dam olish kuni parkka borsak qalay?","¿Qué tal ir al parque este fin de semana?","Et si on allait au parc ce week-end ?","यो सप्ताहन्तमा पार्क गए कस्तो होला?","Wie wäre es mit dem Park an diesem Wochenende?","ចុងសប្តាហ៍នេះទៅសួនច្បារ ម្តេចដែរ?"],"f_b":["이번 주말에 같이 공원에 갈까요?","Cuối tuần này mình cùng đi công viên nhé?","这个周末我们一起去公园好吗?","Shall we go to the park together this weekend?","今週末、一緒に公園に行きませんか?","Bagaimana kalau kita pergi ke taman bersama akhir pekan ini?","Может, сходим в парк вместе в эти выходные?","สุดสัปดาห์นี้ไปสวนสาธารณะด้วยกันไหม","Энэ амралтын өдөр хамт цэцэрлэгт хүрээлэн явах уу?","Shu dam olish kuni birga parkka boramizmi?","¿Vamos juntos al parque este fin de semana?","On va au parc ensemble ce week-end ?","यो सप्ताहन्तमा सँगै पार्क जाऔँ?","Sollen wir dieses Wochenende zusammen in den Park gehen?","ចុងសប្តាហ៍នេះ យើងទៅសួនច្បារជាមួយគ្នាទេ?"],"f_c":["주말에 같이 산책하러 갈래요?","Cuối tuần cùng đi dạo nhé?","周末一起去散步好吗?","Do you want to go for a walk together on the weekend?","週末、一緒に散歩に行きませんか?","Mau jalan-jalan bersama akhir pekan?","Хочешь вместе погулять на выходных?","สุดสัปดาห์ไปเดินเล่นด้วยกันไหม","Амралтын өдөр хамт зугаалахаар явах уу?","Dam olish kuni birga sayr qilgani boramizmi?","¿Quieres ir a pasear juntos el fin de semana?","Tu veux aller te promener ensemble ce week-end ?","सप्ताहन्तमा सँगै घुम्न जाने?","Hast du Lust, am Wochenende zusammen spazieren zu gehen?","ចុងសប្តាហ៍ទៅដើរលេងជាមួយគ្នាទេ?"],"t_chosen":["고른 문장","Câu đã chọn","你选的句子","Your chosen sentence","選んだ文","Kalimat pilihan Anda","Выбранное предложение","ประโยคที่เลือก","Сонгосон өгүүлбэр","Tanlangan gap","Frase elegida","Phrase choisie","छानेको वाक्य","Gewählter Satz","ប្រយោគដែលបានជ្រើស"],"g_daily":["아이스인지 따뜻한지 덧붙이면 원하는 음료를 더 분명하게 말할 수 있어요.","Nếu thêm là đá hay nóng, bạn có thể nói rõ hơn đồ uống mình muốn.","加上是冰的还是热的,就能更清楚地说出想要的饮料。","If you add whether it's iced or hot, you can say the drink you want more clearly.","アイスか温かいかを加えると、飲みたいものをよりはっきり言えます。","Jika menambahkan dingin atau panas, Anda bisa menyebut minuman yang diinginkan dengan lebih jelas.","Если добавить, холодный или горячий, можно яснее назвать нужный напиток.","ถ้าเพิ่มว่าเย็นหรือร้อน จะบอกเครื่องดื่มที่ต้องการได้ชัดเจนขึ้น","Мөстэй юм уу халуун юм уу гэдгийг нэмбэл хүссэн ундаагаа илүү тодорхой хэлж чадна.","Muzli yoki issiqligini qo'shsangiz, istagan ichimligingizni aniqroq ayta olasiz.","Si añades si es frío o caliente, puedes decir más claramente la bebida que quieres.","En précisant si c'est glacé ou chaud, vous dites plus clairement la boisson que vous voulez.","चिसो वा तातो थप्नुभयो भने चाहेको पेय अझ स्पष्ट रूपमा भन्न सकिन्छ।","Wenn Sie dazusagen, ob es kalt oder heiß sein soll, können Sie Ihr Getränk deutlicher nennen.","បើបន្ថែមថាត្រជាក់ ឬក្តៅ អ្នកអាចនិយាយភេសជ្ជៈដែលចង់បានឱ្យច្បាស់ជាងមុន។"],"g_work":["「죄송합니다」로 사과하거나 「지하철이 늦게 와서」처럼 이유를 덧붙이면 상황을 더 구체적으로 전할 수 있어요.","Nếu xin lỗi bằng 「죄송합니다」 hoặc thêm lý do như 「지하철이 늦게 와서」, bạn có thể truyền đạt tình huống cụ thể hơn.","用「죄송합니다」道歉,或像「지하철이 늦게 와서」这样加上原因,就能更具体地说明情况。","If you apologize with 「죄송합니다」 or add a reason like 「지하철이 늦게 와서」, you can explain the situation more specifically.","「죄송합니다」で謝ったり、「지하철이 늦게 와서」のように理由を加えたりすると、状況をより具体的に伝えられます。","Jika meminta maaf dengan 「죄송합니다」 atau menambahkan alasan seperti 「지하철이 늦게 와서」, Anda bisa menjelaskan situasi dengan lebih rinci.","Если извиниться словом 「죄송합니다」 или добавить причину, например 「지하철이 늦게 와서」, можно точнее описать ситуацию.","ถ้าขอโทษด้วย 「죄송합니다」 หรือเพิ่มเหตุผลอย่าง 「지하철이 늦게 와서」 จะบอกสถานการณ์ได้เจาะจงขึ้น","「죄송합니다」 гэж уучлалт гуйх эсвэл 「지하철이 늦게 와서」 шиг шалтгаан нэмбэл нөхцөл байдлыг илүү тодорхой хэлж чадна.","「죄송합니다」 bilan uzr so'rasangiz yoki 「지하철이 늦게 와서」 kabi sabab qo'shsangiz, vaziyatni aniqroq yetkaza olasiz.","Si te disculpas con 「죄송합니다」 o añades un motivo como 「지하철이 늦게 와서」, puedes explicar la situación con más detalle.","En vous excusant avec 「죄송합니다」 ou en ajoutant une raison comme 「지하철이 늦게 와서」, vous expliquez la situation plus précisément.","「죄송합니다」 भनेर माफी माग्दा वा 「지하철이 늦게 와서」 जस्तो कारण थप्दा अवस्था अझ स्पष्ट रूपमा बताउन सकिन्छ।","Wenn Sie sich mit 「죄송합니다」 entschuldigen oder einen Grund wie 「지하철이 늦게 와서」 hinzufügen, können Sie die Lage genauer schildern.","បើសុំទោសដោយ 「죄송합니다」 ឬបន្ថែមហេតុផលដូច 「지하철이 늦게 와서」 អ្នកអាចប្រាប់ស្ថានភាពឱ្យលម្អិតជាងមុន។"],"g_life":["「어디에 있어요?」는 위치를, 「어떻게 가요?」는 가는 방법을 물어요.","「어디에 있어요?」 hỏi về vị trí, còn 「어떻게 가요?」 hỏi về cách đi.","「어디에 있어요?」问的是位置,「어떻게 가요?」问的是怎么走。","「어디에 있어요?」 asks about the location, and 「어떻게 가요?」 asks how to get there.","「어디에 있어요?」は場所を、「어떻게 가요?」は行き方をたずねます。","「어디에 있어요?」 menanyakan lokasi, sedangkan 「어떻게 가요?」 menanyakan cara menuju ke sana.","「어디에 있어요?」 спрашивает о месте, а 「어떻게 가요?」 — о том, как добраться.","「어디에 있어요?」 ถามตำแหน่ง ส่วน 「어떻게 가요?」 ถามวิธีไป","「어디에 있어요?」 нь байршлыг, 「어떻게 가요?」 нь очих аргыг асуудаг.","「어디에 있어요?」 joylashuvni, 「어떻게 가요?」 esa borish yo'lini so'raydi.","「어디에 있어요?」 pregunta por el lugar y 「어떻게 가요?」 pregunta cómo llegar.","「어디에 있어요?」 demande où se trouve le lieu, et 「어떻게 가요?」 demande comment s'y rendre.","「어디에 있어요?」 ले स्थान सोध्छ, 「어떻게 가요?」 ले जाने तरिका सोध्छ।","Mit 「어디에 있어요?」 fragen Sie nach dem Ort, mit 「어떻게 가요?」 nach dem Weg dorthin.","「어디에 있어요?」 សួរអំពីទីតាំង ហើយ 「어떻게 가요?」 សួរអំពីវិធីទៅ។"],"g_family":["「갈까요?」는 함께하자는 제안, 「가면 어때요?」는 의견을 묻는 제안, 「갈래요?」는 더 편한 말투로 상대의 의향을 물어요.","「갈까요?」 là lời đề nghị cùng làm, 「가면 어때요?」 là đề nghị hỏi ý kiến, còn 「갈래요?」 hỏi ý muốn của đối phương bằng giọng thoải mái hơn.","「갈까요?」是邀请一起做的提议,「가면 어때요?」是征求意见的提议,「갈래요?」是用更随意的语气询问对方意愿。","「갈까요?」 suggests doing something together, 「가면 어때요?」 suggests it while asking for an opinion, and 「갈래요?」 asks what the other person wants in a more casual tone.","「갈까요?」は一緒にしようという提案、「가면 어때요?」は意見をたずねる提案、「갈래요?」はより気楽な話し方で相手の意向をたずねます。","「갈까요?」 adalah ajakan untuk melakukan bersama, 「가면 어때요?」 adalah usulan sambil meminta pendapat, dan 「갈래요?」 menanyakan keinginan lawan bicara dengan gaya bicara yang lebih santai.","「갈까요?」 — предложение сделать вместе, 「가면 어때요?」 — предложение с вопросом о мнении, а 「갈래요?」 — вопрос о желании собеседника в более непринуждённой манере.","「갈까요?」 คือการชวนทำด้วยกัน 「가면 어때요?」 คือการเสนอพร้อมถามความเห็น ส่วน 「갈래요?」 ถามความต้องการของอีกฝ่ายด้วยน้ำเสียงที่สบายๆ กว่า","「갈까요?」 нь хамт хийхийг санал болгох, 「가면 어때요?」 нь санал бодлыг асууж санал болгох, 「갈래요?」 нь илүү чөлөөтэй өнгөөр нөгөө хүний хүслийг асуудаг.","「갈까요?」 birga qilishni taklif qiladi, 「가면 어때요?」 fikr so'rab taklif qiladi, 「갈래요?」 esa ancha erkin ohangda suhbatdoshning xohishini so'raydi.","「갈까요?」 propone hacerlo juntos, 「가면 어때요?」 propone pidiendo opinión y 「갈래요?」 pregunta por la voluntad de la otra persona en un tono más relajado.","「갈까요?」 propose de faire ensemble, 「가면 어때요?」 propose en demandant l'avis, et 「갈래요?」 demande l'envie de l'autre sur un ton plus détendu.","「갈까요?」 ले सँगै गर्ने प्रस्ताव, 「가면 어때요?」 ले राय सोधेर प्रस्ताव, र 「갈래요?」 ले अझ सहज बोलीमा अर्को व्यक्तिको इच्छा सोध्छ।","「갈까요?」 schlägt etwas gemeinsam vor, 「가면 어때요?」 schlägt es mit der Frage nach der Meinung vor, und 「갈래요?」 fragt in lockererem Ton nach dem Willen des Gegenübers.","「갈까요?」 ជាការស្នើធ្វើជាមួយគ្នា 「가면 어때요?」 ជាការស្នើដោយសួរមតិ ហើយ 「갈래요?」 សួរចំណង់ចំណូលចិត្តរបស់ម្ខាងទៀតដោយសំឡេងស្រាលជាង។"]};
+  const o = {};
+  for (const k of Object.keys(raw)) o[k] = Object.fromEntries(L.map((c, i) => [c, raw[k][i]]));
+  return o;
+})();
+function hcTS(k, lc, vars) {
+  const e = HC_TS[k] || {};
+  let t = e[lc] ?? e.en ?? e.ko ?? "";
+  if (vars) t = t.replace(/\{(\w+)\}/g, (m, v) => (vars[v] !== undefined ? vars[v] : m));
+  return t;
+}
+// 일상 4종: 상황 + 고정 문장 3개(무엇을 골라도 「좋아요」). 문장 풀이는 학습자 언어로 아래에 작게 보여 줌.
+const HC_SCEN = {
+  daily:  { s: "s_daily",  opts: [{ k: "d_a" }, { k: "d_b" }, { k: "d_c" }], g: "g_daily" },
+  work:   { s: "s_work",   opts: [{ k: "w_b" }, { k: "w_c" }, { k: "w_a" }], g: "g_work" },
+  life:   { s: "s_life",   opts: [{ k: "l_b" }, { k: "l_c" }, { k: "l_a" }], g: "g_life" },
+  family: { s: "s_family", opts: [{ k: "f_a" }, { k: "f_b" }, { k: "f_c" }], g: "g_family" },
+};
+function HcScenarioTaste({ lc, goal }) {
+  const sc = HC_SCEN[goal];
+  const [pick, setPick] = useState(null);
+  const [mine, setMine] = useState("");
+  const [cmp, setCmp] = useState(false);
+  if (!sc) return null;
+  const T = (k, v) => hcTS(k, lc, v);
+  const gloss = k => (lc && lc !== "ko" ? hcTS(k, lc) : "");
+  return (
+    <div style={{ width: "100%", maxWidth: 360, boxSizing: "border-box" }}>
+      <div style={{ background: "#FFFBF0", border: "1px solid #FFE9B3", borderRadius: 14, padding: 16 }}>
+        <div style={{ fontSize: 14, fontWeight: 800, color: "#333", lineHeight: 1.6 }}>{HC_TS[sc.s].ko}</div>
+        {gloss(sc.s) && <div style={{ fontSize: 12, color: "#555", lineHeight: 1.6, marginTop: 4 }}>{gloss(sc.s)}</div>}
+        <div style={{ fontSize: 12, color: "#777", margin: "10px 0 8px" }}>{T("t_pick")}</div>
+        <div role="group" aria-label={T("t_pick")} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {sc.opts.map(o => {
+            const sel = pick === o.k;
+            return (
+              <button key={o.k} type="button" className="hc-goal-btn" aria-pressed={sel}
+                onClick={() => setPick(o.k)}
+                style={{ textAlign: "left", minHeight: 48, boxSizing: "border-box", padding: "10px 14px", borderRadius: 12, border: sel ? "2.5px solid #7C3AED" : "1.5px solid #E5DDF5", background: sel ? "#F3EAFF" : "#fff", color: "#2D2250", cursor: "pointer" }}>
+                <div style={{ fontSize: 14, fontWeight: 800 }}>{HC_TS[o.k].ko}</div>
+                {gloss(o.k) && <div style={{ fontSize: 12, color: "#555", marginTop: 2 }}>{gloss(o.k)}</div>}
+              </button>
+            );
+          })}
+        </div>
+        {pick !== null && (
+          <div role="status" aria-live="polite" style={{ marginTop: 12 }}>
+            <div style={{ fontSize: 13, fontWeight: 800, color: "#2D2250", lineHeight: 1.6 }}>{T("t_good")}</div>
+            <div style={{ marginTop: 6, fontSize: 12, color: "#444", lineHeight: 1.6 }}>{T(sc.g)}</div>
+            <div style={{ marginTop: 12 }}>
+              <label htmlFor="hc-taste-mine" style={{ display: "block", fontSize: 12, color: "#555", marginBottom: 4 }}>{T("t_try")}</label>
+              <textarea id="hc-taste-mine" value={mine} maxLength={120} rows={2} autoComplete="off" placeholder={T("t_ph")}
+                onChange={e => { setMine(e.target.value); setCmp(false); }}
+                style={{ width: "100%", boxSizing: "border-box", borderRadius: 10, border: "1.5px solid #bbb", padding: "10px 12px", fontSize: 14, resize: "none" }} />
+              <div style={{ fontSize: 11, color: "#555", margin: "4px 0 8px" }}>{T("t_nosave")}</div>
+              {mine.trim() && !cmp && (
+                <button type="button" className="hc-goal-btn" onClick={() => setCmp(true)}
+                  style={{ minHeight: 44, padding: "8px 16px", borderRadius: 12, border: "1.5px solid #7C3AED", background: "#fff", color: "#6D28D9", fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{T("t_cmp")}</button>
+              )}
+              {cmp && (
+                <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 8 }}>
+                  <div style={{ background: "#fff", borderRadius: 10, padding: "10px 12px", border: "1px solid #E5DDF5" }}>
+                    <div style={{ fontSize: 11, color: "#6D28D9", fontWeight: 800 }}>{T("t_mine")}</div>
+                    <div style={{ fontSize: 14, color: "#2D2250", wordBreak: "break-word" }}>{mine.trim()}</div>
+                  </div>
+                  <div style={{ background: "#fff", borderRadius: 10, padding: "10px 12px", border: "1px solid #E5DDF5" }}>
+                    <div style={{ fontSize: 11, color: "#6D28D9", fontWeight: 800 }}>{T("t_chosen")}</div>
+                    <div style={{ fontSize: 14, fontWeight: 800, color: "#2D2250" }}>{HC_TS[pick].ko}</div>
+                  </div>
+                </div>
+              )}
+            </div>
+            <div style={{ marginTop: 12, fontSize: 12, color: "#555", lineHeight: 1.6 }}>{T("t_more")}</div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ✅ V642: 목표를 고른 뒤, 가입 화면 앞에 한 번 보여 주는 「수업 미리 보기」(건너뛰기 가능, AI·저장·전송 없음)
+function HcPreSignupTaste({ langCode, goal, onDone }) {
+  const lc = langCode || "ko";
+  const T = k => hcTS(k, lc);
+  const track = { topik2: "topik1", topik4: "topik2", kiip: "kiip" }[goal];
+  const g = HC_GOALS.find(x => x.id === goal);
+  return (
+    <div style={{ minHeight: "100dvh", background: "linear-gradient(150deg,#FAF5FF,#F3EEFF)", display: "flex", flexDirection: "column", alignItems: "center", padding: "20px 20px 40px", boxSizing: "border-box" }}>
+      <style>{HC_FOCUS_CSS}</style>
+      <div style={{ width: "100%", maxWidth: 360, display: "flex", justifyContent: "flex-end" }}>
+        <button type="button" className="hc-goal-btn" onClick={onDone}
+          style={{ minHeight: 44, minWidth: 44, padding: "6px 14px", background: "rgba(255,255,255,0.92)", border: "1px solid #D9CFF0", borderRadius: 22, color: "#555", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{T("t_skip")}</button>
+      </div>
+      <div aria-hidden="true" style={{ fontSize: 36, marginTop: 4 }}>🐣</div>
+      <h1 style={{ fontSize: 20, fontWeight: 900, color: "#E65100", margin: "6px 0 6px", textAlign: "center" }}>{T("t_title")}</h1>
+      <div style={{ fontSize: 13, color: "#555", lineHeight: 1.7, textAlign: "center", maxWidth: 320, marginBottom: 6 }}>{T("t_sub")}</div>
+      {g && <div style={{ fontSize: 12, color: "#6D28D9", fontWeight: 800, textAlign: "center", marginBottom: 14 }}>{g.emoji} {hcGT("mine", lc)}: {txUI(g.ko, { code: lc })}</div>}
+      {track
+        ? <GoalPreviewTaste lang={{ code: lc }} standalone fixedTrack={track} preSignup />
+        : <HcScenarioTaste lc={lc} goal={goal} />}
+      <button type="button" className="hc-goal-btn" onClick={onDone}
+        style={{ width: "100%", maxWidth: 360, minHeight: 50, marginTop: 22, background: "linear-gradient(135deg,#9C6FDE,#C084FC)", color: "#fff", border: "none", borderRadius: 50, fontSize: 15, fontWeight: 900, cursor: "pointer" }}>{T("t_signup")}</button>
+    </div>
+  );
+}
+
+// ✅ V642: 이메일/비밀번호 계정이 인증 전인지
+function hcIsUnverified(u) { return !!u && u.emailVerified === false && (u.providerData || []).some(p => p && p.providerId === "password"); }
+
 function AppVersionLabel() {
   return <div style={{textAlign:"center",fontSize:10,color:"#b5b5b5",marginTop:10,lineHeight:1.2}}>앱 버전 V{APP_VERSION}</div>;
 }
@@ -21177,6 +21289,100 @@ function MigrationModal({ user, hasRole, lang, onComplete, onReject }) {
           <button onClick={handleReject} style={{width:"100%",background:"none",border:"none",color:"#aaa",fontSize:12,cursor:"pointer",padding:"6px 0"}}>
             {ctl("rejectOut", lang)}
           </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const HC_MINOR_T = {
+    minorConsent:{ko:"부모님 또는 저를 실제로 돌보고 계시는 선생님·사회복지사·선교사 등 책임 있는 어른의 동의를 받았어요",vi:"Tôi đã được sự đồng ý của bố mẹ hoặc người lớn có trách nhiệm (giáo viên, nhân viên xã hội, mục sư...) đang thực sự chăm sóc tôi",en:"I have consent from a parent or a responsible adult who actually cares for me (teacher, social worker, missionary, etc.)",zh:"我已获得父母或实际照顾我的老师、社工、宣教士等负责任成年人的同意",ja:"保護者、または私を実際に世話してくださっている先生・ソーシャルワーカー・宣教師など責任ある大人の同意を得ています",id:"Saya telah mendapat persetujuan dari orang tua atau orang dewasa yang bertanggung jawab (guru, pekerja sosial, misionaris, dll.) yang benar-benar merawat saya",ru:"Я получил(а) согласие родителя или ответственного взрослого (учителя, соцработника, миссионера и т.д.), который заботится обо мне",th:"ฉันได้รับความยินยอมจากพ่อแม่ หรือผู้ใหญ่ที่รับผิดชอบดูแลฉันจริง (ครู นักสังคมสงเคราะห์ มิชชันนารี ฯลฯ)",mn:"Эцэг эх эсвэл намайг бодитоор асарч буй хариуцлагатай насанд хүрэгч (багш, нийгмийн ажилтан, номлогч гэх мэт)-ийн зөвшөөрлийг авсан",uz:"Ota-ona yoki meni haqiqatda parvarish qilayotgan mas'uliyatli kattalar (o'qituvchi, ijtimoiy xodim, missioner va h.k.)dan roziligini oldim",es:"Tengo el consentimiento de un padre/madre o un adulto responsable (maestro, trabajador social, misionero, etc.) que realmente me cuida",fr:"J'ai obtenu le consentement d'un parent ou d'un adulte responsable (enseignant, travailleur social, missionnaire, etc.) qui s'occupe réellement de moi",ne:"मेरो हेरचाह गर्ने आमाबुबा वा जिम्मेवार वयस्क (शिक्षक, सामाजिक कार्यकर्ता, मिसनरी आदि)को सहमति लिएको छु",de:"Ich habe die Zustimmung eines Elternteils oder einer verantwortlichen erwachsenen Person (Lehrkraft, Sozialarbeiter*in, Missionar*in usw.), die sich tatsächlich um mich kümmert",km:"ខ្ញុំមានការយល់ព្រមពីឪពុកម្តាយ ឬអ្នកចាស់ទុំដែលទទួលខុសត្រូវលើខ្ញុំ (គ្រូបង្រៀន បុគ្គលិកសង្គមកិច្ច សាសនាចារ្យ ។ល។)"},
+    guardianNamePh:{ko:"동의해주신 분 성함 (선택)",vi:"Tên người đã đồng ý (tuỳ chọn)",en:"Name of consenting adult (optional)",zh:"同意人姓名（可选）",ja:"同意してくださった方のお名前（任意）",id:"Nama orang yang menyetujui (opsional)",ru:"Имя давшего согласие (необязательно)",th:"ชื่อผู้ให้ความยินยอม (ไม่บังคับ)",mn:"Зөвшөөрөл өгсөн хүний нэр (заавал биш)",uz:"Rozilik bergan shaxsning ismi (ixtiyoriy)",es:"Nombre de quien dio el consentimiento (opcional)",fr:"Nom de la personne consentante (facultatif)",ne:"सहमति दिनुहुनेको नाम (वैकल्पिक)",de:"Name der zustimmenden Person (optional)",km:"ឈ្មោះអ្នកចាស់ទុំដែលយល់ព្រម (ស្រេចចិត្ត)"},
+    minorConsentErr:{ko:"책임 있는 어른의 동의 확인이 필요해요",vi:"Cần xác nhận sự đồng ý của người lớn có trách nhiệm",en:"Confirmation of consent from a responsible adult is required",zh:"需要确认负责任成年人的同意",ja:"責任ある大人の同意確認が必要です",id:"Diperlukan konfirmasi persetujuan dari orang dewasa yang bertanggung jawab",ru:"Требуется подтверждение согласия ответственного взрослого",th:"จำเป็นต้องยืนยันความยินยอมจากผู้ใหญ่ที่รับผิดชอบ",mn:"Хариуцлагатай насанд хүрэгчийн зөвшөөрлийг баталгаажуулах шаардлагатай",uz:"Mas'uliyatli kattalar roziligini tasdiqlash kerak",es:"Se requiere confirmación del consentimiento de un adulto responsable",fr:"Une confirmation du consentement d'un adulte responsable est requise",ne:"जिम्मेवार वयस्कको सहमति पुष्टि आवश्यक छ",de:"Eine Bestätigung der Zustimmung einer verantwortlichen erwachsenen Person ist erforderlich",km:"ត្រូវការការបញ្ជាក់ការយល់ព្រមពីអ្នកចាស់ទុំដែលទទួលខុសត្រូវ"},
+};
+// ✅ V642: users 문서가 없는 계정 — 약관 동의 + 나이 확인(만 14세 미만이면 책임 있는 어른의 동의 확인)을 다시 받은 뒤에만 문서를 만든다. 연구 동의는 「동의 안 함」으로 시작.
+function MissingProfileModal({ user, lang, onComplete, onReject }) {
+  const lc = consentLc(lang);
+  const mt = k => HC_MINOR_T[k]?.[lc] ?? HC_MINOR_T[k]?.en ?? HC_MINOR_T[k]?.ko ?? "";
+  const [role, setRole] = useState("learner");
+  const [termsAgreed, setTermsAgreed] = useState(false);
+  const [emailAgreed, setEmailAgreed] = useState(false);
+  const [adult, setAdult] = useState(false);
+  const [minorOk, setMinorOk] = useState(false);
+  const [guardian, setGuardian] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  async function handleAgree() {
+    if (!termsAgreed) { setError(ctl("termsErr", lang)); return; }
+    if (!adult && !minorOk) { setError(mt("minorConsentErr")); return; }
+    setLoading(true); setError("");
+    try {
+      const savedRole = role === "instructor" ? "instructor_pending" : "learner";
+      let memberNo = null;
+      try { memberNo = await generateUniqueMemberNo(user.uid); } catch (e) {}
+      const ref = doc(db, "users", user.uid);
+      // 「없음 확인 + 생성」을 한 번에(트랜잭션): 그 사이 문서가 생겼으면 덮어쓰지 않고 기존 문서를 그대로 인정
+      const out = await hcRetry(() => runTransaction(db, async (tx) => {
+        const snap = await tx.get(ref);
+        if (snap.exists()) return { created: false, role: (snap.data() || {}).role || "learner" };
+        tx.set(ref, {
+          name: user.displayName || "", email: user.email || "", role: savedRole,
+          requestedRole: role,
+          ...(memberNo ? { memberNo } : {}),
+          serviceAgreed: true, policyVersion: POLICY_VERSION, termsAgreedAtMs: Date.now(), emailAgreed,
+          ...(role === "learner" && adult ? { researchConsent: researchConsentValue(false, false), researchAsked: true } : {}),
+          isAdult: adult,
+          ...(!adult ? { minorConsentConfirmed: true } : {}),
+          ...(!adult && guardian.trim() ? { guardianName: guardian.trim() } : {}),
+          createdAt: serverTimestamp(),
+          stats: { speak: 0, write: 0, tutor: 0 },
+        });
+        return { created: true, role: savedRole };
+      }));
+      if (out.created) await logConsent(user.uid, { kind: "terms", on: true });
+      onComplete(out.role);
+    } catch (e) { setError(ctl("saveErr", lang)); }
+    setLoading(false);
+  }
+  return (
+    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2000, padding: 24, overflowY: "auto" }}>
+      <style>{HC_FOCUS_CSS}</style>
+      <div role="dialog" aria-modal="true" aria-labelledby="hc-np-title" style={{ background: "white", borderRadius: 24, width: "100%", maxWidth: 380, maxHeight: "92dvh", overflowY: "auto", boxShadow: "0 16px 48px rgba(0,0,0,0.25)" }}>
+        <div style={{ background: "linear-gradient(135deg,#C2185B,#E65100)", padding: "20px 24px 16px", textAlign: "center" }}>
+          <div id="hc-np-title" style={{ fontSize: 17, fontWeight: 900, color: "white" }}>{txUI("한글 친구와 함께하기 위한 약속", { code: lc })}</div>
+        </div>
+        <div style={{ padding: "18px 24px 22px" }}>
+          <div style={{ fontSize: 13, color: "#444", lineHeight: 1.7, marginBottom: 14 }}>{hcTS("np_note", lc)}</div>
+          <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
+            {[["learner","🎓 학습자"],["instructor","👩‍🏫 교수자(승인 후)"]].map(([k, l]) => (
+              <button key={k} type="button" className="hc-goal-btn" aria-pressed={role === k} onClick={() => setRole(k)}
+                style={{ flex: 1, minHeight: 44, border: "2px solid " + (role === k ? "#C2185B" : "#ddd"), borderRadius: 12, background: role === k ? "#FCE4EC" : "white", color: "#333", fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{l}</button>
+            ))}
+          </div>
+          <ConsentCheck on={termsAgreed} onToggle={() => setTermsAgreed(p => !p)}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "#333", marginBottom: 3 }}>{ctl("termsAgree", lang)}</div>
+            <div style={{ fontSize: 11, color: "#555", lineHeight: 1.6 }}>{ctl("termsDesc", lang)} <PolicyLink lang={lang} /></div>
+          </ConsentCheck>
+          <ConsentCheck on={adult} onToggle={() => setAdult(p => !p)}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "#333" }}>{ctl("ageCheck", lang)}</div>
+          </ConsentCheck>
+          {!adult && (
+            <>
+              <ConsentCheck on={minorOk} onToggle={() => setMinorOk(p => !p)}>
+                <div style={{ fontSize: 12, color: "#333", lineHeight: 1.6 }}>{mt("minorConsent")}</div>
+              </ConsentCheck>
+              <input value={guardian} onChange={e => setGuardian(e.target.value)} placeholder={mt("guardianNamePh")} maxLength={40} aria-label={mt("guardianNamePh")}
+                style={{ width: "100%", boxSizing: "border-box", minHeight: 44, border: "1.5px solid #bbb", borderRadius: 12, padding: "8px 12px", fontSize: 14, marginBottom: 10 }} />
+            </>
+          )}
+          <ConsentCheck on={emailAgreed} color={C.orange} onToggle={() => setEmailAgreed(p => !p)}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: "#555" }}>(선택) 업데이트 소식 이메일 수신 동의</div>
+          </ConsentCheck>
+          {error && <div role="alert" style={{ background: "#FFF0F0", border: "1px solid #FFCCCC", borderRadius: 10, padding: "9px 14px", fontSize: 13, color: "#B3261E", marginBottom: 12 }}>{error}</div>}
+          <button type="button" className="hc-goal-btn" onClick={handleAgree} disabled={loading}
+            style={{ width: "100%", minHeight: 48, background: "linear-gradient(135deg,#C2185B,#E65100)", color: "white", border: "none", borderRadius: 50, fontSize: 15, fontWeight: 900, cursor: "pointer", opacity: loading ? 0.6 : 1 }}>{ctl("confirm", lang)}</button>
+          <button type="button" className="hc-goal-btn" onClick={onReject}
+            style={{ width: "100%", minHeight: 44, background: "none", border: "none", color: "#555", fontSize: 12, cursor: "pointer", marginTop: 4 }}>{ctl("rejectOut", lang)}</button>
         </div>
       </div>
     </div>
@@ -42452,7 +42658,7 @@ const TOPIK2_BUTTONS = [
 // TOPIK Ⅰ·Ⅱ는 실제 응시용 JSON 1번 문항 재사용(노치성님 확인: 겹쳐도 OK),
 // KIIP은 KIIP_DATA 1과 A형 첫 문항 재사용. 표현 가드레일(결핍형 금지) 준수 —
 // 오답이어도 "괜찮아요, 차근차근" 톤으로만 반응.
-function GoalPreviewTaste({ lang, standalone=false }) {
+function GoalPreviewTaste({ lang, standalone=false, fixedTrack=null, preSignup=false }) {
   const [track, setTrack] = useState(null); // null | "topik1" | "topik2" | "kiip"
   const [topikMeta, setTopikMeta] = useState({}); // { topik1: {item, note, example}, topik2: {...} }
   const [loading, setLoading] = useState(false);
@@ -42496,6 +42702,9 @@ function GoalPreviewTaste({ lang, standalone=false }) {
     setLoading(false);
   };
 
+  // ✅ V642: 가입 전 맛보기는 고른 목표의 문항을 바로 연다(다시 고르기 없음)
+  useEffect(() => { if (fixedTrack) openTrack(fixedTrack); }, [fixedTrack]);
+
   const cards = [
     { id: "topik1", label: "TOPIK Ⅰ", emoji: "📖", desc: txUI("초급 실전 문제", lang) },
     { id: "topik2", label: "TOPIK Ⅱ", emoji: "🏆", desc: txUI("중급 실전 문제", lang) },
@@ -42524,7 +42733,7 @@ function GoalPreviewTaste({ lang, standalone=false }) {
           <div style={{fontSize:12,color:"#888",marginBottom:12}}>{txUI("실전 문제 하나 풀어볼까요?", lang)}</div>
         </>
       )}
-      <div style={{display:"flex",gap:8}}>
+      {!fixedTrack && <div style={{display:"flex",gap:8}}>
         {cards.map(c => (
           <button key={c.id} onClick={()=>openTrack(c.id)}
             style={{flex:1,minWidth:0,padding:"12px 4px",borderRadius:14,border:`2px solid ${track===c.id?"#FF8F00":"#eee"}`,background:track===c.id?"#FFF3E0":"white",cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",gap:3,WebkitTapHighlightColor:"transparent",boxShadow:track===c.id?"0 2px 10px rgba(255,143,0,.18)":"none"}}>
@@ -42533,9 +42742,9 @@ function GoalPreviewTaste({ lang, standalone=false }) {
             <span style={{fontSize:9.5,color:"#999",textAlign:"center",lineHeight:1.3,wordBreak:"keep-all"}}>{c.desc}</span>
           </button>
         ))}
-      </div>
+      </div>}
       {track && (
-        <div style={{background:"#FFFBF0",borderRadius:14,padding:"16px",marginTop:14,border:"1px solid #FFE9B3"}}>
+        <div style={{background:"#FFFBF0",borderRadius:14,padding:"16px",marginTop:fixedTrack?0:14,border:"1px solid #FFE9B3"}}>
           {loading ? (
             <div style={{fontSize:12,color:"#aaa",textAlign:"center",padding:"8px 0"}}>{txUI("문제를 불러오는 중...", lang)}</div>
           ) : loadFailed || !curItem ? (
@@ -42587,7 +42796,23 @@ function GoalPreviewTaste({ lang, standalone=false }) {
                   );
                 })}
               </div>
-              {revealed && (
+              {revealed && preSignup && (() => {
+                const lc2 = lang?.code || "ko";
+                const ansText = choices.find(c => c.key === curItem.answer)?.text;
+                const ps = curItem.passage || "";
+                // 해설은 문항 자료(보기·정답)에서 확인되는 경우에만 쓰고, 아니면 정답만 알려 줌
+                const ex = (track === "topik1" && curItem.id === 31 && ps.includes("아침") && ps.includes("여덟 시") && ansText === "시간") ? hcTS("x1", lc2)
+                  : (track === "topik2" && curItem.id === 1 && ps.includes("가다가 친구를 만나서") && ansText === "나눴다") ? hcTS("x2", lc2)
+                  : (track === "kiip" && curItem.qid === "U01-A-1" && ansText === "국가상징") ? hcTS("x3", lc2)
+                  : hcTS("t_ans", lc2, { a: ansText });
+                return (
+                  <div role="status" aria-live="polite" style={{marginTop:12,fontSize:12,color:"#444",background:"white",borderRadius:10,padding:"11px 13px",lineHeight:1.7}}>
+                    <div style={{fontWeight:800,marginBottom:4}}>{selected === curItem.answer ? hcTS("t_right", lc2) : hcTS("t_wrong", lc2)}</div>
+                    <div><span style={{fontWeight:800,color:"#E65100"}}>{hcTS("t_expl", lc2)}</span> {ex}</div>
+                  </div>
+                );
+              })()}
+              {revealed && !preSignup && (
                 <div style={{marginTop:12,fontSize:12,color:"#666",background:"white",borderRadius:10,padding:"11px 13px",lineHeight:1.6}}>
                   🤖 {selected === curItem.answer
                     ? txUI("정답이에요! 이 정도 실전 문제, 앞으로 술술 풀게 될 거예요 🎉", lang)
@@ -43427,7 +43652,17 @@ export default function App() {
   // ✅ V641: 학습 목표(users/{uid}.learningGoal → 없으면 pendingGoalHint는 미리 선택만) 읽기
   const [goalState, setGoalState] = useState({ loaded: false, id: null, confirmed: false, uid: null });
   const [showHelp, setShowHelp] = useState(false);
+  const [showTaste, setShowTaste] = useState(false); // ✅ V642: 가입 전 3분 맛보기(전체지도 → 맛보기 → 가입 화면)
+  const [noProfile, setNoProfile] = useState(false); // ✅ V642: 인증·로그인은 됐는데 users 문서가 없는 계정(문서 읽기에 성공했고 정말 없을 때만 true)
   const [signupBusy, setSignupBusy] = useState(false); // ✅ V641: 가입 처리 중(문서 저장·동의 기록·메일 발송이 끝날 때까지 가입 화면 유지)
+  // ✅ V642: 인증을 마친 계정의 users 문서가 정말 없는지 확인(읽기 실패는 '없음'으로 보지 않음. 가입 처리 중·인증 전에는 보지 않음)
+  useEffect(() => {
+    if (!user || signupBusy || hcIsUnverified(user)) { setNoProfile(false); return; }
+    let alive = true;
+    getDoc(doc(db, "users", user.uid)).then(d => { if (alive) setNoProfile(!d.exists()); }).catch(() => { if (alive) setNoProfile(false); });
+    return () => { alive = false; };
+  }, [user?.uid, signupBusy]);
+
   const [mpFocusTopik, setMpFocusTopik] = useState(false);
   useEffect(() => {
     const uid = user?.uid;
@@ -43679,6 +43914,7 @@ export default function App() {
       langCode={onboardingLang}
       onNext={()=>{
         // ✅ V493: 게이트 제거로 이 값을 더 이상 읽지 않으므로 기록도 제거
+        setShowTaste(!user && !!hcReadSessionGoal()); // ✅ V642: 목표를 골랐고 아직 로그인 전이면 맛보기를 한 번 보여 줌(「건너뛰기」는 전체지도 쪽 버튼 그대로 맛보기 없이 진행)
         setShowFullMap(false);
         setShowOnboarding(false); // ✅ V613: 홈 화면 추가 팝업은 로그인 전에 매번 보이지 않고, 로그인 뒤 한 기기에서 한 번만(아래 effect)
       }}
@@ -43704,7 +43940,16 @@ export default function App() {
     />
   );
 
+  if (showTaste && !user) return <HcPreSignupTaste langCode={onboardingLang} goal={hcReadSessionGoal()} onDone={()=>setShowTaste(false)}/>;
+
   if (!user || signupBusy) return <AuthScreen onLogin={setUser} lang={onboardingLang} onSignupBusy={setSignupBusy}/>;
+
+  // ✅ V642: 문서가 없는 계정은 약관·나이를 다시 받은 뒤에만 문서를 만든다(자동 생성 없음)
+  if (noProfile) return (
+    <MissingProfileModal user={user} lang={onboardingLang}
+      onComplete={(newRole)=>{ setUserRole(newRole); setNoProfile(false); setMeRefresh(n => n + 1); }}
+      onReject={async()=>{ try { await signOut(auth); } catch(e) {} hcClearSessionGoal(); setUser(null); }} />
+  );
 
   // ✅ V148: 기존 가입자 마이그레이션 팝업
   // ✅ V514/V517 학습자 과제 배너 → ✅ V521: 함수로 분리해 C 블록(탭 화면)과 A 블록(레벨 선택 전)에서 함께 사용.
