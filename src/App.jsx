@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "643";
+const APP_VERSION = "644";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -1188,7 +1188,7 @@ function getLang(lang) {
 // txUI(ko, lang): UI 텍스트 단축 헬퍼
 // 사용: txUI("완료!", lang) → 선택 언어 자동 반환
 // ✅ V643: 80시간 안내 문구(첫 안내 슬라이드 1 + 로그인 후 팝업 공용, 15개 언어 초안)
-const HC_V643 = {"s1h":{"ko":"차근차근 함께 배워요","vi":"Cùng học từng bước một","zh":"一步一步一起学","en":"Let's learn step by step, together","ja":"一歩ずつ、いっしょに学びましょう","id":"Belajar bersama selangkah demi selangkah","ru":"Учимся вместе, шаг за шагом","th":"ค่อย ๆ เรียนไปด้วยกัน","mn":"Алхам алхмаар хамтдаа сурцгаая","uz":"Birga, qadamma-qadam o'rganamiz","es":"Aprendamos juntos, paso a paso","fr":"Apprenons ensemble, pas à pas","ne":"बिस्तारै सँगै सिकौं","de":"Gemeinsam Schritt für Schritt lernen","km":"រៀនជាមួយគ្នាបន្តិចម្តងៗ"},"s1proof":{"ko":"80시간 동안 한국어 기초를 배우며 TOPIK 2급을 준비해요.","vi":"Trong 80 giờ, bạn học tiếng Hàn cơ bản và chuẩn bị cho TOPIK cấp 2.","zh":"用80小时学习韩语基础,并准备TOPIK 2级。","en":"Over 80 hours, you learn Korean basics and prepare for TOPIK Level 2.","ja":"80時間で韓国語の基礎を学びながら、TOPIK 2級の準備をします。","id":"Selama 80 jam, Anda mempelajari dasar bahasa Korea dan mempersiapkan TOPIK level 2.","ru":"За 80 часов вы изучаете основы корейского и готовитесь к TOPIK уровня 2.","th":"เรียนพื้นฐานภาษาเกาหลีใน 80 ชั่วโมง พร้อมเตรียมตัวสำหรับ TOPIK ระดับ 2","mn":"80 цагийн турш Солонгос хэлний үндсийг сурч, TOPIK 2-р түвшинд бэлтгэнэ.","uz":"80 soat davomida koreys tilining asoslarini o'rganib, TOPIK 2-darajaga tayyorlanasiz.","es":"Durante 80 horas aprendes lo básico del coreano y te preparas para el TOPIK nivel 2.","fr":"Pendant 80 heures, vous apprenez les bases du coréen et vous préparez au TOPIK niveau 2.","ne":"८० घण्टासम्म कोरियाली भाषाको आधार सिकेर TOPIK तह 2 को तयारी गर्नुहोस्।","de":"In 80 Stunden lernen Sie die Grundlagen des Koreanischen und bereiten sich auf TOPIK Stufe 2 vor.","km":"ក្នុងរយៈពេល ៨០ម៉ោង អ្នករៀនមូលដ្ឋានភាសាកូរ៉េ ហើយរៀបចំសម្រាប់ TOPIK កម្រិត ២។"},"s1sub":{"ko":"하루하루 따라오면 돼요.","vi":"Cứ theo từng ngày là được.","zh":"每天跟着学就可以。","en":"Just follow along day by day.","ja":"毎日ついてくればいいですよ。","id":"Cukup ikuti dari hari ke hari.","ru":"Просто занимайтесь день за днём.","th":"แค่เรียนตามไปทีละวัน","mn":"Өдөр бүр дагаад л явбал болно.","uz":"Kundan-kunga ergashib borsangiz bas.","es":"Solo sigue día a día.","fr":"Il suffit de suivre jour après jour.","ne":"दिनदिनै पछ्याउँदै जानुहोस्।","de":"Folgen Sie einfach Tag für Tag.","km":"គ្រាន់តែតាមរៀនពីមួយថ្ងៃទៅមួយថ្ងៃ។"},"ptitle":{"ko":"80시간 동안 배워요","vi":"Học trong 80 giờ","zh":"用80小时来学习","en":"Learn over 80 hours","ja":"80時間かけて学びます","id":"Belajar selama 80 jam","ru":"Учимся 80 часов","th":"เรียนรู้ตลอด 80 ชั่วโมง","mn":"80 цагийн турш суръя","uz":"80 soat davomida o'rganamiz","es":"Aprende durante 80 horas","fr":"Apprenez pendant 80 heures","ne":"८० घण्टासम्म सिकौं","de":"80 Stunden lang lernen","km":"រៀនក្នុងរយៈពេល ៨០ម៉ោង"},"s6ok":{"ko":"80시간 동안 한국어 기초를 차근차근 배워요","vi":"Học tiếng Hàn cơ bản từng bước trong 80 giờ","zh":"用80小时一步一步学习韩语基础","en":"Learn Korean basics step by step over 80 hours","ja":"80時間かけて韓国語の基礎を少しずつ学びます","id":"Pelajari dasar bahasa Korea selangkah demi selangkah selama 80 jam","ru":"За 80 часов шаг за шагом осваиваем основы корейского","th":"เรียนพื้นฐานภาษาเกาหลีทีละขั้นตลอด 80 ชั่วโมง","mn":"80 цагийн турш Солонгос хэлний үндсийг алхам алхмаар сурна","uz":"80 soat davomida koreys tilining asoslarini qadamma-qadam o'rganamiz","es":"Aprende lo básico del coreano paso a paso durante 80 horas","fr":"Apprenez les bases du coréen pas à pas pendant 80 heures","ne":"८० घण्टासम्म कोरियाली भाषाको आधार बिस्तारै सिकौं","de":"80 Stunden lang Schritt für Schritt die Grundlagen des Koreanischen lernen","km":"រៀនមូលដ្ឋានភាសាកូរ៉េបន្តិចម្តងៗក្នុងរយៈពេល ៨០ម៉ោង"},"s6sub":{"ko":"하루하루 같이 공부해요.","vi":"Mỗi ngày cùng học với nhau.","zh":"每天一起学习。","en":"We'll study together, day by day.","ja":"毎日いっしょに勉強しましょう。","id":"Belajar bersama, hari demi hari.","ru":"Занимаемся вместе, день за днём.","th":"เรียนด้วยกันทุกวัน","mn":"Өдөр бүр хамт хичээллэе.","uz":"Kunma-kun birga o'qiymiz.","es":"Estudiamos juntos, día a día.","fr":"On étudie ensemble, jour après jour.","ne":"दिनदिनै सँगै पढौं।","de":"Wir lernen gemeinsam, Tag für Tag.","km":"រៀនជាមួយគ្នាពីមួយថ្ងៃទៅមួយថ្ងៃ។"},"btn_go":{"ko":"지금 바로 시작하기","vi":"Bắt đầu ngay","zh":"现在就开始","en":"Start now","ja":"今すぐ始める","id":"Mulai sekarang","ru":"Начать сейчас","th":"เริ่มเลยตอนนี้","mn":"Яг одоо эхлэх","uz":"Hoziroq boshlash","es":"Empezar ahora","fr":"Commencer maintenant","ne":"अहिले नै सुरु गर्नुहोस्","de":"Jetzt starten","km":"ចាប់ផ្តើមឥឡូវនេះ"},"btn_later":{"ko":"다음에 볼게요","vi":"Để sau","zh":"下次再看","en":"Maybe later","ja":"あとで見ます","id":"Nanti saja","ru":"Посмотрю позже","th":"ไว้คราวหน้า","mn":"Дараа харна","uz":"Keyinroq ko'raman","es":"Lo veré luego","fr":"Plus tard","ne":"पछि हेर्छु","de":"Später ansehen","km":"មើលពេលក្រោយ"}};
+const HC_V643 = {"s1h":{"ko":"차근차근 함께 배워요","vi":"Cùng học từng bước một","zh":"一步一步一起学","en":"Let's learn step by step, together","ja":"一歩ずつ、いっしょに学びましょう","id":"Belajar bersama selangkah demi selangkah","ru":"Учимся вместе, шаг за шагом","th":"ค่อย ๆ เรียนไปด้วยกัน","mn":"Алхам алхмаар хамтдаа сурцгаая","uz":"Birga, qadamma-qadam o'rganamiz","es":"Aprendamos juntos, paso a paso","fr":"Apprenons ensemble, pas à pas","ne":"बिस्तारै सँगै सिकौं","de":"Gemeinsam Schritt für Schritt lernen","km":"រៀនជាមួយគ្នាបន្តិចម្តងៗ"},"s1proof":{"ko":"80시간 동안 한국어 기초를 배우며 TOPIK 2급을 준비해요.","vi":"Trong 80 giờ, bạn học tiếng Hàn cơ bản và chuẩn bị cho TOPIK cấp 2.","zh":"用80小时学习韩语基础,并准备TOPIK 2级。","en":"Over 80 hours, you learn Korean basics and prepare for TOPIK Level 2.","ja":"80時間で韓国語の基礎を学びながら、TOPIK 2級の準備をします。","id":"Selama 80 jam, Anda mempelajari dasar bahasa Korea dan mempersiapkan TOPIK level 2.","ru":"За 80 часов вы изучаете основы корейского и готовитесь к TOPIK уровня 2.","th":"เรียนพื้นฐานภาษาเกาหลีใน 80 ชั่วโมง พร้อมเตรียมตัวสำหรับ TOPIK ระดับ 2","mn":"80 цагийн турш Солонгос хэлний үндсийг сурч, TOPIK 2-р түвшинд бэлтгэнэ.","uz":"80 soat davomida koreys tilining asoslarini o'rganib, TOPIK 2-darajaga tayyorlanasiz.","es":"Durante 80 horas aprendes lo básico del coreano y te preparas para el TOPIK nivel 2.","fr":"Pendant 80 heures, vous apprenez les bases du coréen et vous préparez au TOPIK niveau 2.","ne":"८० घण्टासम्म कोरियाली भाषाको आधार सिकेर TOPIK तह 2 को तयारी गर्नुहोस्।","de":"In 80 Stunden lernen Sie die Grundlagen des Koreanischen und bereiten sich auf TOPIK Stufe 2 vor.","km":"ក្នុងរយៈពេល ៨០ម៉ោង អ្នករៀនមូលដ្ឋានភាសាកូរ៉េ ហើយរៀបចំសម្រាប់ TOPIK កម្រិត ២។"},"s1sub":{"ko":"하루하루 따라오면 돼요.","vi":"Cứ theo từng ngày là được.","zh":"每天跟着学就可以。","en":"Just follow along day by day.","ja":"毎日ついてくればいいですよ。","id":"Cukup ikuti dari hari ke hari.","ru":"Просто занимайтесь день за днём.","th":"แค่เรียนตามไปทีละวัน","mn":"Өдөр бүр дагаад л явбал болно.","uz":"Kundan-kunga ergashib borsangiz bas.","es":"Solo sigue día a día.","fr":"Il suffit de suivre jour après jour.","ne":"दिनदिनै पछ्याउँदै जानुहोस्।","de":"Folgen Sie einfach Tag für Tag.","km":"គ្រាន់តែតាមរៀនពីមួយថ្ងៃទៅមួយថ្ងៃ។"},"s6ok":{"ko":"80시간 동안 한국어 기초를 차근차근 배워요","vi":"Học tiếng Hàn cơ bản từng bước trong 80 giờ","zh":"用80小时一步一步学习韩语基础","en":"Learn Korean basics step by step over 80 hours","ja":"80時間かけて韓国語の基礎を少しずつ学びます","id":"Pelajari dasar bahasa Korea selangkah demi selangkah selama 80 jam","ru":"За 80 часов шаг за шагом осваиваем основы корейского","th":"เรียนพื้นฐานภาษาเกาหลีทีละขั้นตลอด 80 ชั่วโมง","mn":"80 цагийн турш Солонгос хэлний үндсийг алхам алхмаар сурна","uz":"80 soat davomida koreys tilining asoslarini qadamma-qadam o'rganamiz","es":"Aprende lo básico del coreano paso a paso durante 80 horas","fr":"Apprenez les bases du coréen pas à pas pendant 80 heures","ne":"८० घण्टासम्म कोरियाली भाषाको आधार बिस्तारै सिकौं","de":"80 Stunden lang Schritt für Schritt die Grundlagen des Koreanischen lernen","km":"រៀនមូលដ្ឋានភាសាកូរ៉េបន្តិចម្តងៗក្នុងរយៈពេល ៨០ម៉ោង"},"s6sub":{"ko":"하루하루 같이 공부해요.","vi":"Mỗi ngày cùng học với nhau.","zh":"每天一起学习。","en":"We'll study together, day by day.","ja":"毎日いっしょに勉強しましょう。","id":"Belajar bersama, hari demi hari.","ru":"Занимаемся вместе, день за днём.","th":"เรียนด้วยกันทุกวัน","mn":"Өдөр бүр хамт хичээллэе.","uz":"Kunma-kun birga o'qiymiz.","es":"Estudiamos juntos, día a día.","fr":"On étudie ensemble, jour après jour.","ne":"दिनदिनै सँगै पढौं।","de":"Wir lernen gemeinsam, Tag für Tag.","km":"រៀនជាមួយគ្នាពីមួយថ្ងៃទៅមួយថ្ងៃ។"}};
 
 function txUI(ko, lang) {
   return tx(ko, lang?.code);
@@ -43130,7 +43130,6 @@ export default function App() {
   const [kiipFocus, setKiipFocus] = useState(false); // ✅ V439: KIIP 응시 중 상단 탭바 숨김(집중 모드)
   const [showTopik2Choice, setShowTopik2Choice] = useState(false); // ✅ V263: TOPIK2 보유자 분기 팝업
   const [showCurricPreview, setShowCurricPreview] = useState(false); // ✅ V263: 80시간 커리큘럼 미리보기 (V611: 기본 접힘)
-  const [showPromo, setShowPromo] = useState(false); // ✅ V143: 홍보 모달
   const [showMigration, setShowMigration] = useState(false); // ✅ V148: 기존 가입자 마이그레이션
   const [migrationHasRole, setMigrationHasRole] = useState(true); // ✅ V541: 역할이 이미 있으면 팝업에서 역할 선택 숨김
   const [meDoc, setMeDoc] = useState(null); // ✅ V541: 내 users 문서(동의·나를 소개해요) — null = 아직 모름
@@ -43542,6 +43541,14 @@ export default function App() {
       const standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
       if (standalone) return;
       if (localStorage.getItem("hc_pwa_prompted")) return;
+      // ✅ V644: 접속 횟수 — 새 브라우저 세션에서 로그인 상태로 연 것만 1회로 셈(같은 세션의 새로고침·재로그인은 안 셈). 두 번째 접속부터 1회 안내.
+      let visits = parseInt(localStorage.getItem("hc_visit_count") || "0", 10) || 0;
+      if (!sessionStorage.getItem("hc_visit_counted")) {
+        visits += 1;
+        localStorage.setItem("hc_visit_count", String(visits));
+        sessionStorage.setItem("hc_visit_counted", "1");
+      }
+      if (visits < 2) return;
       localStorage.setItem("hc_pwa_prompted", "1");
       setShowPwaPopup(true);
     } catch(e) {}
@@ -43625,13 +43632,7 @@ export default function App() {
     if(code) setJoinCode(code.toUpperCase());
   },[]);
 
-  // ✅ V143: 로그인 후 방문 횟수 확인 — ✅ V643: 최대 1회(처음 한 번만)
-  useEffect(()=>{
-    if(!user) return;
-    const key = `hc_promo_${user.uid}`;
-    const count = parseInt(localStorage.getItem(key)||"0");
-    if(count < 1){ setShowPromo(true); localStorage.setItem(key, String(count+1)); }
-  },[user]);
+  // ✅ V644: 「80시간」 로그인 후 팝업 삭제(안내는 첫 안내 슬라이드·커리큘럼 화면에 있음)
 
   // ✅ V333: 로그인 후 이어서 학습 팝업 — 저장된 step이 있으면 팝업 표시
   useEffect(()=>{
@@ -44057,47 +44058,9 @@ export default function App() {
   // joinCode가 있고 학습자인 경우 → 앱 위에 팝업 오버레이
 
   // ✅ V541: 나를 소개해요 — 만 14세 이상 학습자가 선생님과 연결된 뒤 처음 한 번(건너뛰기 가능)
-  if (!showPromo && !joinCode && !profileCardDone && profileCardNeeded(meDoc, userRole)) return (
+  if (!joinCode && !profileCardDone && profileCardNeeded(meDoc, userRole)) return (
     <ProfileEditor user={user} me={meDoc} lang={onboardingLang} asCard onClose={()=>setProfileCardDone(true)}/>
   );
-
-  // ✅ V143: 홍보 모달 — ✅ V643: 처음 한 번만, 80시간 안내 문구(학습자 언어 hlc, 초안)
-  if (showPromo) {
-    const pt = (ko) => txUI(ko, { code: hlc });
-    const kk = hlc === "ko" ? "keep-all" : "normal";
-    const items = [
-      pt("발음 8단계") + " · " + pt("시제 6단원"),
-      pt("조사 · 대명사") + " · " + pt("문장구조"),
-      pt("서술어 25단원"),
-    ];
-    return (
-      <div onClick={unlock} style={{minHeight:"100dvh",background:"rgba(0,0,0,0.55)",display:"flex",alignItems:"center",justifyContent:"center",padding:"16px",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",boxSizing:"border-box"}}>
-        <div style={{background:"white",borderRadius:20,width:"100%",maxWidth:360,overflow:"hidden"}}>
-          {/* 헤더 */}
-          <div style={{background:"#9C6FDE",padding:"18px 20px 16px",textAlign:"center"}}>
-            <div style={{fontSize:17,fontWeight:900,color:"white",lineHeight:1.4,wordBreak:kk,overflowWrap:"break-word"}}>🌸 {HC_V643.ptitle[hlc] ?? HC_V643.ptitle.en}</div>
-          </div>
-          {/* 본문 */}
-          <div style={{padding:16}}>
-            <div style={{fontSize:14,fontWeight:800,color:"#333",lineHeight:1.6,marginBottom:12,wordBreak:kk,overflowWrap:"break-word"}}>{HC_V643.s1proof[hlc] ?? HC_V643.s1proof.en}</div>
-            <div style={{background:"#F3EEFF",borderRadius:12,padding:"11px 13px"}}>
-              {items.map((it,i)=>(
-                <div key={i} style={{fontSize:13,color:"#553C9A",lineHeight:1.7,wordBreak:kk,overflowWrap:"break-word"}}>{it}</div>
-              ))}
-            </div>
-          </div>
-          {/* 버튼 */}
-          <button onClick={()=>setShowPromo(false)} style={{width:"100%",padding:14,background:"linear-gradient(135deg,#9C6FDE,#C084FC)",border:"none",color:"white",fontSize:15,fontWeight:900,cursor:"pointer",letterSpacing:0.5,display:"flex",alignItems:"center",justifyContent:"center",gap:6,borderRadius:"0 0 20px 20px"}}>
-            <span>{HC_V643.btn_go[hlc] ?? HC_V643.btn_go.en}</span><span style={{fontSize:18}}>→</span>
-          </button>
-          {/* ✅ V277: 다음에 볼게요 버튼 추가 */}
-          <button onClick={()=>setShowPromo(false)} style={{width:"100%",padding:"10px 0",background:"none",border:"none",color:"#666",fontSize:13,fontWeight:600,cursor:"pointer",marginTop:2,wordBreak:kk,overflowWrap:"break-word"}}>
-            {HC_V643.btn_later[hlc] ?? HC_V643.btn_later.en}
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   // ✅ V423: 쓰기 모의고사 응시 화면 — 전체화면 오버레이 (51~54번 AI 자동채점)
   // ✅ V473: TOPIK2_R1 단일 비교였던 걸 배열로 바꿔 TOPIK2_R2 추가
