@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "642";
+const APP_VERSION = "643";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -674,7 +674,7 @@ const UI_TRANSLATIONS = {
   "초급자용":{ko:"초급자용",vi:"Sơ cấp",en:"Beginner",zh:"初级者用",ja:"初級者用",id:"Untuk Pemula",ru:"Для начинающих",th:"สำหรับผู้เริ่มต้น",mn:"Анхан шатанд",uz:"Boshlang'ichlar uchun",es:"Principiante",fr:"Débutant",ne:"प्रारम्भिकका लागि",de:"Für Anfänger",km:"សម្រាប់អ្នកចាប់ផ្តើមដំបូង"},
   "80시간 동안 이걸 배워요! 🌏":{ko:"80시간 동안 이걸 배워요! 🌏",vi:"Đây là những gì bạn sẽ học trong 80 giờ!",en:"Here's what you'll learn in 80 hours!",zh:"80小时内学习这些! 🌏",ja:"80時間でこれを学びます! 🌏",id:"Ini yang akan Anda pelajari dalam 80 jam! 🌏",ru:"Вот что вы изучите за 80 часов! 🌏",th:"นี่คือสิ่งที่คุณจะเรียนใน 80 ชั่วโมง! 🌏",mn:"80 цагт энийг сурна! 🌏",uz:"80 soatda bularni o'rganasiz! 🌏",es:"¡Esto aprenderás en 80 horas! 🌏",fr:"Voici ce que vous allez apprendre en 80 heures ! 🌏",ne:"80 घण्टामा तपाईंले यो सिक्नुहुनेछ! 🌏",de:"Das lernen Sie in 80 Stunden! 🌏",km:"នេះជាអ្វីដែលអ្នកនឹងរៀនក្នុង ៨០ម៉ោង! 🌏"},
   "합계":{ko:"합계",vi:"Tổng cộng",en:"Total",zh:"合计",ja:"合計",id:"Total",ru:"Итого",th:"รวม",mn:"Нийт",uz:"Jami",es:"Total",fr:"Total",ne:"जम्मा",de:"Gesamt",km:"សរុប"},
-  "당신의 80시간은 새로운 세상을 열어줍니다.":{ko:"당신의 80시간은 새로운 세상을 열어줍니다.",vi:"80 giờ của bạn sẽ mở ra một thế giới mới.",en:"Your 80 hours will open a new world.",zh:"您的80小时将打开一个新世界。",ja:"あなたの80時間が新しい世界を開きます。",id:"80 jam Anda akan membuka dunia baru.",ru:"Ваши 80 часов откроют новый мир.",th:"80 ชั่วโมงของคุณจะเปิดโลกใหม่",mn:"Таны 80 цаг шинэ ертөнцийг нээнэ.",uz:"Sizning 80 soatingiz yangi dunyo ochadi.",es:"Tus 80 horas abrirán un mundo nuevo.",fr:"Vos 80 heures vous ouvriront un nouveau monde.",ne:"तपाईंको 80 घण्टाले नयाँ संसार खोल्नेछ।",de:"Ihre 80 Stunden öffnen Ihnen eine neue Welt.",km:"៨០ម៉ោងរបស់អ្នកនឹងបើកពិភពថ្មីមួយ។"},
+  "80시간 동안 차근차근 함께할게요.":{"ko":"80시간 동안 차근차근 함께할게요.","vi":"Mình sẽ đồng hành cùng bạn từng bước trong 80 giờ.","zh":"80小时里,我们会一步一步陪你一起学。","en":"We'll be with you, step by step, for 80 hours.","ja":"80時間、少しずつ一緒に歩みます。","id":"Kami akan menemani Anda selangkah demi selangkah selama 80 jam.","ru":"Мы будем рядом шаг за шагом все 80 часов.","th":"เราจะอยู่เคียงข้างคุณทีละขั้นตลอด 80 ชั่วโมง","mn":"80 цагийн турш алхам алхмаар хамт байх болно.","uz":"80 soat davomida qadamma-qadam yoningizda bo'lamiz.","es":"Estaremos contigo, paso a paso, durante 80 horas.","fr":"Nous serons à vos côtés, pas à pas, pendant 80 heures.","ne":"८० घण्टासम्म बिस्तारै-बिस्तारै हामी तपाईंसँगै हुनेछौं।","de":"Wir begleiten Sie 80 Stunden lang Schritt für Schritt.","km":"យើងនឹងនៅជាមួយអ្នកបន្តិចម្តងៗក្នុងរយៈពេល ៨០ម៉ោង។"},
   "학습 계획 세우기 →":{ko:"학습 계획 세우기 →",vi:"Tiếp theo! →",en:"Next! →",zh:"制定学习计划 →",ja:"学習計画を立てる →",id:"Buat Rencana Belajar →",ru:"Составить план обучения →",th:"วางแผนการเรียน →",mn:"Суралцах төлөвлөгөө →",uz:"O'quv rejasi tuzish →",es:"¡Siguiente! →",fr:"Suivant ! →",ne:"अर्को! →",de:"Weiter! →",km:"រៀបចំផែនការសិក្សា →"},
   "✅ 80시간 기초 과정 시작하기":{ko:"✅ 80시간 기초 과정 시작하기",vi:"✅ Bắt đầu khóa học cơ bản 80 giờ",en:"✅ Start the 80-hour basic course",zh:"✅ 开始80小时基础课程",ja:"✅ 80時間基礎コースを開始する",id:"✅ Mulai Kursus Dasar 80 Jam",ru:"✅ Начать базовый курс 80 часов",th:"✅ เริ่มหลักสูตรพื้นฐาน 80 ชั่วโมง",mn:"✅ 80 цагийн үндсэн сургалт эхлүүлэх",uz:"✅ 80 soatlik asosiy kursni boshlash",es:"✅ Empezar el curso básico de 80 horas",fr:"✅ Commencer le cours de base de 80 heures",ne:"✅ 80-घण्टा आधारभूत पाठ्यक्रम सुरु गर्नुहोस्",de:"✅ 80-Stunden-Grundkurs starten",km:"✅ ចាប់ផ្តើមវគ្គមូលដ្ឋាន ៨០ម៉ោង"},
   "💬 그래도 프리토킹 할게요":{ko:"💬 그래도 프리토킹 할게요",vi:"💬 Vẫn muốn thực hành nói tự do",en:"💬 I still want free talking",zh:"💬 我还是要自由交谈",ja:"💬 それでもフリートーキングします",id:"💬 Saya tetap mau bicara bebas",ru:"💬 Всё равно хочу свободную речь",th:"💬 ฉันยังต้องการพูดคุยอย่างอิสระ",mn:"💬 Чөлөөт яриа хийхийг хүсэж байна",uz:"💬 Baribir erkin gaplashaman",es:"💬 Aun así quiero hablar libremente",fr:"💬 Je veux quand même faire de la conversation libre",ne:"💬 म फेरि पनि स्वतन्त्र कुराकानी गर्छु",de:"💬 Ich möchte trotzdem frei sprechen",km:"💬 ខ្ញុំនៅតែចង់និយាយដោយសេរី"},
@@ -1187,6 +1187,9 @@ function getLang(lang) {
 
 // txUI(ko, lang): UI 텍스트 단축 헬퍼
 // 사용: txUI("완료!", lang) → 선택 언어 자동 반환
+// ✅ V643: 80시간 안내 문구(첫 안내 슬라이드 1 + 로그인 후 팝업 공용, 15개 언어 초안)
+const HC_V643 = {"s1h":{"ko":"차근차근 함께 배워요","vi":"Cùng học từng bước một","zh":"一步一步一起学","en":"Let's learn step by step, together","ja":"一歩ずつ、いっしょに学びましょう","id":"Belajar bersama selangkah demi selangkah","ru":"Учимся вместе, шаг за шагом","th":"ค่อย ๆ เรียนไปด้วยกัน","mn":"Алхам алхмаар хамтдаа сурцгаая","uz":"Birga, qadamma-qadam o'rganamiz","es":"Aprendamos juntos, paso a paso","fr":"Apprenons ensemble, pas à pas","ne":"बिस्तारै सँगै सिकौं","de":"Gemeinsam Schritt für Schritt lernen","km":"រៀនជាមួយគ្នាបន្តិចម្តងៗ"},"s1proof":{"ko":"80시간 동안 한국어 기초를 배우며 TOPIK 2급을 준비해요.","vi":"Trong 80 giờ, bạn học tiếng Hàn cơ bản và chuẩn bị cho TOPIK cấp 2.","zh":"用80小时学习韩语基础,并准备TOPIK 2级。","en":"Over 80 hours, you learn Korean basics and prepare for TOPIK Level 2.","ja":"80時間で韓国語の基礎を学びながら、TOPIK 2級の準備をします。","id":"Selama 80 jam, Anda mempelajari dasar bahasa Korea dan mempersiapkan TOPIK level 2.","ru":"За 80 часов вы изучаете основы корейского и готовитесь к TOPIK уровня 2.","th":"เรียนพื้นฐานภาษาเกาหลีใน 80 ชั่วโมง พร้อมเตรียมตัวสำหรับ TOPIK ระดับ 2","mn":"80 цагийн турш Солонгос хэлний үндсийг сурч, TOPIK 2-р түвшинд бэлтгэнэ.","uz":"80 soat davomida koreys tilining asoslarini o'rganib, TOPIK 2-darajaga tayyorlanasiz.","es":"Durante 80 horas aprendes lo básico del coreano y te preparas para el TOPIK nivel 2.","fr":"Pendant 80 heures, vous apprenez les bases du coréen et vous préparez au TOPIK niveau 2.","ne":"८० घण्टासम्म कोरियाली भाषाको आधार सिकेर TOPIK तह 2 को तयारी गर्नुहोस्।","de":"In 80 Stunden lernen Sie die Grundlagen des Koreanischen und bereiten sich auf TOPIK Stufe 2 vor.","km":"ក្នុងរយៈពេល ៨០ម៉ោង អ្នករៀនមូលដ្ឋានភាសាកូរ៉េ ហើយរៀបចំសម្រាប់ TOPIK កម្រិត ២។"},"s1sub":{"ko":"하루하루 따라오면 돼요.","vi":"Cứ theo từng ngày là được.","zh":"每天跟着学就可以。","en":"Just follow along day by day.","ja":"毎日ついてくればいいですよ。","id":"Cukup ikuti dari hari ke hari.","ru":"Просто занимайтесь день за днём.","th":"แค่เรียนตามไปทีละวัน","mn":"Өдөр бүр дагаад л явбал болно.","uz":"Kundan-kunga ergashib borsangiz bas.","es":"Solo sigue día a día.","fr":"Il suffit de suivre jour après jour.","ne":"दिनदिनै पछ्याउँदै जानुहोस्।","de":"Folgen Sie einfach Tag für Tag.","km":"គ្រាន់តែតាមរៀនពីមួយថ្ងៃទៅមួយថ្ងៃ។"},"ptitle":{"ko":"80시간 동안 배워요","vi":"Học trong 80 giờ","zh":"用80小时来学习","en":"Learn over 80 hours","ja":"80時間かけて学びます","id":"Belajar selama 80 jam","ru":"Учимся 80 часов","th":"เรียนรู้ตลอด 80 ชั่วโมง","mn":"80 цагийн турш суръя","uz":"80 soat davomida o'rganamiz","es":"Aprende durante 80 horas","fr":"Apprenez pendant 80 heures","ne":"८० घण्टासम्म सिकौं","de":"80 Stunden lang lernen","km":"រៀនក្នុងរយៈពេល ៨០ម៉ោង"},"s6ok":{"ko":"80시간 동안 한국어 기초를 차근차근 배워요","vi":"Học tiếng Hàn cơ bản từng bước trong 80 giờ","zh":"用80小时一步一步学习韩语基础","en":"Learn Korean basics step by step over 80 hours","ja":"80時間かけて韓国語の基礎を少しずつ学びます","id":"Pelajari dasar bahasa Korea selangkah demi selangkah selama 80 jam","ru":"За 80 часов шаг за шагом осваиваем основы корейского","th":"เรียนพื้นฐานภาษาเกาหลีทีละขั้นตลอด 80 ชั่วโมง","mn":"80 цагийн турш Солонгос хэлний үндсийг алхам алхмаар сурна","uz":"80 soat davomida koreys tilining asoslarini qadamma-qadam o'rganamiz","es":"Aprende lo básico del coreano paso a paso durante 80 horas","fr":"Apprenez les bases du coréen pas à pas pendant 80 heures","ne":"८० घण्टासम्म कोरियाली भाषाको आधार बिस्तारै सिकौं","de":"80 Stunden lang Schritt für Schritt die Grundlagen des Koreanischen lernen","km":"រៀនមូលដ្ឋានភាសាកូរ៉េបន្តិចម្តងៗក្នុងរយៈពេល ៨០ម៉ោង"},"s6sub":{"ko":"하루하루 같이 공부해요.","vi":"Mỗi ngày cùng học với nhau.","zh":"每天一起学习。","en":"We'll study together, day by day.","ja":"毎日いっしょに勉強しましょう。","id":"Belajar bersama, hari demi hari.","ru":"Занимаемся вместе, день за днём.","th":"เรียนด้วยกันทุกวัน","mn":"Өдөр бүр хамт хичээллэе.","uz":"Kunma-kun birga o'qiymiz.","es":"Estudiamos juntos, día a día.","fr":"On étudie ensemble, jour après jour.","ne":"दिनदिनै सँगै पढौं।","de":"Wir lernen gemeinsam, Tag für Tag.","km":"រៀនជាមួយគ្នាពីមួយថ្ងៃទៅមួយថ្ងៃ។"},"btn_go":{"ko":"지금 바로 시작하기","vi":"Bắt đầu ngay","zh":"现在就开始","en":"Start now","ja":"今すぐ始める","id":"Mulai sekarang","ru":"Начать сейчас","th":"เริ่มเลยตอนนี้","mn":"Яг одоо эхлэх","uz":"Hoziroq boshlash","es":"Empezar ahora","fr":"Commencer maintenant","ne":"अहिले नै सुरु गर्नुहोस्","de":"Jetzt starten","km":"ចាប់ផ្តើមឥឡូវនេះ"},"btn_later":{"ko":"다음에 볼게요","vi":"Để sau","zh":"下次再看","en":"Maybe later","ja":"あとで見ます","id":"Nanti saja","ru":"Посмотрю позже","th":"ไว้คราวหน้า","mn":"Дараа харна","uz":"Keyinroq ko'raman","es":"Lo veré luego","fr":"Plus tard","ne":"पछि हेर्छु","de":"Später ansehen","km":"មើលពេលក្រោយ"}};
+
 function txUI(ko, lang) {
   return tx(ko, lang?.code);
 }
@@ -1447,10 +1450,10 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
     start:  { ko:"시작하기 →", vi:"Bắt đầu →", en:"Start →", zh:"开始 →", ja:"始める →", id:"Mulai →", ru:"Начать →", th:"เริ่ม →", mn:"Эхлэх →", uz:"Boshlash →",es:"Empezar →" ,fr:"Commencer →",ne:"सुरु गर्नुहोस् →",de:"Starten →",km:"ចាប់ផ្តើម →"},
     next:   { ko:"다음 →", vi:"Tiếp theo →", en:"Next →", zh:"下一个 →", ja:"次へ →", id:"Berikutnya →", ru:"Далее →", th:"ถัดไป →", mn:"Дараа →", uz:"Keyingi →",es:"Siguiente →" ,fr:"Suivant →",ne:"अर्को →",de:"Weiter →",km:"បន្ទាប់ →"},
     // 슬라이드 1: 신뢰
-    s1h:    { ko:"200시간? 한글 친구는", vi:"200 giờ? Hangeul Chingu chỉ", en:"200 hours? Hangeul Chingu does it in", zh:"200小时? Hangeul Chingu 只需", ja:"200時間? Hangeul Chinguは", id:"200 jam? Hangeul Chingu hanya", ru:"200 часов? Hangeul Chingu за", th:"200 ชั่วโมง? Hangeul Chingu แค่", mn:"200 цаг уу? Hangeul Chingu зөвхөн", uz:"200 soat? Hangeul Chingu faqat",es:"¿200 horas? Hangeul Chingu lo logra en" ,fr:"200 heures ? Hangeul Chingu le fait en",ne:"200 घण्टा? ह्यांगुल छिङ्गुले यति समयमा गर्छ",de:"200 Stunden? Hangeul Chingu schafft es in",km:"២០០ម៉ោង? Hangeul Chingu ធ្វើវាក្នុងរយៈពេល"},
+    s1h:    HC_V643.s1h,
     s1big:  { ko:"80시간", vi:"80 giờ", en:"80 hours", zh:"80小时", ja:"80時間", id:"80 jam", ru:"80 часов", th:"80 ชั่วโมง", mn:"80 цаг", uz:"80 soat",es:"80 horas" ,fr:"80 heures",ne:"80 घण्टा",de:"80 Stunden",km:"៨០ម៉ោង"},
-    s1proof:{ ko:"성실한 80시간 = TOPIK 2급 합격", vi:"80 giờ chăm chỉ = Đậu TOPIK cấp 2", en:"80 honest hours = TOPIK Level 2 pass", zh:"认真80小时 = 通过TOPIK 2级", ja:"80時間の努力 = TOPIK 2級合格", id:"80 jam serius = Lulus TOPIK level 2", ru:"80 честных часов = сдать TOPIK уровня 2", th:"80 ชั่วโมงจริงจัง = ผ่าน TOPIK ระดับ 2", mn:"Шударга 80 цаг = TOPIK 2-р түвшин тэнцэх", uz:"80 soat halol = TOPIK 2-darajani topshirish",es:"80 horas de verdad = aprobar el TOPIK nivel 2" ,fr:"80 heures sincères = réussite du TOPIK niveau 2",ne:"80 इमानदार घण्टा = TOPIK तह 2 उत्तीर्ण",de:"80 ehrliche Stunden = TOPIK Stufe 2 bestanden",km:"៨០ម៉ោងស្មោះត្រង់ = ជាប់ TOPIK កម្រិត ២"},
-    s1sub:  { ko:"완주하면 됩니다. 그게 전부예요.", vi:"Chỉ cần hoàn thành. Đó là tất cả.", en:"Just finish it. That's all it takes.", zh:"坚持完成就好。就这么简单。", ja:"やり遂げるだけでいい。それだけです。", id:"Selesaikan saja. Itu saja yang dibutuhkan.", ru:"Просто завершите. Это всё что нужно.", th:"แค่ทำให้เสร็จ นั่นคือทั้งหมด", mn:"Дуусгаж чадвал болно. Тэр л хангалттай.", uz:"Shunchaki tugating. Hammasi shu.",es:"Solo termínalo. Es todo lo que necesitas." ,fr:"Il suffit d'aller jusqu'au bout. C'est tout ce qu'il faut.",ne:"पूरा गर्नुहोस्। त्यति नै चाहिन्छ।",de:"Einfach durchziehen. Mehr braucht es nicht.",km:"គ្រាន់តែបញ្ចប់វា។ នោះហើយជាអ្វីដែលត្រូវការ។"},
+    s1proof: HC_V643.s1proof,
+    s1sub:  HC_V643.s1sub,
     // 슬라이드 2: 공감
     s2h:    { ko:"말하기·글쓰기, 아직 어렵나요?", vi:"Nói & Viết vẫn còn khó?", en:"Speaking & writing still feel hard?", zh:"说话·写作，还是觉得难吗？", ja:"韓国語を話す・書くのがまだ難しいですか？", id:"Berbicara & menulis masih terasa sulit?", ru:"Говорить и писать всё ещё трудно?", th:"พูดและเขียน ยังรู้สึกยากอยู่ไหม?", mn:"Ярих, бичихэд хэвээр хэцүү үү?", uz:"Gapirish va yozish hali qiyin bo'lyaptimi?",es:"¿Hablar y escribir aún te cuestan?" ,fr:"Parler et écrire, c'est encore difficile ?",ne:"बोल्न र लेख्न अझै गाह्रो लाग्छ?",de:"Sprechen & Schreiben noch schwer?",km:"ការនិយាយ និងសរសេរនៅតែពិបាកមែនទេ?"},
     s2sub:  { ko:"혼자 공부해도 막히는 그 순간,\n한글 친구가 함께합니다", vi:"Khi bạn tự học mà bị bế tắc,\nHangeul Chingu ở bên bạn", en:"When you get stuck studying alone,\nHangeul Chingu is right there", zh:"一个人学习卡住的那一刻，\n韩语朋友陪伴着你", ja:"一人で勉強していても行き詰まったとき、\nHangeul Chinguがそばにいます", id:"Saat belajar sendiri dan buntu,\nHangeul Chingu ada bersamamu", ru:"Когда застреваешь при самостоятельной учёбе,\nHangeul Chingu рядом", th:"เมื่อติดขัดตอนเรียนคนเดียว\nHangeul Chingu อยู่เคียงข้าง", mn:"Ганцаараа суралцаж гацсан тэр мөчид\nHangeul Chingu хамт байна", uz:"Yolg'iz o'qib qolib ketganingizda,\nHangeul Chingu yoningizda",es:"Cuando te quedas atascado estudiando solo,\nHangeul Chingu está ahí contigo" ,fr:"Quand vous êtes bloqué en étudiant seul,\nHangeul Chingu est là pour vous",ne:"एक्लै अध्ययन गर्दा अल्झिँदा,\nह्यांगुल छिङ्गु तपाईंसँगै छ",de:"Wenn du beim Alleinlernen nicht weiterkommst,\nist Hangeul Chingu für dich da",km:"នៅពេលអ្នករៀនម្នាក់ឯង ហើយជាប់គាំង\nHangeul Chingu នៅទីនោះជាមួយអ្នក"},
@@ -1469,10 +1472,10 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
     st3n: {"ko": "250만", "en": "2.5M", "vi": "2,5 triệu", "zh": "250万", "ja": "250万", "es": "2,5 millones", "fr": "2,5 millions", "de": "2,5 Mio.", "ne": "२५ लाख", "km": "២.៥លាន"},
     st3l: {"ko": "국내 외국인", "en": "foreigners in Korea", "vi": "người nước ngoài ở Hàn", "zh": "在韩外国人", "ja": "国内の外国人", "es": "extranjeros en Corea", "fr": "étrangers en Corée", "de": "Ausländer in Korea", "ne": "कोरियामा विदेशीहरू", "km": "ជនបរទេសនៅកូរ៉េ"},
     s5badge: {"ko": "한글 친구에만 있어요", "en": "ONLY AT HANGEUL CHINGU", "vi": "CHỈ CÓ Ở HANGEUL CHINGU", "zh": "仅在 HANGEUL CHINGU", "ja": "HANGEUL CHINGUだけ", "es": "SOLO EN HANGEUL CHINGU", "fr": "UNIQUEMENT SUR HANGEUL CHINGU", "de": "NUR BEI HANGEUL CHINGU", "ne": "केवल HANGEUL CHINGU मा", "km": "មានតែនៅ HANGEUL CHINGU"},
-    s6ok: {"ko": "성실한 80시간이면 충분합니다", "en": "Honest 80 hours is enough", "vi": "80 giờ chăm chỉ là đủ", "zh": "认真学80小时就足够", "ja": "誠実な80時間で十分です", "es": "80 horas constantes son suficientes", "fr": "80 heures sérieuses suffisent", "de": "80 ehrliche Stunden reichen aus", "ne": "इमानदार ८० घण्टा पर्याप्त छ", "km": "ស្មោះត្រង់ ៨០ម៉ោងគឺគ្រប់គ្រាន់"},
+    s6ok: HC_V643.s6ok,
     // 슬라이드 6: 행동
     s6h:    { ko:"지금 바로 시작하세요!", vi:"Bắt đầu ngay bây giờ!", en:"Start right now!", zh:"现在就开始吧！", ja:"今すぐ始めよう！", id:"Mulai sekarang juga!", ru:"Начните прямо сейчас!", th:"เริ่มเลยตอนนี้!", mn:"Яг одоо эхлэх!", uz:"Hoziroq boshlang!",es:"¡Empieza ahora mismo!" ,fr:"Commencez dès maintenant !",ne:"अहिले नै सुरु गर्नुहोस्!",de:"Jetzt sofort starten!",km:"ចាប់ផ្តើមឥឡូវនេះ!"},
-    s6sub:  { ko:"80시간 후, 새로운 한국어 세상이 열립니다", vi:"Sau 80 giờ, một thế giới tiếng Hàn mới mở ra", en:"After 80 hours, a new Korean world opens up", zh:"80小时后，韩语新世界为您打开", ja:"80時間後、新しい韓国語の世界が開きます", id:"Setelah 80 jam, dunia bahasa Korea baru terbuka", ru:"После 80 часов откроется новый мир корейского", th:"หลัง 80 ชั่วโมง โลกใหม่ของภาษาเกาหลีเปิดขึ้น", mn:"80 цагийн дараа Солонгос хэлний шинэ ертөнц нээгдэнэ", uz:"80 soatdan so'ng koreys tilining yangi dunyosi ochiladi",es:"Tras 80 horas, se abre un nuevo mundo del coreano" ,fr:"Après 80 heures, un nouveau monde coréen s'ouvre à vous",ne:"80 घण्टापछि, नयाँ कोरियाली संसार खुल्छ",de:"Nach 80 Stunden öffnet sich eine neue koreanische Welt",km:"បន្ទាប់ពី ៨០ម៉ោង ពិភពកូរ៉េថ្មីមួយនឹងបើកចំហ"},
+    s6sub:  HC_V643.s6sub,
   };
 
   // ✅ V621: 슬라이드 탭 이름 — 한국어 이름은 괄호로 병기해 앱 안에서 같은 단어를 알아보게 함
@@ -1488,7 +1491,7 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
     // ─── 슬라이드 1: 신뢰 ───
     () => (
       <div style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",flex:1,padding:"0 24px",textAlign:"center"}}>
-        <div style={{fontSize:20,color:"#888",fontWeight:600,marginBottom:6,lineHeight:1.4}}>{tx("s1h")}</div>
+        <div style={{fontSize:20,color:"#888",fontWeight:600,marginBottom:6,lineHeight:1.4,wordBreak:L==="ko"?"keep-all":"normal",overflowWrap:"break-word"}}>{tx("s1h")}</div>
         <div style={{fontSize:84,fontWeight:900,background:`linear-gradient(135deg,${C.pink},${C.orange})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",lineHeight:1,marginBottom:14,letterSpacing:-2}}>{tx("s1big")}</div>
         {/* 사회적 증거 숫자 */}
         <div style={{display:"flex",gap:12,marginBottom:20,justifyContent:"center"}}>
@@ -1502,8 +1505,8 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
         </div>
         {/* 조건부 확신 메시지 */}
         <div style={{background:`linear-gradient(135deg,${C.pink}15,${C.orange}10)`,border:`1.5px solid ${C.pink}33`,borderRadius:16,padding:"14px 20px",marginBottom:8}}>
-          <div style={{fontSize:15,fontWeight:900,color:"#333",marginBottom:4}}>{tx("s1proof")}</div>
-          <div style={{fontSize:13,color:"#888"}}>{tx("s1sub")}</div>
+          <div style={{fontSize:15,fontWeight:900,color:"#333",marginBottom:4,lineHeight:1.5,wordBreak:L==="ko"?"keep-all":"normal",overflowWrap:"break-word"}}>{tx("s1proof")}</div>
+          <div style={{fontSize:13,color:"#888",lineHeight:1.5,wordBreak:L==="ko"?"keep-all":"normal",overflowWrap:"break-word"}}>{tx("s1sub")}</div>
         </div>
       </div>
     ),
@@ -22617,7 +22620,7 @@ ${vocabList}
         <div style={{width:"100%",maxWidth:360,background:"white",borderRadius:16,padding:"14px 18px",marginBottom:22,textAlign:"center",boxShadow:"0 2px 12px rgba(156,111,222,.10)"}}>
           <div style={{fontSize:12,color:"#9C6FDE",fontWeight:800,marginBottom:4}}>{txUI("💜 한글 친구의 약속", lang)}</div>
           <div style={{fontSize:12,color:"#666",lineHeight:1.6}}>
-            {txUI("당신의 80시간은 새로운 세상을 열어줍니다.", lang)}
+            {txUI("80시간 동안 차근차근 함께할게요.", lang)}
           </div>
         </div>
 
@@ -43622,12 +43625,12 @@ export default function App() {
     if(code) setJoinCode(code.toUpperCase());
   },[]);
 
-  // ✅ V143: 로그인 후 방문 횟수 확인 (최대 3회)
+  // ✅ V143: 로그인 후 방문 횟수 확인 — ✅ V643: 최대 1회(처음 한 번만)
   useEffect(()=>{
     if(!user) return;
     const key = `hc_promo_${user.uid}`;
     const count = parseInt(localStorage.getItem(key)||"0");
-    if(count < 3){ setShowPromo(true); localStorage.setItem(key, String(count+1)); }
+    if(count < 1){ setShowPromo(true); localStorage.setItem(key, String(count+1)); }
   },[user]);
 
   // ✅ V333: 로그인 후 이어서 학습 팝업 — 저장된 step이 있으면 팝업 표시
@@ -44058,74 +44061,38 @@ export default function App() {
     <ProfileEditor user={user} me={meDoc} lang={onboardingLang} asCard onClose={()=>setProfileCardDone(true)}/>
   );
 
-  // ✅ V143: 홍보 모달 (최초 3회 로그인 시 표시)
+  // ✅ V143: 홍보 모달 — ✅ V643: 처음 한 번만, 80시간 안내 문구(학습자 언어 hlc, 초안)
   if (showPromo) {
-    const count = parseInt(localStorage.getItem(`hc_promo_${user.uid}`)||"1");
-    const visitLabel = count===1?"첫 번째":count===2?"두 번째":"세 번째";
-    const btnLabel = `${visitLabel} 방문 환영해요! ${count===1?"🚀":count===2?"😊":"🌸"}`;
-    const badgeLabel = `${visitLabel} 방문이에요! ${count===1?"👋":count===2?"😊":"🎉"}`;
+    const pt = (ko) => txUI(ko, { code: hlc });
+    const kk = hlc === "ko" ? "keep-all" : "normal";
+    const items = [
+      pt("발음 8단계") + " · " + pt("시제 6단원"),
+      pt("조사 · 대명사") + " · " + pt("문장구조"),
+      pt("서술어 25단원"),
+    ];
     return (
       <div onClick={unlock} style={{minHeight:"100dvh",background:"rgba(0,0,0,0.55)",display:"flex",alignItems:"center",justifyContent:"center",padding:"16px",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",boxSizing:"border-box"}}>
         <div style={{background:"white",borderRadius:20,width:"100%",maxWidth:360,overflow:"hidden"}}>
           {/* 헤더 */}
-          <div style={{background:"#9C6FDE",padding:"18px 20px 14px",textAlign:"center"}}>
-            <div style={{display:"inline-block",background:"rgba(255,255,255,0.25)",borderRadius:20,padding:"3px 14px",fontSize:11,color:"white",fontWeight:700,marginBottom:8}}>{badgeLabel}</div>
-            <div style={{fontSize:17,fontWeight:900,color:"white",marginBottom:3}}>🌸 한글 친구가 특별한 이유</div>
-            <div style={{fontSize:11,color:"rgba(255,255,255,0.85)",marginBottom:10}}>딱 세 번만 보여드려요 — 꼭 기억해 주세요!</div>
-            <div style={{display:"flex",gap:6,justifyContent:"center"}}>
-              {[1,2,3].map(i=>(
-                <div key={i} style={{width:8,height:8,borderRadius:"50%",background:i<=count?"white":"rgba(255,255,255,0.3)"}}/>
-              ))}
-            </div>
+          <div style={{background:"#9C6FDE",padding:"18px 20px 16px",textAlign:"center"}}>
+            <div style={{fontSize:17,fontWeight:900,color:"white",lineHeight:1.4,wordBreak:kk,overflowWrap:"break-word"}}>🌸 {HC_V643.ptitle[hlc] ?? HC_V643.ptitle.en}</div>
           </div>
           {/* 본문 */}
           <div style={{padding:16}}>
-            <div style={{background:"#F3EEFF",borderRadius:"0 12px 12px 0",borderLeft:"3px solid #9C6FDE",padding:"11px 13px",marginBottom:13}}>
-              <div style={{fontSize:11,fontWeight:800,color:"#6B46C1",marginBottom:2}}>💡 핵심 차이</div>
-              <div style={{fontSize:11,color:"#553C9A",lineHeight:1.55}}>다른 기관 <strong>200~400시간</strong>이 필요한 초급 완성을<br/>한글 친구는 <strong>80시간</strong>에 약속합니다!</div>
-            </div>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:10.5,tableLayout:"fixed",marginBottom:13}}>
-              <thead>
-                <tr style={{background:"#F8F4FF"}}>
-                  {["기관","초급 시간","말하기 훈련","장소 무관","비용"].map((h,i)=>(
-                    <th key={i} style={{padding:"7px 5px",color:"#6B46C1",fontWeight:700,borderBottom:"2px solid #9C6FDE",textAlign:i===0?"left":"center",fontSize:10}}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ["A 기관","400h","△","✕","고비용","#f59e0b","#ef4444","#ef4444","#666"],
-                  ["B 기관","215h","△","✕","제한적","#f59e0b","#ef4444","#ef4444","#666"],
-                  ["C 기관","45~104h","✕","✕","제한적","#ef4444","#ef4444","#ef4444","#666"],
-                ].map(([name,h,sp,loc,cost,sc,lc,cc,tc])=>(
-                  <tr key={name} style={{borderBottom:"0.5px solid #f0f0f0"}}>
-                    <td style={{padding:"6px 5px",fontWeight:600,color:"#444",fontSize:10}}>{name}</td>
-                    <td style={{padding:"6px 5px",textAlign:"center",color:"#555"}}>{h}</td>
-                    <td style={{padding:"6px 5px",textAlign:"center",color:sc,fontWeight:700}}>{sp}</td>
-                    <td style={{padding:"6px 5px",textAlign:"center",color:lc,fontWeight:700}}>{loc}</td>
-                    <td style={{padding:"6px 5px",textAlign:"center",color:tc,fontSize:9}}>{cost}</td>
-                  </tr>
-                ))}
-                <tr style={{background:"#F8F4FF"}}>
-                  <td style={{padding:"6px 5px",fontWeight:800,color:"#9C6FDE",fontSize:10}}>🌸 한글 친구</td>
-                  <td style={{padding:"6px 5px",textAlign:"center",color:"#9C6FDE",fontWeight:800}}>80h</td>
-                  <td style={{padding:"6px 5px",textAlign:"center",color:"#00C896",fontWeight:900,fontSize:14}}>✓</td>
-                  <td style={{padding:"6px 5px",textAlign:"center",color:"#00C896",fontWeight:900,fontSize:14}}>✓</td>
-                  <td style={{padding:"6px 5px",textAlign:"center",color:"#888",fontSize:9}}>??</td>
-                </tr>
-              </tbody>
-            </table>
-            <div style={{background:"#E8FAF8",borderRadius:10,padding:"10px 12px",fontSize:11,color:"#085041",lineHeight:1.55}}>
-              🎯 <strong>"설계는 우리가 했습니다.<br/>이대로만 따라오면 됩니다."</strong>
+            <div style={{fontSize:14,fontWeight:800,color:"#333",lineHeight:1.6,marginBottom:12,wordBreak:kk,overflowWrap:"break-word"}}>{HC_V643.s1proof[hlc] ?? HC_V643.s1proof.en}</div>
+            <div style={{background:"#F3EEFF",borderRadius:12,padding:"11px 13px"}}>
+              {items.map((it,i)=>(
+                <div key={i} style={{fontSize:13,color:"#553C9A",lineHeight:1.7,wordBreak:kk,overflowWrap:"break-word"}}>{it}</div>
+              ))}
             </div>
           </div>
           {/* 버튼 */}
           <button onClick={()=>setShowPromo(false)} style={{width:"100%",padding:14,background:"linear-gradient(135deg,#9C6FDE,#C084FC)",border:"none",color:"white",fontSize:15,fontWeight:900,cursor:"pointer",letterSpacing:0.5,display:"flex",alignItems:"center",justifyContent:"center",gap:6,borderRadius:"0 0 20px 20px"}}>
-            <span>지금 바로 시작하기</span><span style={{fontSize:18}}>→</span>
+            <span>{HC_V643.btn_go[hlc] ?? HC_V643.btn_go.en}</span><span style={{fontSize:18}}>→</span>
           </button>
           {/* ✅ V277: 다음에 볼게요 버튼 추가 */}
-          <button onClick={()=>setShowPromo(false)} style={{width:"100%",padding:"10px 0",background:"none",border:"none",color:"#bbb",fontSize:13,fontWeight:600,cursor:"pointer",marginTop:2}}>
-            다음에 볼게요
+          <button onClick={()=>setShowPromo(false)} style={{width:"100%",padding:"10px 0",background:"none",border:"none",color:"#666",fontSize:13,fontWeight:600,cursor:"pointer",marginTop:2,wordBreak:kk,overflowWrap:"break-word"}}>
+            {HC_V643.btn_later[hlc] ?? HC_V643.btn_later.en}
           </button>
         </div>
       </div>
