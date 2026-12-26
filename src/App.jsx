@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "645";
+const APP_VERSION = "646";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -43572,7 +43572,10 @@ export default function App() {
         // ✅ V453: 함수형 업데이트로 레이스 컨디션 방지 — 이 비동기 응답이 늦게
         // 도착했을 때, 그 사이 사용자가 이미 직접 다른 레벨을 골랐다면(level이
         // null이 아니라면) 그 선택을 덮어쓰지 않고 그대로 둠.
-        if(d.data().savedLevel) setLevel(prev => prev === null ? d.data().savedLevel : prev);
+        // ✅ V646: 초급(beg)으로 저장돼 있어도 말하기 목표(daily·work·life·family)면 복원하지 않고 홈을 보여 줌(말하기 목표의 「시작」이 남긴 값이라서). 저장값은 지우지 않음.
+        { const sl = d.data().savedLevel, lg = d.data().learningGoal;
+          const skipRestore = sl === "beg" && ["daily","work","life","family"].includes(lg);
+          if(sl && !skipRestore) setLevel(prev => prev === null ? sl : prev); }
         // ✅ V549: 80시간 완주·후반 누적 진도를 Firestore ↔ localStorage 병합(큰 쪽 채택, 로컬이 앞서면 재전송)
         reconcileCurriculum80(user.uid, d.data());
         // ✅ V410: 회원번호 로드
