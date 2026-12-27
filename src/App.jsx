@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "650";
+const APP_VERSION = "652";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -35508,12 +35508,26 @@ ${SIMILAR_GRAMMAR_RULE}
 6. [✅어원 코칭 📖] 학습자가 쓴 한자어가 있으면 관련 단어 1개 자연스럽게 소개. 없으면 생략.`;
 }
 
+// ✅ V651: 파일·사진 평가 — 글자 표기·분명한 띄어쓰기는 「힌트 먼저, 고친 문장은 접기」
+const WRITE_HINT_RULE = `
+[힌트 먼저 — 글자 표기·띄어쓰기]
+아래 오류에는 이 규칙이 위의 [수정 예시] '직접 고쳐서 보여줌'과 '대안 표현' 지시보다 우선한다.
+글자 표기 오류와 규칙이 분명한 띄어쓰기 오류(조사를 앞말에서 띄어 쓴 것, '할 수 있다'·'먹을 것'의 '수'·'것' 같은 의존 명사를 붙여 쓴 것)는 고친 모양을 바로 보여 주지 않는다. [수정 예시] 자리에 아래 형식으로 한 줄에 하나씩, 최대 3줄만 쓴다.
+힌트▶ 학습자가 쓴 문장 그대로 ‖ 힌트 한 문장 ‖ 고친 문장
+- 힌트는 쉬운 말로 쓰고, 고친 글자나 정답 모양을 넣지 않는다. 문법 용어를 쓰지 않는다.
+- 사진에서 글자가 분명하지 않거나, 둘 다 허용되는 띄어쓰기(보조 용언 등)이거나, 확실하지 않으면 지적하지 않는다.
+- 이 줄에서 다룬 오류의 고친 모양은 [개선 포인트]·[수정 예시] 등 다른 곳에 다시 쓰지 않는다. '틀렸어요'라고 하지 않고 '확인해 볼 표현'으로 안내한다.
+- 고친 문장은 이 줄에서 다루는 표기·띄어쓰기만 고친다. 뜻이나 문법이 틀린 곳은 지금처럼 [수정 예시]에 쓴다. 해당 오류가 없으면 힌트▶ 줄을 쓰지 않는다.
+- 힌트▶ 줄은 |, -, >, * 같은 기호로 시작하지 않는다.`;
+
 async function evaluateFile(file, level, depth = "normal") {
   if (!rateLimiter.check()) return "잠깐! 너무 빠르게 보내고 있어요. 잠시 후 다시 시도해줘! 😊";
   try {
     const isTXT = file.type === "text/plain" || file.name.endsWith(".txt");
     const isPDF = file.type === "application/pdf";
-    const evalSys = buildWriteEvalSys(level, depth) + FEEDBACK_FMT_GUARD; // ✅ V545: 표 대신 한 줄
+    // ✅ V545: 표 대신 한 줄 / ✅ V651: 힌트 규칙(간단히 제외) + 존댓말·안전 규칙(안전 규칙이 가장 마지막)
+    const evalSys = buildWriteEvalSys(level, depth) + (depth === "simple" ? "" : WRITE_HINT_RULE)
+      + FEEDBACK_FMT_GUARD + POLITENESS_GUARD + SAFETY_GUARD;
 
     let userContent;
     if (isTXT) {
@@ -35533,7 +35547,7 @@ async function evaluateFile(file, level, depth = "normal") {
       headers: await chatHeaders(),
       body: JSON.stringify({
         model: "claude-sonnet-4-6",
-        max_tokens: 1000,
+        max_tokens: 1500, // ✅ V651: 힌트 줄이 더해져도 끝이 잘리지 않게
         system: evalSys,
         messages: [{ role:"user", content:userContent }],
       }),
@@ -35815,6 +35829,57 @@ function renderFeedback(text, accentColor) {
     }
     out.push(renderFeedbackLine(lines[i], i, accentColor));
   }
+  return out;
+}
+// ✅ V651: 파일·사진 평가 결과 전용. "힌트▶ 원문 ‖ 힌트 ‖ 고친 문장" 줄만 카드로 그리고,
+// 나머지는 renderFeedback 그대로. 형식이 어긋난 줄은 숨기지 않고 일반 글로 보여 줌.
+function parseHintLine(line) {
+  const m = line.trim().match(/^(?:[-*•>]\s*)?(?:\*\*)?힌트\s*▶(?:\*\*)?\s*(.*)$/);
+  if (!m) return null;
+  const parts = m[1].split("‖").map(p => p.replace(/\*\*/g, "").trim());
+  if (parts.length !== 3 || parts.some(p => !p)) return { plain: parts.filter(Boolean).join(" → ") };
+  const [orig, hint, fixed] = parts;
+  if (orig === fixed) return { skip: true }; // 고친 것이 없으면 지적하지 않음
+  const words = fixed.split(/\s+/).map(w => w.replace(/[.,!?…"'“”‘’]/g, ""));
+  const leaked = words.some(w => w.length >= 2 && !orig.includes(w) && hint.includes(w)) // 고친 낱말
+    || words.slice(1).some((w, k) => { const pair = words[k] + " " + w; return !orig.includes(pair) && hint.includes(pair); }); // ✅ V652: 새로 띄운 모양("할 수")
+  return { orig, fixed, hint: leaked ? "천천히 읽고 글자와 띄어쓰기를 확인해 보세요." : hint };
+}
+function renderEvalFeedback(text, accentColor) {
+  if (!text) return null;
+  const out = []; let buf = []; let shown = 0;
+  const fold = { cursor:"pointer", fontSize:13, fontWeight:700, color:accentColor, padding:"12px 0", WebkitTapHighlightColor:"transparent" };
+  const flush = () => {
+    if (buf.length) out.push(<div key={"t" + out.length}>{renderFeedback(buf.join("\n"), accentColor)}</div>);
+    buf = [];
+  };
+  String(text).split("\n").forEach(line => {
+    const h = parseHintLine(line);
+    if (!h) { buf.push(line); return; }
+    if (h.skip) return;
+    if (h.plain !== undefined) { // ✅ V652: 형식이 어긋난 줄 — 버리지 않되, 고친 모양이 바로 보이지 않게 접음
+      if (!h.plain) return;
+      flush();
+      out.push(<details key={"p" + out.length} style={{margin:"6px 0"}}><summary style={fold}>고친 문장 보기</summary><div style={{color:"#333"}}>{h.plain}</div></details>);
+      return;
+    }
+    if (shown >= 3) return; // ✅ V652: 한 번에 최대 3곳 — 넘는 것은 보여 주지 않음
+    shown++;
+    flush();
+    out.push(
+      <div key={"h" + out.length + "_" + h.orig} style={{border:`1.5px solid ${accentColor}55`,borderRadius:12,padding:"10px 12px",margin:"8px 0"}}>
+        <div style={{fontSize:11,fontWeight:800,color:accentColor,marginBottom:4}}>🔎 확인해 볼 표현</div>
+        <div style={{fontWeight:700,color:"#333"}}>{h.orig}</div>
+        <div style={{fontSize:13,color:"#555",marginTop:4}}>💡 {h.hint}</div>
+        <div style={{fontSize:11,color:"#888",marginTop:4}}>마음속으로 고쳐 봐도 괜찮아요. 준비되면 ‘고친 문장 보기’를 눌러 확인하세요.</div>
+        <details style={{marginTop:6}}>
+          <summary style={fold}>고친 문장 보기</summary>
+          <div style={{fontWeight:700,color:"#333",padding:"2px 0"}}>{h.fixed}</div>
+        </details>
+      </div>
+    );
+  });
+  flush();
   return out;
 }
 function renderFeedbackLine(line0, i, accentColor) {
@@ -40207,7 +40272,7 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
             <div style={{fontSize:24}}>🎓</div>
             <div style={{fontSize:15,fontWeight:900,color:C.purple}}>AI 피드백 ({level==="adv"?"고급 5~6급":"중급 3~4급"} · {feedDepth==="simple"?"간단히":feedDepth==="detailed"?"꼼꼼하게":"보통"})</div>
           </div>
-          <div style={{fontSize:14,color:"#444",lineHeight:1.85}}>{renderFeedback(submitFeed, C.teal)}</div>
+          <div style={{fontSize:14,color:"#444",lineHeight:1.85}}>{renderEvalFeedback(submitFeed, C.teal)}</div>
           <button onClick={()=>{setSubmitFile(null);setSubmitFeed(null);if(fileRef.current)fileRef.current.value="";}} style={{marginTop:14,width:"100%",background:`linear-gradient(135deg,${C.teal},${C.sky})`,color:"white",border:"none",borderRadius:50,padding:"12px 0",fontSize:14,fontWeight:900,cursor:"pointer",WebkitTapHighlightColor:"transparent"}}>다른 글 제출하기 ✨</button>
         </div>
       )}
