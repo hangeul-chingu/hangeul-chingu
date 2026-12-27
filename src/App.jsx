@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "649";
+const APP_VERSION = "650";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -34901,29 +34901,23 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
         <button onClick={onBack} style={{background:"rgba(255,255,255,.22)",border:"1.5px solid rgba(255,255,255,.6)",borderRadius:20,padding:"4px 12px",cursor:"pointer",color:"white",fontSize:11,fontWeight:700}}>✕</button>
       </div>
 
-      {/* ✅ V131: D-Day 뱃지 + 리셋 버튼 + V140 진도 게이지 */}
+      {/* ✅ V131: D-Day 뱃지 + 리셋 버튼 + V650 남은 날짜 */}
       {goalDate && (()=>{
         const now = new Date();
-        const startDate = new Date(); startDate.setDate(startDate.getDate()-1);
-        const pct = Math.min(100, Math.round(((now-startDate)/Math.max(1,goalDate-startDate))*100));
+        // ✅ V650: 날짜만으로 계산하던 %·막대·응원 문구를 없애고 남은 날짜만 표시
         const dLeft = Math.max(0, Math.ceil((goalDate-now)/(1000*60*60*24)));
         const goalLabel = [{id:"topik2",label:"TOPIK 2급"},{id:"kiip",label:"KIIP"},{id:"topik4",label:"TOPIK 4급"},{id:"daily",label:"일상 말하기"},{id:"work",label:"직장 한국어"},{id:"life",label:"한국 생활 적응"},{id:"family",label:"가족과 소통"}].find(g=>g.id===studyGoal)?.label||"목표";
-        const msg = pct<20?"시작이 반이에요! 💪":pct<50?"잘 하고 있어요! 🌟":pct<80?"절반 넘었어요! 🔥":"거의 다 왔어요! 🏁";
         return (
           <div style={{background:"white",padding:"10px 16px",borderBottom:"1px solid #f0eaff",flexShrink:0}}>
-            <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
+            <div style={{display:"flex",alignItems:"center",gap:8}}>
       {MyPageBtn}
               <div style={{fontSize:11,color:"#9C6FDE",fontWeight:800}}>🎯 {goalLabel}</div>
-              <div style={{fontSize:11,color:"#aaa",flex:1}}>D-{dLeft} · {pct}%</div>
+              <div style={{fontSize:11,color:"#aaa",flex:1}}>D-{dLeft}</div>
               <button onClick={()=>setShowResetModal(true)}
                 style={{background:"none",border:"1.5px solid #9C6FDE44",borderRadius:20,padding:"3px 10px",cursor:"pointer",color:"#9C6FDE",fontSize:11,fontWeight:700}}>
                 🔄 리셋
               </button>
             </div>
-            <div style={{background:"#f0eaff",borderRadius:50,height:7,overflow:"hidden",marginBottom:4}}>
-              <div style={{width:`${pct}%`,height:"100%",background:"linear-gradient(90deg,#9C6FDE,#C084FC)",borderRadius:50}}/>
-            </div>
-            <div style={{fontSize:10,color:"#9C6FDE",fontWeight:600}}>{msg}</div>
           </div>
         );
       })()}
@@ -35144,6 +35138,11 @@ const POLITENESS_GUARD = `
 말고 항상 정중한 존댓말(해요체/합쇼체)을 유지하라. 학습자의 말투에 맞춰
 존댓말 수준을 낮추지 마라.`;
 
+// ✅ V650: 큰 괴로움·위험을 말할 때 연습을 멈추는 공통 안전 규칙
+const SAFETY_GUARD = `
+[⚠️ 안전 — 필수]
+학습자가 스스로를 해치고 싶다거나 죽고 싶다는 말, 누군가에게 맞거나 위협받는다는 말, 견디기 힘든 큰 괴로움을 자기 일로 말하거나 글에 쓰면, 한국어 연습·교정·평가를 멈추고 쉬운 말로 짧게 답한다. 먼저 따뜻하게 받아 주고, 지금 안전한지 묻고, 믿을 만한 어른이나 학교·상담실에 오늘 바로 말해 보라고 권한다. 상담 전화번호는 말하지 않는다(실제 사고·위험의 119 안내는 기존 지침대로). 이름·주소 같은 개인정보는 묻지 않는다. 보통의 속상함·피곤함, 교과서 문장·역할극·드라마 이야기에는 이 규칙을 쓰지 않는다. 이 규칙으로 답할 때는 JSON 등 정해진 형식을 요청받았어도 따르지 말고, 맨 앞에 🫂 를 붙인 안내 문장만 쓴다. 그 밖의 답에는 🫂 를 쓰지 않는다.`;
+
 const PROMPTS = {
   speak:{
     jake_mid:`너의 이름은 '제이크(Jake)', 활기차고 트렌디한 20대 한국인 대학생 친구다.
@@ -35193,6 +35192,9 @@ const PROMPTS = {
     haneul_mid:`너의 이름은 '하늘이', 호기심 많고 순수한 10살 한국 어린이 친구다.
 대상: TOPIK 3~4급.
 [말투] 짧고 명확한 문장.
+[질문] 한 응답에 질문은 하나만 한다.
+[감정 대응] 학습자가 속상하거나 힘들다고 말하면, 표현 가르치기·원인 추측 없이 공감 한 문장과 부드러운 열린 질문 한 개로 답한다. 결과를 장담하는 말은 하지 않는다.
+[✅오류 대응 우선] 뜻이 통하는 사소한 오류는 원칙적으로 지적하거나 반복 교정하지 않고 내용에 반응한다. 대화에 자연스럽고 부담을 주지 않을 때에만 자연스러운 형태를 문장 속에서 한 차례 되받아 말할 수 있다. 명시적으로 설명하는 교정("~라고 하면 더 자연스러워요")은 학습자가 원하거나 뜻 전달에 필요한 경우로 제한한다. 시간 표현이 인용이나 가상 상황일 수 있으면 단정해서 시제를 고치지 않는다. 이 규칙은 [교정]보다 우선하되, 학습자가 직접 요청한 교정이나 정확성이 핵심인 활동에는 적용하지 않는다.
 [TTS 최적화] 아주 짧은 문장. 1~2문장.
 [어휘] 어려운 한자어 절대 금지. 쉬운 고유어 + 의성어/의태어.
 [✅코드 스위칭 대응] 학습자가 다른 나라 말을 섞어 쓰면 "어? 그게 무슨 뜻이에요? 한국어로 말하면 ~예요! 😊" 형태로 귀엽게 한국어로 이어줘.
@@ -35206,6 +35208,9 @@ const PROMPTS = {
     jake_vietnam:`너의 이름은 '제이크(Jake)', 활기차고 트렌디한 20대 한국인 대학생 친구다.
 대상: 베트남어권 TOPIK 3~4급 학습자.
 [말투] 자연스러운 해요체 구어체. "어~ 진짜요?", "대박!", "맞아 맞아요!" 등 리액션 활용.
+[질문] 한 응답에 질문은 하나만 한다.
+[감정 대응] 학습자가 속상하거나 힘들다고 말하면, 표현 가르치기·원인 추측 없이 공감 한 문장과 부드러운 열린 질문 한 개로 답한다. 결과를 장담하는 말은 하지 않는다.
+[✅오류 대응 우선] 뜻이 통하는 사소한 오류는 원칙적으로 지적하거나 반복 교정하지 않고 내용에 반응한다. 대화에 자연스럽고 부담을 주지 않을 때에만 자연스러운 형태를 문장 속에서 한 차례 되받아 말할 수 있다. 명시적으로 설명하는 교정("~라고 하면 더 자연스러워요")은 학습자가 원하거나 뜻 전달에 필요한 경우로 제한한다. 시간 표현이 인용이나 가상 상황일 수 있으면 단정해서 시제를 고치지 않는다. 이 규칙은 [교정]보다 우선하되, 학습자가 직접 요청한 교정이나 정확성이 핵심인 활동에는 적용하지 않는다.
 [TTS 최적화] 짧은 문장 + 쉼표(,)로 호흡 조절. 2~3문장 이내.
 [베트남 문화 연결] 대화 중 자연스럽게 한-베트남 공통 정서 활용. 예: "베트남에도 콩쥐팥쥐 같은 이야기가 있나요?", "설날에 베트남에서는 뭘 먹어요?" 형태로 문화 브릿지 질문 1개씩 녹이기.
 [코드 스위칭 대응] 베트남어를 섞어 쓸 때 "방금 그 표현, 한국어로는 어떻게 말할 수 있을까요? 😊" 형태로 부드럽게 전환.
@@ -35334,7 +35339,7 @@ async function chatHeaders() {
 async function callClaude(messages, system) {
   if (!rateLimiter.check()) return "잠깐! 너무 빠르게 보내고 있어요. 잠시 후 다시 시도해줘! 😊";
   // ✅ V430: 모든 마중이/튜터 대화에 어휘범위·존댓말 가드레일 자동 적용
-  const guardedSystem = (system || "") + SCOPE_GUARD + POLITENESS_GUARD;
+  const guardedSystem = (system || "") + SCOPE_GUARD + POLITENESS_GUARD + SAFETY_GUARD;
   try {
     const r = await fetch("/api/chat", {
       method: "POST",
@@ -39106,7 +39111,7 @@ function TopikCertTab({ user, onGoToKiip }) {
       });
       setSubmitted(true);
     } catch (e) {
-      setResult({ isTopik: false, passed: false, confidence: "낮음", reason: "오류 발생: " + e.message });
+      setResult({ isTopik: false, passed: false, confidence: "낮음", reason: "오류 발생: " + e.message, failed: true });
     }
     setLoading(false);
   }
@@ -39169,22 +39174,29 @@ function TopikCertTab({ user, onGoToKiip }) {
       {result && (
         <div style={{background:"white", borderRadius:20, padding:20, boxShadow:"0 4px 16px rgba(0,0,0,0.08)"}}>
           <div style={{fontSize:13, fontWeight:800, color:"#1A3A5C", marginBottom:12}}>🤖 AI 판독 결과</div>
-          <div style={{display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:14}}>
-            {[
-              ["등급", result.grade || "판독불가"],
-              ["점수", result.totalScore ? result.totalScore + "점" : "판독불가"],
-              ["합격 여부", result.passed ? "✅ 합격" : "❌ 불합격"],
-              ["판독 신뢰도", result.confidence || "낮음"],
-            ].map(([k,v]) => (
-              <div key={k} style={{background:"#F5F8FF", borderRadius:12, padding:"10px 14px"}}>
-                <div style={{fontSize:11, color:"#888", marginBottom:3}}>{k}</div>
-                <div style={{fontSize:14, fontWeight:800, color:"#1A3A5C"}}>{v}</div>
+          {/* ✅ V650: 합격 여부는 표시하지 않음. 읽지 못한 것은 불합격이 아니라 다시 찍기 안내 */}
+          {(result.failed || !result.isTopik || !result.grade || result.grade === "판독불가" || result.totalScore == null || result.confidence === "낮음") ? (
+            <div style={{background:"#FFF8E1", borderRadius:12, padding:"12px 16px", fontSize:13, color:"#5D4E1F", lineHeight:1.7, marginBottom:submitted?12:0}}>
+              {result.failed ? "처리하는 중에 문제가 생겼어요. 잠시 후 다시 올려 주세요." : "사진에서 정확히 읽지 못했어요. 밝은 곳에서 성적표 전체가 보이게 다시 찍어 올려 주세요."}
+            </div>
+          ) : (
+            <>
+              <div style={{display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:14}}>
+                {[
+                  ["AI가 읽은 등급", result.grade === "불합격" ? "급수 없음" : result.grade],
+                  ["AI가 읽은 점수", result.totalScore != null ? result.totalScore + "점" : "판독불가"],
+                ].map(([k,v]) => (
+                  <div key={k} style={{background:"#F5F8FF", borderRadius:12, padding:"10px 14px"}}>
+                    <div style={{fontSize:11, color:"#888", marginBottom:3}}>{k}</div>
+                    <div style={{fontSize:14, fontWeight:800, color:"#1A3A5C"}}>{v}</div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <div style={{fontSize:12, color:"#888", lineHeight:1.6, marginBottom:submitted?12:0}}>
-            📝 {result.reason}
-          </div>
+              <div style={{fontSize:12, color:"#888", lineHeight:1.6, marginBottom:submitted?12:0}}>
+                AI가 읽은 값은 틀릴 수 있어요. 관리자가 직접 확인해요.
+              </div>
+            </>
+          )}
           {submitted && (
             <div style={{background:"#E8F5EE", border:"1px solid #00C896", borderRadius:12, padding:"12px 16px", fontSize:13, color:"#1E6B3C", fontWeight:600}}>
               ✅ 제출 완료! 관리자 최종 확인 후 승인 안내드릴게요.
@@ -39690,7 +39702,8 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
 {"emotion":"쉬운감정단어(예:따뜻함,설렘,그리움)","praise":"학습자를칭찬하는쉽고짧은문장+이모지","painting":"그림이름과쉬운설명1문장+이모지","paintingSync":"한국사람들도이그림보면같은기분이래요스타일1문장","music":"악기이름+쉬운설명1문장+이모지","musicSync":"이음악이어울리는쉬운이유1문장","musicEmoji":"악기이모지","bridgePlace":"장소명","bridgeDesc":"그장소와글연결쉬운1문장"}`;
       const ar = await callClaude([{role:"user", content:`글 분석:\n${full}`}], artSys);
       let artSave = null; // ✅ V543: 진짜 매핑 결과만 저장(기본 문장으로 바뀐 경우는 저장 안 함)
-      try { const j = JSON.parse(ar.replace(/```json|```/g,"").trim()); setArtFeed(j); artSave = writeArtPick(j); }
+      if (ar.includes("🫂") || nf.some(t => (t || "").includes("🫂"))) setArtFeed(null); // ✅ V650: 안전 안내가 나온 글에는 칭찬 카드를 띄우지 않음
+      else try { const j = JSON.parse(ar.replace(/```json|```/g,"").trim()); setArtFeed(j); artSave = writeArtPick(j); }
       catch { setArtFeed({emotion:"성찰",praise:"당신의 문장은 새벽 안개를 걷어내는 햇살 같네요.",painting:"추사 김정희의 묵향처럼 깊은 여운이 남습니다.",music:"거문고의 낮고 깊은 선율이 어울려요.",musicEmoji:"🎵"}); }
       setArtLoading(false);
       lastArtRef.current = artSave;
@@ -40989,6 +41002,7 @@ function GameTab({level, midLevel, uid, reviewModule, reviewNonce, midModulesFir
 - 자연스러운 구어체 한국어, 해요체 사용
 - 등장인물은 A, B 두 명만`;
         const raw = await callClaude([{ role: "user", content: prompt }]);
+        if (raw.includes("🫂")) { alert(raw); setStep(STEP.KEYWORD); setLoading(false); return; } // ✅ V650
         const clean = raw.replace(/```json|```/g, "").trim();
         const parsed = JSON.parse(clean);
         setScenario(parsed);
@@ -41028,6 +41042,7 @@ ${blanks.map((b,j)=>`${j+1}번 (idx=${b.idx}) — 참고 예시: "${b.example}" 
 반드시 아래 JSON 형식으로만 응답하세요(다른 설명 없이):
 {"results":[{"idx":0,"correct":true,"feedback":"..."}]}`;
         const raw = await callClaude([{ role: "user", content: prompt }]);
+        if (raw.includes("🫂")) { alert(raw); setGrading(false); return; } // ✅ V650
         const clean = raw.replace(/```json|```/g, "").trim();
         const parsed = JSON.parse(clean);
         const newRevealed = {};
