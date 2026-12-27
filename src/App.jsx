@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "652";
+const APP_VERSION = "653";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -35515,6 +35515,8 @@ const WRITE_HINT_RULE = `
 글자 표기 오류와 규칙이 분명한 띄어쓰기 오류(조사를 앞말에서 띄어 쓴 것, '할 수 있다'·'먹을 것'의 '수'·'것' 같은 의존 명사를 붙여 쓴 것)는 고친 모양을 바로 보여 주지 않는다. [수정 예시] 자리에 아래 형식으로 한 줄에 하나씩, 최대 3줄만 쓴다.
 힌트▶ 학습자가 쓴 문장 그대로 ‖ 힌트 한 문장 ‖ 고친 문장
 - 힌트는 쉬운 말로 쓰고, 고친 글자나 정답 모양을 넣지 않는다. 문법 용어를 쓰지 않는다.
+- 힌트는 살펴볼 자리만 가리킨다. 낱말의 성질이나 규칙을 단정해서 설명하지 않는다. 예: '이 부분에서 앞말과 뒤 낱말 사이를 살펴보세요.'
+- [잘한 점] 등 힌트▶ 줄 밖에서는 힌트▶로 다루는 문장을 고쳐서 인용하지 않는다. 인용은 고칠 것이 없는 부분만 한다.
 - 사진에서 글자가 분명하지 않거나, 둘 다 허용되는 띄어쓰기(보조 용언 등)이거나, 확실하지 않으면 지적하지 않는다.
 - 이 줄에서 다룬 오류의 고친 모양은 [개선 포인트]·[수정 예시] 등 다른 곳에 다시 쓰지 않는다. '틀렸어요'라고 하지 않고 '확인해 볼 표현'으로 안내한다.
 - 고친 문장은 이 줄에서 다루는 표기·띄어쓰기만 고친다. 뜻이나 문법이 틀린 곳은 지금처럼 [수정 예시]에 쓴다. 해당 오류가 없으면 힌트▶ 줄을 쓰지 않는다.
@@ -35836,6 +35838,7 @@ function renderFeedback(text, accentColor) {
 function parseHintLine(line) {
   const m = line.trim().match(/^(?:[-*•>]\s*)?(?:\*\*)?힌트\s*▶(?:\*\*)?\s*(.*)$/);
   if (!m) return null;
+  if (/^\(.*\)$/.test(m[1].trim())) return { skip: true }; // ✅ V653: "힌트▶ (글자·띄어쓰기 확인)" 같은 제목 줄
   const parts = m[1].split("‖").map(p => p.replace(/\*\*/g, "").trim());
   if (parts.length !== 3 || parts.some(p => !p)) return { plain: parts.filter(Boolean).join(" → ") };
   const [orig, hint, fixed] = parts;
@@ -35845,17 +35848,41 @@ function parseHintLine(line) {
     || words.slice(1).some((w, k) => { const pair = words[k] + " " + w; return !orig.includes(pair) && hint.includes(pair); }); // ✅ V652: 새로 띄운 모양("할 수")
   return { orig, fixed, hint: leaked ? "천천히 읽고 글자와 띄어쓰기를 확인해 보세요." : hint };
 }
+// ✅ V653: 힌트 카드의 정답이 카드 밖에서 먼저 보이지 않게 함 (지시문이 안 지켜져도 코드에서 막음)
+function hintAnswerParts(h) { // 고치면서 새로 생긴 낱말·띄어 쓴 모양
+  const words = h.fixed.split(/\s+/).map(w => w.replace(/[.,!?…"'“”‘’]/g, ""));
+  return words.filter(w => w.length >= 2 && !h.orig.includes(w))
+    .concat(words.slice(1).map((w, k) => words[k] + " " + w).filter(p => !h.orig.includes(p)));
+}
+function evalSectionName(line) { return line.trim().replace(/^[\s#>*\-\[\d.)✅]+/, ""); }
 function renderEvalFeedback(text, accentColor) {
   if (!text) return null;
   const out = []; let buf = []; let shown = 0;
   const fold = { cursor:"pointer", fontSize:13, fontWeight:700, color:accentColor, padding:"12px 0", WebkitTapHighlightColor:"transparent" };
+  const lines = String(text).split("\n");
+  const hints = lines.map(parseHintLine).filter(h => h && !h.skip);
+  const answers = hints.filter(h => h.fixed).flatMap(hintAnswerParts);
+  let inFix = false; let fixBuf = [];
+  const flushFix = () => {
+    if (fixBuf.some(l => l.trim())) out.push(<details key={"f" + out.length} style={{margin:"6px 0"}}><summary style={fold}>수정 예시 보기</summary><div>{renderFeedback(fixBuf.join("\n"), accentColor)}</div></details>);
+    fixBuf = [];
+  };
   const flush = () => {
     if (buf.length) out.push(<div key={"t" + out.length}>{renderFeedback(buf.join("\n"), accentColor)}</div>);
     buf = [];
   };
-  String(text).split("\n").forEach(line => {
+  lines.forEach(line => {
     const h = parseHintLine(line);
-    if (!h) { buf.push(line); return; }
+    if (!h) {
+      if (!hints.length) { buf.push(line); return; } // 힌트가 없으면 예전 그대로
+      const name = evalSectionName(line);
+      if (name.startsWith("수정 예시") && name.length < 30) { buf.push(line); flush(); inFix = true; return; }
+      if (inFix && /^(응원|어휘|어원)/.test(name) && name.length < 40) { flush(); flushFix(); inFix = false; }
+      if (inFix) { fixBuf.push(line); return; }
+      const bare = line.replace(/\*\*/g, "");
+      if (!bare.trim().startsWith("🫂") && answers.some(a => bare.includes(a))) return; // 정답이 섞인 줄은 생략
+      buf.push(line); return;
+    }
     if (h.skip) return;
     if (h.plain !== undefined) { // ✅ V652: 형식이 어긋난 줄 — 버리지 않되, 고친 모양이 바로 보이지 않게 접음
       if (!h.plain) return;
@@ -35880,6 +35907,7 @@ function renderEvalFeedback(text, accentColor) {
     );
   });
   flush();
+  flushFix();
   return out;
 }
 function renderFeedbackLine(line0, i, accentColor) {
