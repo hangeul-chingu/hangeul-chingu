@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "653";
+const APP_VERSION = "654";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -35509,13 +35509,13 @@ ${SIMILAR_GRAMMAR_RULE}
 }
 
 // ✅ V651: 파일·사진 평가 — 글자 표기·분명한 띄어쓰기는 「힌트 먼저, 고친 문장은 접기」
+// ✅ V654: AI는 원문과 고친 문장만 보내고, 힌트와 가리기는 앱이 함 (AI가 고친 칸을 '어\_\_'로 가려 보낸 사례, 틀린 힌트)
 const WRITE_HINT_RULE = `
 [힌트 먼저 — 글자 표기·띄어쓰기]
 아래 오류에는 이 규칙이 위의 [수정 예시] '직접 고쳐서 보여줌'과 '대안 표현' 지시보다 우선한다.
-글자 표기 오류와 규칙이 분명한 띄어쓰기 오류(조사를 앞말에서 띄어 쓴 것, '할 수 있다'·'먹을 것'의 '수'·'것' 같은 의존 명사를 붙여 쓴 것)는 고친 모양을 바로 보여 주지 않는다. [수정 예시] 자리에 아래 형식으로 한 줄에 하나씩, 최대 3줄만 쓴다.
-힌트▶ 학습자가 쓴 문장 그대로 ‖ 힌트 한 문장 ‖ 고친 문장
-- 힌트는 쉬운 말로 쓰고, 고친 글자나 정답 모양을 넣지 않는다. 문법 용어를 쓰지 않는다.
-- 힌트는 살펴볼 자리만 가리킨다. 낱말의 성질이나 규칙을 단정해서 설명하지 않는다. 예: '이 부분에서 앞말과 뒤 낱말 사이를 살펴보세요.'
+글자 표기 오류와 규칙이 분명한 띄어쓰기 오류(조사를 앞말에서 띄어 쓴 것, '할 수 있다'·'먹을 것'의 '수'·'것' 같은 의존 명사를 붙여 쓴 것)는 [수정 예시] 자리에 아래 형식으로 한 줄에 하나씩, 최대 3줄만 쓴다. 힌트 문장과 고친 문장 접기는 앱이 만든다.
+힌트▶ 학습자가 쓴 문장 그대로 ‖ 고친 문장
+- 고친 문장은 처음부터 끝까지 온전한 글자로 쓴다. 빈칸, 밑줄(_), ○, 말줄임으로 가리지 않는다. 가리는 일은 앱이 한다.
 - [잘한 점] 등 힌트▶ 줄 밖에서는 힌트▶로 다루는 문장을 고쳐서 인용하지 않는다. 인용은 고칠 것이 없는 부분만 한다.
 - 사진에서 글자가 분명하지 않거나, 둘 다 허용되는 띄어쓰기(보조 용언 등)이거나, 확실하지 않으면 지적하지 않는다.
 - 이 줄에서 다룬 오류의 고친 모양은 [개선 포인트]·[수정 예시] 등 다른 곳에 다시 쓰지 않는다. '틀렸어요'라고 하지 않고 '확인해 볼 표현'으로 안내한다.
@@ -35835,24 +35835,64 @@ function renderFeedback(text, accentColor) {
 }
 // ✅ V651: 파일·사진 평가 결과 전용. "힌트▶ 원문 ‖ 힌트 ‖ 고친 문장" 줄만 카드로 그리고,
 // 나머지는 renderFeedback 그대로. 형식이 어긋난 줄은 숨기지 않고 일반 글로 보여 줌.
+// ✅ V654: 힌트는 원문과 고친 문장을 비교해 앱이 만듦 (정답 글자는 넣지 않음)
+const HINT_GENERIC = "천천히 소리 내어 읽으며 글자와 띄어쓰기를 확인해 보세요.";
+function hintJamo(c) { const n = c.charCodeAt(0) - 0xAC00; return (n < 0 || n > 11171) ? null : [Math.floor(n / 588), Math.floor((n % 588) / 28), n % 28]; }
+function hintKind(a, b) { // 다른 곳이 받침인지·모음인지·자음인지
+  if (a.length !== b.length) return "글자";
+  const kinds = new Set();
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === b[i]) continue;
+    const x = hintJamo(a[i]), y = hintJamo(b[i]);
+    if (!x || !y) return "글자";
+    ["자음", "모음", "받침"].forEach((k, j) => { if (x[j] !== y[j]) kinds.add(k); });
+  }
+  return kinds.size === 1 ? [...kinds][0] : "글자";
+}
+function writeHint(orig, fixed) {
+  const clean = s => s.replace(/[.,!?…"'“”‘’]/g, "").trim();
+  const a = clean(orig).split(/\s+/), b = clean(fixed).split(/\s+/);
+  if (a.join(" ") === b.join(" ")) return "문장 부호를 살펴보세요.";
+  if (a.join("") === b.join("")) {
+    if (b.length > a.length) {
+      const w = a.find(x => !b.includes(x));
+      return (w ? `‘${w}’에서 ` : "") + "띄어 쓸 곳이 있는지 살펴보세요.";
+    }
+    return b.length < a.length ? "붙여 쓸 곳이 있는지 살펴보세요." : "띄어쓰기를 살펴보세요.";
+  }
+  if (a.length !== b.length) return HINT_GENERIC;
+  return a.map((w, i) => [w, b[i]]).filter(([x, y]) => x !== y).slice(0, 2)
+    .map(([x, y]) => { const k = hintKind(x, y); return `‘${x}’의 ${k}${k === "글자" ? "를" : "을"} 확인해 보세요.`; }).join(" ");
+}
 function parseHintLine(line) {
   const m = line.trim().match(/^(?:[-*•>]\s*)?(?:\*\*)?힌트\s*▶(?:\*\*)?\s*(.*)$/);
   if (!m) return null;
   if (/^\(.*\)$/.test(m[1].trim())) return { skip: true }; // ✅ V653: "힌트▶ (글자·띄어쓰기 확인)" 같은 제목 줄
-  const parts = m[1].split("‖").map(p => p.replace(/\*\*/g, "").trim());
-  if (parts.length !== 3 || parts.some(p => !p)) return { plain: parts.filter(Boolean).join(" → ") };
-  const [orig, hint, fixed] = parts;
+  const parts = m[1].split("‖").map(p => p.replace(/\*\*/g, "").replace(/\\_/g, "_").trim());
+  if (parts.length < 2 || parts.length > 3 || parts.some(p => !p)) return { plain: parts.filter(Boolean).join(" → ") };
+  const orig = parts[0], fixed = parts[parts.length - 1]; // 예전 3칸 형식이 와도 AI 힌트는 쓰지 않음
   if (orig === fixed) return { skip: true }; // 고친 것이 없으면 지적하지 않음
-  const words = fixed.split(/\s+/).map(w => w.replace(/[.,!?…"'“”‘’]/g, ""));
-  const leaked = words.some(w => w.length >= 2 && !orig.includes(w) && hint.includes(w)) // 고친 낱말
-    || words.slice(1).some((w, k) => { const pair = words[k] + " " + w; return !orig.includes(pair) && hint.includes(pair); }); // ✅ V652: 새로 띄운 모양("할 수")
-  return { orig, fixed, hint: leaked ? "천천히 읽고 글자와 띄어쓰기를 확인해 보세요." : hint };
+  const mask = /[_＿○◯□●]|…|\.{3}/;
+  if (mask.test(fixed) && !mask.test(orig)) return { orig, fixed: null, hint: HINT_GENERIC }; // ✅ V654: 가려져 온 고친 문장은 보여 주지 않음
+  return { orig, fixed, hint: writeHint(orig, fixed) };
 }
 // ✅ V653: 힌트 카드의 정답이 카드 밖에서 먼저 보이지 않게 함 (지시문이 안 지켜져도 코드에서 막음)
 function hintAnswerParts(h) { // 고치면서 새로 생긴 낱말·띄어 쓴 모양
   const words = h.fixed.split(/\s+/).map(w => w.replace(/[.,!?…"'“”‘’]/g, ""));
   return words.filter(w => w.length >= 2 && !h.orig.includes(w))
     .concat(words.slice(1).map((w, k) => words[k] + " " + w).filter(p => !h.orig.includes(p)));
+}
+// ✅ V654: 따옴표 안에서는 끊지 않고 문장 단위로 나눔
+function splitSentences(s) {
+  const out = []; let cur = "", dq = false, sq = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i]; cur += c;
+    if (c === '"') dq = !dq; else if (c === "“") dq = true; else if (c === "”") dq = false;
+    else if (c === "'") sq = !sq; else if (c === "‘") sq = true; else if (c === "’") sq = false;
+    if (!dq && !sq && /[.!?。]/.test(c) && (i + 1 === s.length || /\s/.test(s[i + 1]))) { out.push(cur); cur = ""; }
+  }
+  if (cur) out.push(cur);
+  return out;
 }
 function evalSectionName(line) { return line.trim().replace(/^[\s#>*\-\[\d.)✅]+/, ""); }
 function renderEvalFeedback(text, accentColor) {
@@ -35863,6 +35903,11 @@ function renderEvalFeedback(text, accentColor) {
   const hints = lines.map(parseHintLine).filter(h => h && !h.skip);
   const answers = hints.filter(h => h.fixed).flatMap(hintAnswerParts);
   let inFix = false; let fixBuf = [];
+  let inSec = false, kept = 0, cut = false; // ✅ V654: 걸러서 빈 단락이 되면 안내 한 줄
+  const closeSec = () => {
+    if (inSec && cut && !kept) buf.push("정답이 먼저 보이지 않도록 이 설명은 잠시 뺐어요. ‘확인해 볼 표현’부터 살펴보세요.");
+    inSec = false; kept = 0; cut = false;
+  };
   const flushFix = () => {
     if (fixBuf.some(l => l.trim())) out.push(<details key={"f" + out.length} style={{margin:"6px 0"}}><summary style={fold}>수정 예시 보기</summary><div>{renderFeedback(fixBuf.join("\n"), accentColor)}</div></details>);
     fixBuf = [];
@@ -35876,14 +35921,23 @@ function renderEvalFeedback(text, accentColor) {
     if (!h) {
       if (!hints.length) { buf.push(line); return; } // 힌트가 없으면 예전 그대로
       const name = evalSectionName(line);
-      if (name.startsWith("수정 예시") && name.length < 30) { buf.push(line); flush(); inFix = true; return; }
+      const isHead = /^\s*(#{1,6}\s|\*\*\s*\d|\d+\.\s|\[)/.test(line) && /^(잘한|개선|수정|응원|어휘|어원)/.test(name) && name.length < 40;
+      if (name.startsWith("수정 예시") && name.length < 30) { closeSec(); buf.push(line); flush(); inFix = true; return; }
       if (inFix && /^(응원|어휘|어원)/.test(name) && name.length < 40) { flush(); flushFix(); inFix = false; }
       if (inFix) { fixBuf.push(line); return; }
+      if (isHead) { closeSec(); inSec = true; buf.push(line); return; }
       const bare = line.replace(/\*\*/g, "");
-      if (!bare.trim().startsWith("🫂") && answers.some(a => bare.includes(a))) return; // 정답이 섞인 줄은 생략
+      if (!bare.trim().startsWith("🫂") && answers.some(a => bare.includes(a))) { // ✅ V654: 줄 전체가 아니라 정답이 든 문장만 뺌
+        cut = true;
+        const rest = splitSentences(bare).filter(s => !answers.some(a => s.includes(a))).join("").trim();
+        if (/[가-힣]/.test(rest)) { buf.push(rest); kept++; }
+        return;
+      }
+      if (/[가-힣]/.test(line)) kept++;
       buf.push(line); return;
     }
     if (h.skip) return;
+    kept++;
     if (h.plain !== undefined) { // ✅ V652: 형식이 어긋난 줄 — 버리지 않되, 고친 모양이 바로 보이지 않게 접음
       if (!h.plain) return;
       flush();
@@ -35898,14 +35952,15 @@ function renderEvalFeedback(text, accentColor) {
         <div style={{fontSize:11,fontWeight:800,color:accentColor,marginBottom:4}}>🔎 확인해 볼 표현</div>
         <div style={{fontWeight:700,color:"#333"}}>{h.orig}</div>
         <div style={{fontSize:13,color:"#555",marginTop:4}}>💡 {h.hint}</div>
-        <div style={{fontSize:11,color:"#888",marginTop:4}}>마음속으로 고쳐 봐도 괜찮아요. 준비되면 ‘고친 문장 보기’를 눌러 확인하세요.</div>
-        <details style={{marginTop:6}}>
+        {h.fixed && <div style={{fontSize:11,color:"#888",marginTop:4}}>마음속으로 고쳐 봐도 괜찮아요. 준비되면 ‘고친 문장 보기’를 눌러 확인하세요.</div>}
+        {h.fixed && <details style={{marginTop:6}}>
           <summary style={fold}>고친 문장 보기</summary>
           <div style={{fontWeight:700,color:"#333",padding:"2px 0"}}>{h.fixed}</div>
-        </details>
+        </details>}
       </div>
     );
   });
+  closeSec();
   flush();
   flushFix();
   return out;
