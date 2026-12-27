@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "654";
+const APP_VERSION = "655";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -35882,18 +35882,6 @@ function hintAnswerParts(h) { // 고치면서 새로 생긴 낱말·띄어 쓴 �
   return words.filter(w => w.length >= 2 && !h.orig.includes(w))
     .concat(words.slice(1).map((w, k) => words[k] + " " + w).filter(p => !h.orig.includes(p)));
 }
-// ✅ V654: 따옴표 안에서는 끊지 않고 문장 단위로 나눔
-function splitSentences(s) {
-  const out = []; let cur = "", dq = false, sq = false;
-  for (let i = 0; i < s.length; i++) {
-    const c = s[i]; cur += c;
-    if (c === '"') dq = !dq; else if (c === "“") dq = true; else if (c === "”") dq = false;
-    else if (c === "'") sq = !sq; else if (c === "‘") sq = true; else if (c === "’") sq = false;
-    if (!dq && !sq && /[.!?。]/.test(c) && (i + 1 === s.length || /\s/.test(s[i + 1]))) { out.push(cur); cur = ""; }
-  }
-  if (cur) out.push(cur);
-  return out;
-}
 function evalSectionName(line) { return line.trim().replace(/^[\s#>*\-\[\d.)✅]+/, ""); }
 function renderEvalFeedback(text, accentColor) {
   if (!text) return null;
@@ -35903,18 +35891,34 @@ function renderEvalFeedback(text, accentColor) {
   const hints = lines.map(parseHintLine).filter(h => h && !h.skip);
   const answers = hints.filter(h => h.fixed).flatMap(hintAnswerParts);
   let inFix = false; let fixBuf = [];
-  let inSec = false, kept = 0, cut = false; // ✅ V654: 걸러서 빈 단락이 되면 안내 한 줄
-  const closeSec = () => {
-    if (inSec && cut && !kept) buf.push("정답이 먼저 보이지 않도록 이 설명은 잠시 뺐어요. ‘확인해 볼 표현’부터 살펴보세요.");
-    inSec = false; kept = 0; cut = false;
-  };
   const flushFix = () => {
-    if (fixBuf.some(l => l.trim())) out.push(<details key={"f" + out.length} style={{margin:"6px 0"}}><summary style={fold}>수정 예시 보기</summary><div>{renderFeedback(fixBuf.join("\n"), accentColor)}</div></details>);
+    if (fixBuf.some(l => /[가-힣]/.test(l))) out.push(<details key={"f" + out.length} style={{margin:"6px 0"}}><summary style={fold}>수정 예시 보기</summary><div>{renderFeedback(fixBuf.join("\n"), accentColor)}</div></details>);
     fixBuf = [];
   };
   const flush = () => {
     if (buf.length) out.push(<div key={"t" + out.length}>{renderFeedback(buf.join("\n"), accentColor)}</div>);
     buf = [];
+  };
+  // ✅ V655: 정답이 든 설명은 지우지 않고 그 항목만 접음 (어휘·어원 코칭은 항목 전체, 나머지는 해당 문단)
+  let secName = "", sec = [];
+  const hasAnswer = l => { const b = l.replace(/\*\*/g, ""); return !b.trim().startsWith("🫂") && answers.some(a => b.includes(a)); };
+  const isGap = l => !l.trim() || /^\s*-{3,}\s*$/.test(l);
+  const emit = () => {
+    if (!sec.length) return;
+    const flags = sec.map(hasAnswer);
+    if (!flags.includes(true)) { buf.push(...sec); sec = []; return; }
+    let s = 0, e = sec.length;
+    if (!/^(어휘|어원)/.test(secName)) {
+      s = flags.indexOf(true); while (s > 0 && !isGap(sec[s - 1])) s--;
+      e = flags.lastIndexOf(true) + 1; while (e < sec.length && !isGap(sec[e])) e++;
+    }
+    while (s < e && isGap(sec[s])) s++;
+    while (e > s && isGap(sec[e - 1])) e--;
+    buf.push(...sec.slice(0, s));
+    flush();
+    out.push(<details key={"a" + out.length} style={{margin:"6px 0"}}><summary style={fold}>정답이 들어 있어요 · 확인 후 보기</summary><div>{renderFeedback(sec.slice(s, e).join("\n"), accentColor)}</div></details>);
+    buf.push(...sec.slice(e));
+    sec = [];
   };
   lines.forEach(line => {
     const h = parseHintLine(line);
@@ -35922,22 +35926,18 @@ function renderEvalFeedback(text, accentColor) {
       if (!hints.length) { buf.push(line); return; } // 힌트가 없으면 예전 그대로
       const name = evalSectionName(line);
       const isHead = /^\s*(#{1,6}\s|\*\*\s*\d|\d+\.\s|\[)/.test(line) && /^(잘한|개선|수정|응원|어휘|어원)/.test(name) && name.length < 40;
-      if (name.startsWith("수정 예시") && name.length < 30) { closeSec(); buf.push(line); flush(); inFix = true; return; }
+      if (name.startsWith("수정 예시") && name.length < 30) { emit(); secName = ""; buf.push(line); flush(); inFix = true; return; }
       if (inFix && /^(응원|어휘|어원)/.test(name) && name.length < 40) { flush(); flushFix(); inFix = false; }
-      if (inFix) { fixBuf.push(line); return; }
-      if (isHead) { closeSec(); inSec = true; buf.push(line); return; }
-      const bare = line.replace(/\*\*/g, "");
-      if (!bare.trim().startsWith("🫂") && answers.some(a => bare.includes(a))) { // ✅ V654: 줄 전체가 아니라 정답이 든 문장만 뺌
-        cut = true;
-        const rest = splitSentences(bare).filter(s => !answers.some(a => s.includes(a))).join("").trim();
-        if (/[가-힣]/.test(rest)) { buf.push(rest); kept++; }
-        return;
+      if (inFix) { // ✅ V655: 머리말 한 줄은 접지 않고 카드 앞에 둠 (제목만 든 접기 방지)
+        const t = line.replace(/\*\*|^\s*#+/g, "").trim();
+        if (/^확인해 볼/.test(t) || /[:：]$/.test(t)) { if (!shown) buf.push(line); return; }
+        fixBuf.push(line); return;
       }
-      if (/[가-힣]/.test(line)) kept++;
-      buf.push(line); return;
+      if (isHead) { emit(); secName = name; buf.push(line); return; }
+      sec.push(line); return;
     }
     if (h.skip) return;
-    kept++;
+    emit();
     if (h.plain !== undefined) { // ✅ V652: 형식이 어긋난 줄 — 버리지 않되, 고친 모양이 바로 보이지 않게 접음
       if (!h.plain) return;
       flush();
@@ -35960,7 +35960,7 @@ function renderEvalFeedback(text, accentColor) {
       </div>
     );
   });
-  closeSec();
+  emit();
   flush();
   flushFix();
   return out;
