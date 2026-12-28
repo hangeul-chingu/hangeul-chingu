@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "656";
+const APP_VERSION = "657";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -35520,7 +35520,8 @@ const WRITE_HINT_RULE = `
 - 사진에서 글자가 분명하지 않거나, 둘 다 허용되는 띄어쓰기(보조 용언 등)이거나, 확실하지 않으면 지적하지 않는다.
 - 이 줄에서 다룬 오류의 고친 모양은 [개선 포인트]·[수정 예시] 등 다른 곳에 다시 쓰지 않는다. '틀렸어요'라고 하지 않고 '확인해 볼 표현'으로 안내한다.
 - 고친 문장은 이 줄에서 다루는 표기·띄어쓰기만 고친다. 뜻이나 문법이 틀린 곳은 지금처럼 [수정 예시]에 쓴다. 해당 오류가 없으면 힌트▶ 줄을 쓰지 않는다.
-- 힌트▶ 줄은 |, -, >, * 같은 기호로 시작하지 않는다.`;
+- 힌트▶ 줄은 |, -, >, * 같은 기호로 시작하지 않는다.
+- 힌트▶ 줄에는 글자 표기와 띄어쓰기만 다룬다. 높임말 표현이나 다른 낱말로의 교체는 힌트▶ 줄에 쓰지 말고 [개선 포인트]에서 다룬다.`;
 
 // ✅ V656: 설명의 정확성 · 학습자 글의 높임법 · 다시 써 보기 문장의 답 가리기
 const WRITE_ACCURACY_RULE = `
@@ -35535,9 +35536,10 @@ const WRITE_HONORIFIC_RULE = `
 [학습자 글의 높임법 확인]
 - 이 항목은 [수정 예시]의 '직접 고쳐서 보여줌'보다 우선한다.
 - 선생님·할머니·부모님처럼 높여야 할 사람이 주어인데 '먹다·자다·있다(머무르다)'를 써서 분명히 맞지 않을 때만 [개선 포인트]에서 부드럽게 제안한다. 개수 제한 안에서 쓰고, 뜻·문장 구조의 더 큰 문제를 먼저 다룬다.
-- 문법 오류로 단정하거나 문장 전체를 고쳐 보여 주지 않는다. 예: '이 상황에서는 드시다를 쓰면 더 공손해요.' '윗분'이라는 말은 쓰지 않는다.
+- 문법 오류로 단정하거나 문장 전체를 고쳐 보여 주지 않는다. 정답이 되는 높임 낱말(드시다·주무시다·계시다 등)은 쓰지 않는다. 학습자의 문장에서 살펴볼 낱말(예: '먹었어요')만 짚고 '높여야 할 분이 주어일 때는 쓰는 낱말이 달라요. 어떤 낱말이 어울릴까요?'처럼 묻는다. 고쳐서 다시 써 보도록 권한다. '윗분'이라는 말은 쓰지 않는다.
+- 높임 교정은 힌트▶ 줄에 쓰지 않았더라도 [개선 포인트]에서 빠뜨리지 않고 쓴다.
 - 친구·동생·자기 자신이 주어이거나, 인용한 말이거나, 높임 관계가 분명하지 않으면 말하지 않는다.
-- 사람이 머무를 때는 '계시다', 가진 것·일정에는 '있으시다'를 쓴다(예: '선생님은 시간이 있으세요').`;
+- (AI가 판단할 때만 쓰고 학습자에게는 먼저 말하지 않는다) 사람이 머무르거나 계실 때는 '계시다', 사람의 소유·시간·일정이 있을 때는 '있으시다'가 어울린다. 예: '선생님은 시간이 있으세요'.`;
 
 async function evaluateFile(file, level, depth = "normal") {
   if (!rateLimiter.check()) return "잠깐! 너무 빠르게 보내고 있어요. 잠시 후 다시 시도해줘! 😊";
@@ -35882,6 +35884,28 @@ function writeHint(orig, fixed) {
   return a.map((w, i) => [w, b[i]]).filter(([x, y]) => x !== y).slice(0, 2)
     .map(([x, y]) => { const k = hintKind(x, y); return `‘${x}’의 ${k}${k === "글자" ? "를" : "을"} 확인해 보세요.`; }).join(" ");
 }
+// ✅ V657: 높임말·낱말 교체는 글자 표기 힌트가 아님 — 낱말 수가 같을 때 한 낱말이
+//   ① 높임 낱말이 새로 생겼거나 ② 글자 수가 달라졌거나 ③ 한 글자에서 초성·중성·받침 중 둘 이상이 바뀌면 교체로 봄.
+//   (띄어쓰기만 다른 줄은 낱말 수가 달라지거나 붙여 쓴 모양이 같아 여기서 걸리지 않음)
+const HINT_HONORIFIC = /드시|드세|드셨|드십|주무시|주무세|주무셨|계시|계세|계셨|계십|께서|여쭈|편찮으시|편찮으세|편찮으셨/; // '말씀'·'모시'·'뵙'은 일반 낱말과 겹쳐 뺌(글자 수가 달라지면 교체로 잡힘)
+function hintIsWordSwap(orig, fixed) {
+  const clean = s => s.replace(/[.,!?…"'“”‘’]/g, "").trim();
+  const a = clean(orig).split(/\s+/), b = clean(fixed).split(/\s+/);
+  if (a.join("") === b.join("")) return false; // 띄어쓰기만 다른 줄은 그대로 카드
+  if (HINT_HONORIFIC.test(b.join("")) && !HINT_HONORIFIC.test(a.join(""))) return true; // 낱말 수가 달라져도 높임 낱말이 새로 생기면 교체
+  if (a.length !== b.length) return false;
+  return a.some((x, i) => {
+    const y = b[i];
+    if (x === y) return false;
+    if (HINT_HONORIFIC.test(y) && !HINT_HONORIFIC.test(x)) return true;
+    if (x.length !== y.length) return true;
+    return [...x].some((ch, k) => {
+      if (ch === y[k]) return false;
+      const p = hintJamo(ch), q = hintJamo(y[k]);
+      return !!(p && q) && p.filter((v, j) => v !== q[j]).length >= 2;
+    });
+  });
+}
 function parseHintLine(line) {
   const m = line.trim().match(/^(?:[-*•>]\s*)?(?:\*\*)?힌트\s*▶(?:\*\*)?\s*(.*)$/);
   if (!m) return null;
@@ -35892,6 +35916,7 @@ function parseHintLine(line) {
   if (orig === fixed) return { skip: true }; // 고친 것이 없으면 지적하지 않음
   const mask = /[_＿○◯□●]|…|\.{3}/;
   if (mask.test(fixed) && !mask.test(orig)) return { orig, fixed: null, hint: HINT_GENERIC }; // ✅ V654: 가려져 온 고친 문장은 보여 주지 않음
+  if (hintIsWordSwap(orig, fixed)) return { skip: true }; // ✅ V657: 높임말·낱말 교체는 글자 힌트 카드를 만들지 않음
   return { orig, fixed, hint: writeHint(orig, fixed) };
 }
 // ✅ V653: 힌트 카드의 정답이 카드 밖에서 먼저 보이지 않게 함 (지시문이 안 지켜져도 코드에서 막음)
