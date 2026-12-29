@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "658";
+const APP_VERSION = "659";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -15536,11 +15536,11 @@ function VideoLearnSection({ onGoSpeak }) {
                 : <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 14, padding: 16, textAlign: "center" }}>이 영상은 아직 준비 중이에요.</div>}
             </div>
             <div style={{ padding: "10px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
-              {typeof onGoSpeak === "function" && (
+              {typeof onGoSpeak === "function" && playing.host !== "youtube" && ( /* ✅ V659: 초급 영상 창에는 화면을 옮기는 버튼을 두지 않는다 */
                 <button type="button" onClick={() => { closePlayer(false); onGoSpeak(); }}
                   style={{ width: "100%", background: "#fff", border: "1px dashed #2E75B6", color: "#2E75B6", borderRadius: 10, padding: "9px 12px", fontWeight: 700, cursor: "pointer" }}>🗣️ 한글 친구에서 말해 보기 (선택)</button>
               )}
-              {openUrl && <a href={openUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: "#666", textAlign: "center" }}>영상이 보이지 않으면 새 창에서 열기</a>}
+              {openUrl && playing.host !== "youtube" && <a href={openUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: "#666", textAlign: "center" }}>영상이 보이지 않으면 새 창에서 열기</a>}
             </div>
           </div>
         </div>
