@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "657";
+const APP_VERSION = "658";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -15321,8 +15321,36 @@ const SELF_PACKS = [
 //   · 영상 목록은 아래 VIDEO_LESSONS 한 곳에서만 관리한다. 영상을 늘릴 때는 이 목록에 한 줄만 더한다(level·no·expr·host·id).
 //   · 시청 시간·완료 여부·5문장 과제를 기록하거나 채점하지 않는다. 영상은 필수가 아니고, 대화 내용도 저장하지 않는다.
 //   · 영상 창을 닫는 것과 다른 화면으로 가는 것은 다르다 — 창을 닫아도 앱의 다른 화면·입력·녹음 상태는 그대로 둔다.
-const VIDEO_LEVELS = [{ key: "mid", label: "중급" }];
+const VIDEO_LEVELS = [{ key: "beg", label: "초급" }, { key: "mid", label: "중급" }];
 const VIDEO_LESSONS = [
+  // ✅ V658: 초급 유튜브 쇼츠(세로). unit이 있으면 그 단원 화면에도 [영상 보기] 버튼이 나온다
+  { level: "beg", no: 1, expr: "저기요 / 잠깐만요", host: "youtube", id: "WmhDEzAKzJg" },
+  { level: "beg", no: 2, expr: "몇 시예요? / 며칠이에요?", host: "youtube", id: "m_0bD8vdQps", unit: "unit4" },
+  { level: "beg", no: 3, expr: "화장실 어디예요?", host: "youtube", id: "pyqGqpc8srU", unit: "unit4" },
+  { level: "beg", no: 4, expr: "물 주세요 / 도와주세요", host: "youtube", id: "gPxvNsUN_xs", unit: "unit16" },
+  { level: "beg", no: 5, expr: "아파요 / 괜찮아요", host: "youtube", id: "1nHg_L6NAig", unit: "unit3" },
+  { level: "beg", no: 6, expr: "배고파요 / 배불러요", host: "youtube", id: "ZSwceEhTgn4", unit: "unit3" },
+  { level: "beg", no: 7, expr: "더워요 / 추워요", host: "youtube", id: "StJWP4xsfhU", unit: "unit3b" },
+  { level: "beg", no: 8, expr: "알겠어요 / 모르겠어요", host: "youtube", id: "KfR_7l1lusg" },
+  { level: "beg", no: 9, expr: "좋아요 / 다음에 해요", host: "youtube", id: "CQrhCxK7OCI" },
+  { level: "beg", no: 10, expr: "우산 있어요? / 없어요", host: "youtube", id: "MD8aQG5F_To", unit: "unit2" },
+  { level: "beg", no: 11, expr: "여보세요 / 누구세요?", host: "youtube", id: "eoCKuS1b_n8" },
+  { level: "beg", no: 12, expr: "맛있어요 / 매워요", host: "youtube", id: "rnbW4ZqWuHk", unit: "unit3" },
+  { level: "beg", no: 13, expr: "어서 오세요 / 또 오세요", host: "youtube", id: "4rB5dvSv7B4", unit: "unit5" },
+  { level: "beg", no: 14, expr: "네 / 아니요", host: "youtube", id: "fdstlHiWrsI" },
+  { level: "beg", no: 15, expr: "잘 자 / 안녕히 주무세요", host: "youtube", id: "svpb4Q-WNlw", unit: "unit_honor" },
+  { level: "beg", no: 16, expr: "얼마예요? / 이거 주세요", host: "youtube", id: "4vqgIo0CrxY", unit: "unit4" },
+  { level: "beg", no: 17, expr: "축하해요 / 힘내세요", host: "youtube", id: "vrQc7cx4GCs" },
+  { level: "beg", no: 18, expr: "다녀오겠습니다 / 다녀왔습니다", host: "youtube", id: "WjgfR8q78FM" },
+  { level: "beg", no: 19, expr: "처음 뵙겠습니다 / 오랜만이에요", host: "youtube", id: "KH403nFTquY" },
+  { level: "beg", no: 20, expr: "죄송합니다 / 미안해", host: "youtube", id: "MmJjCS86qSE", unit: "unit_register" },
+  { level: "beg", no: 21, expr: "잘 먹겠습니다 / 잘 먹었습니다", host: "youtube", id: "9yL3YYQEn9Q" },
+  { level: "beg", no: 22, expr: "안녕히 가세요 / 안녕히 계세요", host: "youtube", id: "vp2VpmgwbOc", unit: "unit_honor" },
+  { level: "beg", no: 23, expr: "안녕 / 안녕하세요", host: "youtube", id: "kdQKSTeVRAo", unit: "unit_register" },
+  { level: "beg", no: 24, expr: "다시 말해 주세요", host: "youtube", id: "_mIBKii4wq8", unit: "unit16" },
+  { level: "beg", no: 25, expr: "고마워 / 고마워요 / 감사합니다", host: "youtube", id: "olXYCRxh7KQ", unit: "unit_register" },
+  { level: "beg", no: 26, expr: "고마워 vs 감사합니다", host: "youtube", id: "5aFYtg6GKSw", unit: "unit_register" },
+  { level: "beg", no: 27, expr: "네 vs 응", host: "youtube", id: "AueXb54YXWA", unit: "unit_register" },
   { level: "mid", no: 1,  expr: "-자마자 / -는 대로",                     host: "drive", id: "1xfTADJsVkBPgBYVSSHqYJRImZUlUhFHe" },
   { level: "mid", no: 2,  expr: "-아/어서 · -(으)니까 · -기 때문에",      host: "drive", id: "1YS8nrqvQ44evxLYxzJMzSJXp67gy5P5g" },
   { level: "mid", no: 3,  expr: "-느라고 · -는 바람에 · -는 통에 · 탓에", host: "drive", id: "1RIL14tyq_mf1F0qJPEVsqyyJRxQSkoGc" },
@@ -15346,8 +15374,10 @@ const VIDEO_LESSONS = [
 ];
 // 영상 주소는 목록의 id가 올바른 모양일 때만 만든다(그 밖의 값은 null → 화면에 '준비 중' 안내)
 function videoSafeId(v) { return v && v.host === "drive" && /^[A-Za-z0-9_-]{20,}$/.test(String(v.id || "")) ? String(v.id) : null; }
-function videoEmbedUrl(v) { const id = videoSafeId(v); return id ? "https://drive.google.com/file/d/" + id + "/preview" : null; }
-function videoOpenUrl(v) { const id = videoSafeId(v); return id ? "https://drive.google.com/file/d/" + id + "/view" : null; }
+// ✅ V658: 유튜브는 쿠키를 덜 쓰는 youtube-nocookie 주소로 끼워 넣는다
+function youtubeSafeId(v) { return v && v.host === "youtube" && /^[A-Za-z0-9_-]{11}$/.test(String(v.id || "")) ? String(v.id) : null; }
+function videoEmbedUrl(v) { const y = youtubeSafeId(v); if (y) return "https://www.youtube-nocookie.com/embed/" + y + "?playsinline=1&rel=0"; const id = videoSafeId(v); return id ? "https://drive.google.com/file/d/" + id + "/preview" : null; }
+function videoOpenUrl(v) { const y = youtubeSafeId(v); if (y) return "https://www.youtube.com/shorts/" + y; const id = videoSafeId(v); return id ? "https://drive.google.com/file/d/" + id + "/view" : null; }
 
 // ✅ V609: 영상 창의 [말해 보기]가 프리토킹 내용 영역으로 실제로 데려다 주도록 한다.
 //   탭 상태만 바꾸면(기본 탭이 이미 '프리토킹') 화면이 영상 목록 위치에 그대로 남기 때문에, 탭 내용 영역(#hc-tab-content)으로 스크롤하고 초점을 옮긴다.
@@ -15362,6 +15392,66 @@ function hcScrollToTabContent() {
       if (typeof el.focus === "function") el.focus({ preventScroll: true });
     } catch (e) {}
   }, 60);
+}
+
+// ✅ V658: 단원 화면의 [영상 보기] — 화면을 옮기지 않고 위에 작은 창으로만 재생한다(누르기 전에는 유튜브를 불러오지 않음)
+const UNIT_SHORTS_TX = {
+  ko: ["영상 보기", "닫기", "재생하면 기기가 YouTube(Google) 서버와 연결돼요."],
+  en: ["Watch video", "Close", "Playing connects your device to YouTube (Google)."],
+  vi: ["Xem video", "Đóng", "Khi phát, thiết bị của bạn sẽ kết nối với YouTube (Google)."],
+  zh: ["观看视频", "关闭", "播放时设备会连接到 YouTube（Google）。"],
+  ja: ["動画を見る", "閉じる", "再生すると端末が YouTube（Google）に接続します。"],
+  id: ["Tonton video", "Tutup", "Saat diputar, perangkat terhubung ke YouTube (Google)."],
+  ru: ["Смотреть видео", "Закрыть", "При воспроизведении устройство подключается к YouTube (Google)."],
+  th: ["ดูวิดีโอ", "ปิด", "เมื่อเล่น อุปกรณ์จะเชื่อมต่อกับ YouTube (Google)"],
+  mn: ["Видео үзэх", "Хаах", "Тоглуулахад төхөөрөмж YouTube (Google)-тэй холбогдоно."],
+  uz: ["Videoni ko'rish", "Yopish", "Ijro etilganda qurilma YouTube (Google) ga ulanadi."],
+};
+function UnitShorts({ unit, lang }) {
+  const [playing, setPlaying] = useState(null);
+  const openerRef = useRef(null);
+  const closeRef = useRef(null);
+  const tx = UNIT_SHORTS_TX[(lang && lang.code) || "ko"] || UNIT_SHORTS_TX.en;
+  const list = VIDEO_LESSONS.filter(v => v.unit === unit);
+  const close = () => setPlaying(null);
+  useEffect(() => {
+    if (!playing) return;
+    try { closeRef.current && closeRef.current.focus({ preventScroll: true }); } catch (e) {}
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      try { openerRef.current && openerRef.current.focus({ preventScroll: true }); } catch (e) {}
+    };
+  }, [playing]);
+  if (!list.length) return null;
+  const embed = playing ? videoEmbedUrl(playing) : null;
+  return (
+    <div style={{ marginBottom: 14 }}>
+      {list.map(v => (
+        <button key={v.id} type="button" onClick={(e) => { openerRef.current = e.currentTarget; setPlaying(v); }}
+          style={{ display: "block", width: "100%", textAlign: "left", marginBottom: 6, background: "#fff", color: "#1F4E79", border: "1px solid #2E75B6", borderRadius: 10, padding: "9px 12px", fontSize: 13, fontWeight: 700, cursor: "pointer", wordBreak: "keep-all" }}>
+          📺 {tx[0]}: {v.expr}
+        </button>
+      ))}
+      {playing && (
+        <div role="dialog" aria-modal="true" aria-label={playing.expr} onClick={(e) => { if (e.target === e.currentTarget) close(); }}
+          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.88)", zIndex: 9000, display: "flex", alignItems: "center", justifyContent: "center", padding: 12, boxSizing: "border-box" }}>
+          <div style={{ width: "100%", maxWidth: 360, maxHeight: "100%", overflowY: "auto", background: "#fff", borderRadius: 14 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", background: "linear-gradient(135deg,#2E75B6,#1A3A5C)", color: "#fff" }}>
+              <div style={{ flex: 1, fontSize: 14, fontWeight: 800, lineHeight: 1.4, wordBreak: "keep-all" }}>📺 {playing.expr}</div>
+              <button ref={closeRef} type="button" onClick={close}
+                style={{ background: "rgba(255,255,255,0.2)", border: "none", color: "#fff", borderRadius: 20, padding: "8px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{tx[1]}</button>
+            </div>
+            <div style={{ position: "relative", width: "min(100%, 39vh)", aspectRatio: "9 / 16", margin: "0 auto", background: "#000" }}>
+              {embed && <iframe key={playing.id} src={embed} title={playing.expr} allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} />}
+            </div>
+            <div style={{ padding: "8px 14px", fontSize: 11, color: "#777", lineHeight: 1.6 }}>{tx[2]}</div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 function VideoLearnSection({ onGoSpeak }) {
@@ -15406,10 +15496,10 @@ function VideoLearnSection({ onGoSpeak }) {
     <div style={{ marginTop: 10, background: "#fff", border: "1px solid #D6E4F5", borderRadius: 14, padding: "14px 16px" }}>
       <div style={{ fontSize: 15, fontWeight: 800, color: "#1F4E79" }}>🎬 영상으로 배우기 <span style={{ fontSize: 11, fontWeight: 700, color: "#2E75B6" }}>골라서 보기</span></div>
       <div style={{ fontSize: 12, color: "#777", marginTop: 4, lineHeight: 1.6 }}>헷갈리는 표현을 짧은 영상으로 살펴봐요. 보고 싶은 것만 골라서, 몇 번이든 다시 봐도 돼요.</div>
-      <div style={{ fontSize: 11, color: "#999", marginTop: 4, lineHeight: 1.6 }}>영상은 Google Drive에서 재생돼요. 재생하는 동안 기기가 Google 서버와 직접 연결돼요.</div>{/* ✅ V609 */}
+      <div style={{ fontSize: 11, color: "#999", marginTop: 4, lineHeight: 1.6 }}>초급 영상은 YouTube, 중급 영상은 Google Drive에서 재생돼요. 재생하는 동안 기기가 Google 서버와 직접 연결돼요.</div>{/* ✅ V609 */}
       <button type="button" aria-expanded={expanded} onClick={() => setExpanded(x => !x)}
         style={{ marginTop: 10, width: "100%", background: expanded ? "#EBF3FB" : "#2E75B6", color: expanded ? "#1F4E79" : "#fff", border: "none", borderRadius: 10, padding: "10px 12px", fontWeight: 800, cursor: "pointer" }}>
-        {expanded ? "영상 목록 접기 ▲" : "영상 " + VIDEO_LESSONS.length + "편 보기 ▼"}
+        {expanded ? "영상 목록 접기 ▲" : VIDEO_LEVELS.map(l => l.label + " " + VIDEO_LESSONS.filter(v => v.level === l.key).length + "편").join(" · ") + " 보기 ▼"}
       </button>
       {expanded && (
         <div>
@@ -15434,13 +15524,13 @@ function VideoLearnSection({ onGoSpeak }) {
         <div role="dialog" aria-modal="true" aria-label={"영상 " + playing.no + "번 " + playing.expr} ref={dialogRef} onKeyDown={onDialogKeyDown}
           onClick={(e) => { if (e.target === e.currentTarget) closePlayer(); }}
           style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.88)", zIndex: 9000, /* ✅ V609: 둘러보기 하단 배너(8888)보다 위, 앱의 9999·10000대 알림창보다는 아래 */ display: "flex", alignItems: "center", justifyContent: "center", padding: 12, boxSizing: "border-box" }}>
-          <div style={{ width: "100%", maxWidth: 720, maxHeight: "100%", overflowY: "auto", background: "#fff", borderRadius: 14 }}>
+          <div style={{ width: "100%", maxWidth: playing.host === "youtube" ? 360 : 720, maxHeight: "100%", overflowY: "auto", background: "#fff", borderRadius: 14 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", background: "linear-gradient(135deg,#2E75B6,#1A3A5C)", color: "#fff" }}>
               <div style={{ flex: 1, fontSize: 14, fontWeight: 800, lineHeight: 1.4, wordBreak: "keep-all" }}>🎬 {playing.no}. {playing.expr}</div>
               <button ref={closeBtnRef} type="button" onClick={() => closePlayer()}
                 style={{ background: "rgba(255,255,255,0.2)", border: "none", color: "#fff", borderRadius: 20, padding: "6px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>닫기</button>
             </div>
-            <div style={{ position: "relative", width: "100%", paddingTop: "56.25%", background: "#000" }}>
+            <div style={playing.host === "youtube" ? { position: "relative", width: "min(100%, 39vh)", aspectRatio: "9 / 16", margin: "0 auto", background: "#000" } : { position: "relative", width: "100%", paddingTop: "56.25%", background: "#000" }}>
               {embed
                 ? <iframe key={playing.no} src={embed} title={"영상 " + playing.no + "번 " + playing.expr} allow="autoplay; fullscreen" allowFullScreen style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} />
                 : <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 14, padding: 16, textAlign: "center" }}>이 영상은 아직 준비 중이에요.</div>}
@@ -26752,6 +26842,7 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
               <div>· 적다 → <b>적습니다</b> &nbsp;/&nbsp; 적습니까?</div>
             </div>
           </div>
+          <UnitShorts key="unit2" unit="unit2" lang={lang} />{/* ✅ V658 */}
           <div style={{background:"#E3F2FD", borderRadius:10, padding:"8px 14px", marginBottom:14, fontSize:12, color:"#1565C0"}}>💡 {ruleText}</div>
           <div style={{background:"white", borderRadius:16, border:"2px solid #A5D6A7", padding:"20px 18px", marginBottom:16, boxShadow:"0 2px 12px #00C89622"}}>
             <div style={{fontSize:11, fontWeight:800, color:"#595959", marginBottom:8}}>🌏 {vi?"Câu tiếng mẹ đẻ":en?"Native sentence":(!lang||lang.code==="ko")?"영어 힌트":"English hint"}</div>
@@ -27044,6 +27135,7 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
               <div>· <b>ㅡ탈락</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ 크다 → 큽<b>니다</b></div>
             </div>
           </div>
+          <UnitShorts key="unit3" unit="unit3" lang={lang} />{/* ✅ V658 */}
           <div style={{background:"#E3F2FD", borderRadius:10, padding:"8px 14px", marginBottom:14, fontSize:12, color:"#1565C0"}}>💡 {ruleText}</div>
           <div style={{background:"white", borderRadius:16, border:"2px solid #CE93D8", padding:"20px 18px", marginBottom:16, boxShadow:"0 2px 12px #9C27B022"}}>
             <div style={{fontSize:11, fontWeight:800, color:"#595959", marginBottom:8}}>🌏 {vi?"Câu tiếng mẹ đẻ":en?"Native sentence":(!lang||lang.code==="ko")?"영어 힌트":"English hint"}</div>
@@ -27159,6 +27251,7 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
               <div>&nbsp;&nbsp;예: 춥다 → 춥<b>습니다</b> &nbsp;/&nbsp; 어렵다 → 어렵<b>습니다</b></div>
             </div>
           </div>
+          <UnitShorts key="unit3b" unit="unit3b" lang={lang} />{/* ✅ V658 */}
           <div style={{background:"#E3F2FD", borderRadius:10, padding:"8px 14px", marginBottom:14, fontSize:12, color:"#1565C0"}}>💡 {ruleText}</div>
           <div style={{background:"white", borderRadius:16, border:"2px solid #9FA8DA", padding:"20px 18px", marginBottom:16, boxShadow:"0 2px 12px #3F51B522"}}>
             <div style={{fontSize:11, fontWeight:800, color:"#595959", marginBottom:8}}>🌏 {vi?"Câu tiếng mẹ đẻ":en?"Native sentence":(!lang||lang.code==="ko")?"영어 힌트":"English hint"}</div>
@@ -27544,6 +27637,7 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
               <div>· <b>어떤</b>: 어떤 종류 &nbsp;·&nbsp; <b>얼마나/몇</b>: 정도·수량</div>
             </div>
           </div>
+          <UnitShorts key="unit4" unit="unit4" lang={lang} />{/* ✅ V658 */}
           <div style={{background:"#E3F2FD", borderRadius:10, padding:"8px 14px", marginBottom:14, fontSize:12, color:"#1565C0"}}>💡 {ruleText}</div>
           <div style={{background:"white", borderRadius:16, border:"2px solid #A5D6A7", padding:"20px 18px", marginBottom:16, boxShadow:"0 2px 12px #43A04722"}}>
             <div style={{fontSize:11, fontWeight:800, color:"#595959", marginBottom:8}}>🌏 {vi?"Câu tiếng mẹ đẻ":en?"Native sentence":(!lang||lang.code==="ko")?"영어 힌트":"English hint"}</div>
@@ -27700,6 +27794,7 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
               <div>· 먹다 높임: <b>드세요</b> (불규칙)</div>
             </div>
           </div>
+          <UnitShorts key="unit5" unit="unit5" lang={lang} />{/* ✅ V658 */}
           <div style={{background:"#E3F2FD", borderRadius:10, padding:"8px 14px", marginBottom:14, fontSize:12, color:"#1565C0"}}>💡 {ruleText}</div>
           <div style={{background:"white", borderRadius:16, border:"2px solid #FFCC80", padding:"20px 18px", marginBottom:16, boxShadow:"0 2px 12px #FB8C0022"}}>
             <div style={{fontSize:11, fontWeight:800, color:"#595959", marginBottom:8}}>🌏 {vi?"Câu tiếng mẹ đẻ":en?"Native sentence":(!lang||lang.code==="ko")?"영어 힌트":"English hint"}</div>
@@ -29607,6 +29702,7 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
               <div>· <b>아/어 주세요</b>: {vi?'xin hãy làm':en?'please do':'해 주세요 (부탁)'}</div><div>· <b>아/어 주시겠어요?</b>: {vi?'có thể làm giúp không?':en?'could you...? (polite)':'주시겠어요? (정중 부탁)'}</div>
             </div>
           </div>
+          <UnitShorts key="unit16" unit="unit16" lang={lang} />{/* ✅ V658 */}
           <div style={{background:"#FFF8E1", borderRadius:10, padding:"8px 14px", marginBottom:14, fontSize:12, color:"#F57F17"}}>💡 {ruleText16}</div>
           <div style={{background:"white", borderRadius:16, border:`2px solid #FFD54F`, padding:"20px 18px", marginBottom:16, boxShadow:"0 2px 12px #F57F1722"}}>
             <div style={{fontSize:11, fontWeight:800, color:"#595959", marginBottom:8}}>🌏 {vi?"Câu tiếng mẹ đẻ":en?"Native sentence":(!lang||lang.code==="ko")?"영어 힌트":"English hint"}</div>
@@ -32792,6 +32888,7 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
             <div style={{fontSize:13, color:"#555"}}>{ruleText}</div>
           </div>
 
+          <UnitShorts key="unit_honor" unit="unit_honor" lang={lang} />{/* ✅ V658 */}
           <div style={{background:"#F3F3F3", borderRadius:8, padding:"6px 12px", marginBottom:10, fontSize:12, color:"#777"}}>
             <span style={{fontWeight:700, color:C_HON.accent}}>📌 </span>{cardRule}
           </div>
@@ -34664,6 +34761,7 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
             <div style={{fontSize:13, color:"#555"}}>{ruleText}</div>
           </div>
 
+          <UnitShorts key="unit_register" unit="unit_register" lang={lang} />{/* ✅ V658 */}
           <div style={{background:"#F3F3F3", borderRadius:8, padding:"6px 12px", marginBottom:10, fontSize:12, color:"#777"}}>
             <span style={{fontWeight:700, color:"#283593"}}>📌 </span>{cardRule}
           </div>
