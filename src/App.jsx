@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "663";
+const APP_VERSION = "664";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -611,6 +611,12 @@ const UI_TRANSLATIONS = {
   "어휘 출력·화용 능력·다의어·담화 단위·사회언어학적 적절성":{ko:"어휘 출력·화용 능력·다의어·담화 단위·사회언어학적 적절성",vi:"Sản sinh từ vựng·Năng lực dụng học·Từ đa nghĩa·Đơn vị diễn ngôn·Tính phù hợp ngôn ngữ xã hội",en:"Vocabulary production·Pragmatics·Polysemy·Discourse units·Sociolinguistic appropriateness",zh:"词汇输出·语用能力·多义词·话语单位·社会语言学恰当性",ja:"語彙産出·語用能力·多義語·談話単位·社会言語学的適切性",id:"Produksi kosakata·Kompetensi pragmatik·Polisemi·Unit wacana·Kesesuaian sosiolinguistik",ru:"Продукция лексики·Прагматическая компетенция·Полисемия·Единицы дискурса·Социолингвистическая уместность",th:"การผลิตคำศัพท์·ความสามารถเชิงวัจนปฏิบัติ·คำหลายความหมาย·หน่วยวัจนกรรม·ความเหมาะสมทางสังคมภาษาศาสตร์",mn:"Үгсийн сангийн гаргалт·Прагматик чадвар·Олон утгат үг·Ярианы нэгж·Нийгэм хэл шинжлэлийн тохиромж",uz:"Lug'at ishlab chiqarish·Pragmatik kompetensiya·Ko'p ma'nolilik·Diskurs birliklari·Sotsiolingvistik moslik",es:"Producción de vocabulario·Competencia pragmática·Polisemia·Unidades del discurso·Adecuación sociolingüística",fr:"Production lexicale·Compétence pragmatique·Polysémie·Unités de discours·Adéquation sociolinguistique",ne:"शब्दावली उत्पादन·व्यावहारिक क्षमता·बहुअर्थी शब्द·प्रवचन एकाइ·समाजभाषिक उपयुक्तता",de:"Wortschatzproduktion·Pragmatische Kompetenz·Polysemie·Diskurseinheiten·Soziolinguistische Angemessenheit",km:"ការបង្កើតវាក្យសព្ទ · សមត្ថភាពប្រើភាសាតាមស្ថានភាព · ពាក្យច្រើនអត្ថន័យ · ឯកតាសន្ទនា · ភាពសមរម្យតាមសង្គម-ភាសា"},
   "TOPIK Ⅰ · Ⅱ":{ko:"TOPIK Ⅰ · Ⅱ",vi:"TOPIK Ⅰ · Ⅱ",en:"TOPIK Ⅰ · Ⅱ",zh:"TOPIK Ⅰ · Ⅱ",ja:"TOPIK Ⅰ · Ⅱ",id:"TOPIK Ⅰ · Ⅱ",ru:"TOPIK Ⅰ · Ⅱ",th:"TOPIK Ⅰ · Ⅱ",mn:"TOPIK Ⅰ · Ⅱ",uz:"TOPIK Ⅰ · Ⅱ",es:"TOPIK Ⅰ · Ⅱ",fr:"TOPIK Ⅰ · Ⅱ",ne:"TOPIK Ⅰ · Ⅱ",de:"TOPIK Ⅰ · Ⅱ",km:"TOPIK Ⅰ · Ⅱ"},
   "각 3회차 · AI 자동채점":{ko:"각 3회차 · AI 자동채점",vi:"Mỗi phần 3 lượt · AI tự động chấm điểm",en:"3 sessions each · AI auto-grading",zh:"各3次 · AI自动评分",ja:"各3回 · AI自動採点",id:"Masing-masing 3 sesi · Penilaian otomatis",ru:"По 3 попытки · Автопроверка ИИ",th:"อย่างละ 3 ครั้ง · ตรวจอัตโนมัติด้วย AI",mn:"Тус бүр 3 удаа · AI автомат үнэлгээ",uz:"Har biri 3 marta · AI avtomatik baholash",es:"3 sesiones cada uno · Calificación automática con IA",fr:"3 sessions chacun · Correction automatique par IA",ne:"प्रत्येक 3 पटक · AI स्वचालित मूल्याङ्कन",de:"Je 3 Durchgänge · KI-Auto-Bewertung",km:"៣ លើក ក្នុងមួយកម្រិត · AI ដាក់ពិន្ទុដោយស្វ័យប្រវត្តិ"},
+  "이런 분께 맞아요: 5단계 「한국사회 이해」를 준비하는 분":{"ko":"이런 분께 맞아요: 5단계 「한국사회 이해」를 준비하는 분","vi":"Phù hợp với người đang chuẩn bị cấp 5 “Hiểu về xã hội Hàn Quốc”","zh":"适合正在准备第5阶段“理解韩国社会”的人","en":"Best for people preparing Level 5, “Understanding Korean Society”","ja":"こんな方に:第5段階「韓国社会理解」を準備している方","id":"Cocok untuk yang mempersiapkan Tingkat 5 “Memahami Masyarakat Korea”","ru":"Подходит тем, кто готовится к 5-му уровню «Понимание корейского общества»","th":"เหมาะสำหรับผู้ที่เตรียมระดับ 5 “ความเข้าใจสังคมเกาหลี”","mn":"5-р шатны «Солонгосын нийгмийг ойлгох»-д бэлтгэж буй хүмүүст тохиромжтой","uz":"5-bosqich “Koreya jamiyatini tushunish”ga tayyorlanayotganlar uchun mos","es":"Ideal para quienes preparan el Nivel 5 «Comprensión de la sociedad coreana»","fr":"Pour les personnes qui préparent le niveau 5 « Comprendre la société coréenne »","ne":"स्तर ५ “कोरियाली समाजको बुझाइ” को तयारी गर्नेहरूका लागि उपयुक्त","de":"Passend für alle, die Stufe 5 „Koreanische Gesellschaft verstehen“ vorbereiten","km":"សាកសមសម្រាប់អ្នកដែលកំពុងត្រៀមកម្រិតទី៥ «ការយល់ដឹងអំពីសង្គមកូរ៉េ»"},
+  "아직 0~4단계라면":{"ko":"아직 0~4단계라면","vi":"Nếu bạn còn ở cấp 0–4","zh":"如果还在0~4阶段","en":"If you are still at Level 0–4","ja":"まだ0〜4段階なら","id":"Jika masih di Tingkat 0–4","ru":"Если вы пока на уровне 0–4","th":"หากยังอยู่ระดับ 0–4","mn":"Хэрэв 0–4-р шатанд байгаа бол","uz":"Hali 0–4 bosqichda bo‘lsangiz","es":"Si aún está en el Nivel 0–4","fr":"Si vous êtes encore au niveau 0 à 4","ne":"यदि अझै स्तर ०–४ मा हुनुहुन्छ भने","de":"Wenn Sie noch auf Stufe 0–4 sind","km":"ប្រសិនបើអ្នកនៅកម្រិត ០–៤"},
+  "기초 과정부터 하기 →":{"ko":"기초 과정부터 하기 →","vi":"Học từ khóa cơ bản →","zh":"从基础课程开始 →","en":"Start with the basic course →","ja":"基礎コースから始める →","id":"Mulai dari kursus dasar →","ru":"Начать с базового курса →","th":"เริ่มจากหลักสูตรพื้นฐาน →","mn":"Суурь хичээлээс эхлэх →","uz":"Asosiy kursdan boshlash →","es":"Empezar por el curso básico →","fr":"Commencer par le cours de base →","ne":"आधारभूत कोर्सबाट सुरु गर्ने →","de":"Mit dem Grundkurs beginnen →","km":"ចាប់ផ្តើមពីវគ្គមូលដ្ឋាន →"},
+  "한 문제 먼저 풀어보기":{"ko":"한 문제 먼저 풀어보기","vi":"Làm thử một câu trước","zh":"先试做一道题","en":"Try one question first","ja":"まず1問解いてみる","id":"Coba satu soal dulu","ru":"Сначала решить один вопрос","th":"ลองทำหนึ่งข้อก่อน","mn":"Эхлээд нэг асуулт бодож үзэх","uz":"Avval bitta savolni yechib ko‘ring","es":"Probar primero una pregunta","fr":"Essayer d’abord une question","ne":"पहिले एउटा प्रश्न गरेर हेर्नुहोस्","de":"Zuerst eine Frage ausprobieren","km":"សាកធ្វើមួយសំណួរសិន"},
+  "맞았어요! 이런 문제를 연습해요.":{"ko":"맞았어요! 이런 문제를 연습해요.","vi":"Đúng rồi! Bạn sẽ luyện những câu như thế này.","zh":"答对了!这里练习的就是这类题。","en":"Correct! You will practice questions like this.","ja":"正解です!こういう問題を練習します。","id":"Benar! Anda akan berlatih soal seperti ini.","ru":"Верно! Здесь вы тренируетесь на таких вопросах.","th":"ถูกต้อง! คุณจะได้ฝึกข้อสอบแบบนี้","mn":"Зөв! Иймэрхүү асуултууд дадлагажина.","uz":"To‘g‘ri! Shunday savollarni mashq qilasiz.","es":"¡Correcto! Practicará preguntas como esta.","fr":"Bonne réponse ! Vous vous entraînerez sur ce type de question.","ne":"सही! यस्तै प्रश्नहरू अभ्यास गर्नुहुन्छ।","de":"Richtig! Solche Fragen üben Sie hier.","km":"ត្រឹមត្រូវ! អ្នកនឹងអនុវត្តសំណួរបែបនេះ។"},
+  "아쉬워요. 정답: 「{a}」":{"ko":"아쉬워요. 정답: 「{a}」","vi":"Chưa đúng. Đáp án là “{a}”.","zh":"很遗憾,正确答案是“{a}”。","en":"Not quite. The answer is “{a}”.","ja":"残念。正解は「{a}」です。","id":"Belum tepat. Jawabannya “{a}”.","ru":"Неверно. Правильный ответ: «{a}».","th":"ยังไม่ถูก คำตอบคือ “{a}”","mn":"Буруу байна. Зөв хариулт: «{a}».","uz":"Noto‘g‘ri. To‘g‘ri javob: “{a}”.","es":"No es correcto. La respuesta es «{a}».","fr":"Pas tout à fait. La réponse est « {a} ».","ne":"मिलेन। सही उत्तर “{a}” हो।","de":"Nicht ganz. Die Antwort ist „{a}“.","km":"មិនទាន់ត្រូវទេ។ ចម្លើយគឺ «{a}»។"},
   "앱에서 공부한 것은 사회통합프로그램 이수로 인정되지 않아요.":{"ko":"앱에서 공부한 것은 사회통합프로그램 이수로 인정되지 않아요.","vi":"Việc học trên ứng dụng này không được công nhận là đã hoàn thành Chương trình hòa nhập xã hội (KIIP).","zh":"在本应用中学习,不会被认定为完成社会统合项目(KIIP)。","en":"Studying in this app does not count as completing the Social Integration Program (KIIP).","ja":"このアプリで学習しても、社会統合プログラム(KIIP)の履修とは認められません。","id":"Belajar di aplikasi ini tidak dihitung sebagai menyelesaikan Program Integrasi Sosial (KIIP).","ru":"Учёба в этом приложении не засчитывается как прохождение Программы социальной интеграции (KIIP).","th":"การเรียนในแอปนี้ไม่นับว่าผ่านโปรแกรมบูรณาการทางสังคม (KIIP)","mn":"Энэ апп дээр суралцсан нь Нийгмийн эв нэгдлийн хөтөлбөр (KIIP)-ийг дүүргэсэнд тооцогдохгүй.","uz":"Ushbu ilovada o'qish Ijtimoiy integratsiya dasturini (KIIP) tugatgan deb hisoblanmaydi.","es":"Estudiar en esta aplicación no cuenta como haber completado el Programa de Integración Social (KIIP).","fr":"Étudier dans cette application ne vaut pas validation du Programme d'intégration sociale (KIIP).","ne":"यो एपमा पढेको कुरा सामाजिक एकीकरण कार्यक्रम (KIIP) पूरा गरेको मानिँदैन।","de":"Das Lernen in dieser App gilt nicht als Abschluss des Sozialintegrationsprogramms (KIIP).","km":"ការសិក្សាក្នុងកម្មវិធីនេះ មិនត្រូវបានរាប់ថាបានបញ្ចប់កម្មវិធីសមាហរណកម្មសង្គម (KIIP) ទេ។"},
   "KIIP 5단계와 같은 길이에요":{ko:"KIIP 5단계와 같은 길이에요",vi:"Có độ dài tương đương KIIP cấp 5",en:"It's the same length as KIIP Level 5",zh:"与KIIP五级长度相同",ja:"KIIP5段階と同じ長さです",id:"Panjangnya sama dengan KIIP Tahap 5",ru:"По объёму это как 5-й уровень KIIP",th:"ความยาวเท่ากับ KIIP ระดับ 5",mn:"KIIP 5-р шаттай ижил урттай",uz:"KIIP 5-bosqich bilan bir xil uzunlikda",es:"Tiene la misma extensión que el Nivel 5 de KIIP",fr:"C'est la même durée que le niveau 5 du KIIP",ne:"यो KIIP चरण 5 जत्तिकै लामो छ",de:"Genauso lang wie KIIP Stufe 5",km:"មានរយៈពេលដូច KIIP កម្រិតទី ៥"},
   "KIIP 5단계":{ko:"KIIP 5단계",vi:"KIIP cấp 5",en:"KIIP Level 5",zh:"KIIP五级",ja:"KIIP5段階",id:"KIIP Tahap 5",ru:"KIIP уровень 5",th:"KIIP ระดับ 5",mn:"KIIP 5-р шат",uz:"KIIP 5-bosqich",es:"KIIP Nivel 5",fr:"KIIP niveau 5",ne:"KIIP चरण 5",de:"KIIP Stufe 5",km:"KIIP កម្រិតទី ៥"},
@@ -39144,7 +39150,9 @@ function buildKiipEssayPrompt(title, guide, text) {
 출력 형식: {"score":정수,"good_point":"...","deductions":[{"reason":"...","detail":"..."}],"disclaimer":"이 채점은 한글친구 자체 채점이며, 실제 KIIP 종합평가 결과와 다를 수 있습니다."}`;
 }
 
-function KiipTab({ user, onFocusChange }) {
+function KiipTab({ user, onFocusChange, lang, onGoBasics }) {
+  const [tryPick, setTryPick] = useState(null); // ✅ V664: 첫 화면 맛보기 한 문제
+  const [tryOpen, setTryOpen] = useState(false);
   const [view, setView] = useState("menu"); // menu | units | setSelect | exam | result
   const [selUnit, setSelUnit] = useState(null);
   const [selSet, setSelSet] = useState(null);
@@ -39210,7 +39218,33 @@ function KiipTab({ user, onFocusChange }) {
     return (
       <div style={{maxWidth:480,margin:"0 auto",padding:"24px 16px 60px"}}>
         <div style={{fontSize:20,fontWeight:900,color:"#2E9E6B",marginBottom:6}}>🇰🇷 KIIP 사회통합프로그램</div>
-        <div style={{fontSize:13,color:"#888",marginBottom:24}}>실제 KIIP 시험이 아닌 한글친구 자체 학습·연습 자료입니다</div>
+        <div style={{fontSize:13,color:"#888",marginBottom:14}}>실제 KIIP 시험이 아닌 한글친구 자체 학습·연습 자료입니다</div>
+        {/* ✅ V664: 「이게 내 시험에 도움이 될까?」에 첫 화면에서 답하기 — 대상·다른 단계 길·이수 불인정·한 문제 */}
+        <div style={{background:"#F2FBF7",border:"1.5px solid #BFE8D6",borderRadius:16,padding:"14px 16px",marginBottom:14}}>
+          <div style={{fontSize:13,fontWeight:900,color:"#1E6B47",lineHeight:1.6}}>✅ {txUI("이런 분께 맞아요: 5단계 「한국사회 이해」를 준비하는 분", lang)}</div>
+          <div style={{fontSize:12,color:"#555",marginTop:10,marginBottom:6}}>🌱 {txUI("아직 0~4단계라면", lang)}</div>
+          <button type="button" onClick={onGoBasics} style={{width:"100%",minHeight:44,background:"white",border:"1.5px solid #2E9E6B",borderRadius:12,color:"#1E6B47",fontSize:13,fontWeight:800,cursor:"pointer"}}>{txUI("기초 과정부터 하기 →", lang)}</button>
+          <div style={{fontSize:12,color:"#8A4B00",fontWeight:700,lineHeight:1.6,marginTop:10}}>⚠️ {txUI("앱에서 공부한 것은 사회통합프로그램 이수로 인정되지 않아요.", lang)}</div>
+        </div>
+        {(()=>{
+          const q = KIIP_DATA["1"].sets["A"].objective[1];
+          if (!tryOpen) return (
+            <button type="button" onClick={()=>setTryOpen(true)} style={{width:"100%",minHeight:48,background:"white",border:"2px solid #7C3AED",borderRadius:16,color:"#5B21B6",fontSize:14,fontWeight:900,cursor:"pointer",marginBottom:14}}>✏️ {txUI("한 문제 먼저 풀어보기", lang)}</button>
+          );
+          return (
+            <div style={{border:"2px solid #7C3AED",borderRadius:16,padding:"14px 16px",marginBottom:14}}>
+              <div style={{fontSize:14,fontWeight:800,color:"#2D2250",marginBottom:10,lineHeight:1.6}}>{q.question}</div>
+              {q.choices.map((c,i)=>(
+                <button type="button" key={i} onClick={()=>setTryPick(i)} style={{display:"block",width:"100%",minHeight:44,textAlign:"left",padding:"8px 12px",marginBottom:6,borderRadius:10,cursor:"pointer",fontSize:13,
+                  border:`1.5px solid ${tryPick===null?"#ddd":i===q.answer?"#2E9E6B":i===tryPick?"#c0392b":"#ddd"}`,
+                  background:tryPick!==null&&i===q.answer?"#E8F5EE":"white"}}>{["①","②","③","④"][i]} {c}</button>
+              ))}
+              {tryPick!==null && <div role="status" style={{fontSize:13,fontWeight:800,marginTop:6,color:tryPick===q.answer?"#1E6B47":"#c0392b"}}>
+                {tryPick===q.answer ? txUI("맞았어요! 이런 문제를 연습해요.", lang) : txv("아쉬워요. 정답: 「{a}」", lang?.code, {a:q.choices[q.answer]})}
+              </div>}
+            </div>
+          );
+        })()}
         <button onClick={()=>setView("units")} style={{width:"100%",background:"linear-gradient(135deg,#2E9E6B,#00A878)",color:"white",border:"none",borderRadius:16,padding:"20px",fontSize:15,fontWeight:900,cursor:"pointer",marginBottom:14,textAlign:"left"}}>
           📝 단원별 시험 (1~50과)<br/><span style={{fontSize:12,fontWeight:600,opacity:.9}}>과별 A형·B형, 객관식+구술형+작문형</span>
         </button>
@@ -45700,7 +45734,7 @@ export default function App() {
         {tab==="tutor"&&<TutorTab level={level} uid={user.uid}/>}
         {tab==="game"&&<GameTab level={level} midLevel={midLevel} uid={user.uid} reviewModule={reviewModule} reviewNonce={reviewNonce} midModulesFirestore={midModulesFirestore} gradeRevealMode={gradeRevealMode}
           onChangeGradeRevealMode={(v)=>{ setGradeRevealMode(v); updateDoc(doc(db,"users",user.uid), { gradeRevealMode: v }).catch(()=>{}); }}/>}
-        {tab==="kiip"&&<KiipTab user={user} onFocusChange={setKiipFocus}/>}
+        {tab==="kiip"&&<KiipTab user={user} onFocusChange={setKiipFocus} lang={{code: hlc}} onGoBasics={()=>{setLevel("beg");setMidLevel(false);setBrowseMode(false);setBegReady(false);}}/>}
         {tab==="topik"&&<TopikCertTab user={user} onGoToKiip={()=>setTab("kiip")}/>}
 
         {helpLineEl}{helpSheetEl}{/* ✅ V641: 선생님·기관이세요? */}
