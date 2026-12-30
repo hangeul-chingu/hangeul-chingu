@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "665";
+const APP_VERSION = "666";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -2002,7 +2002,7 @@ function AuthScreen({ onLogin, lang, onSignupBusy }) {
         {/* 로그인 / 회원가입 탭 */}
         <div style={{display:"flex",background:"#f5f5f5",borderRadius:12,padding:4,marginBottom:20}}>
           {[["login",at("login")],["signup",at("signup")]].map(([k,l])=>(
-            <button key={k} onClick={()=>{setTab(k);setError("");setDataOwnershipAgreed(false);setEmailAgreed(false);}} style={{flex:1,padding:"9px 0",border:"none",borderRadius:10,background:tab===k?"white":"transparent",fontWeight:tab===k?800:500,color:tab===k?C.pink:"#999",cursor:"pointer",fontSize:14,transition:"all .2s"}}>{l}</button>
+            <button key={k} onClick={()=>{setTab(k);setError("");setEmailAgreed(false);}} style={{flex:1,padding:"9px 0",border:"none",borderRadius:10,background:tab===k?"white":"transparent",fontWeight:tab===k?800:500,color:tab===k?C.pink:"#999",cursor:"pointer",fontSize:14,transition:"all .2s"}}>{l}</button>
           ))}
         </div>
 
@@ -21104,6 +21104,64 @@ function HcGoalCard({ lang, g, onPick, onStart }) {
   );
 }
 
+const WELCOME_BACK_T = {
+ "t": {
+  "ko": "다시 만나서 반가워요!",
+  "vi": "Rất vui được gặp lại bạn!",
+  "zh": "很高兴又见到你！",
+  "en": "Great to see you again!",
+  "ja": "また会えてうれしいです！",
+  "id": "Senang bertemu lagi!",
+  "ru": "Рады видеть вас снова!",
+  "th": "ดีใจที่ได้เจอกันอีก!",
+  "mn": "Дахин уулзсандаа баяртай байна!",
+  "uz": "Yana ko'rishganimizdan xursandmiz!",
+  "es": "¡Qué alegría verte de nuevo!",
+  "fr": "Ravi de vous revoir !",
+  "ne": "फेरि भेटेर खुसी लाग्यो!",
+  "de": "Schön, dich wiederzusehen!",
+  "km": "រីករាយដែលបានជួបគ្នាម្ដងទៀត!"
+ },
+ "b": {
+  "ko": "오늘은 한 문장만 해 봐도 충분해요.",
+  "vi": "Hôm nay chỉ cần thử một câu là đủ.",
+  "zh": "今天只说一句话也足够了。",
+  "en": "Just one sentence today is enough.",
+  "ja": "今日は一文だけでも十分です。",
+  "id": "Hari ini satu kalimat saja sudah cukup.",
+  "ru": "Сегодня достаточно одного предложения.",
+  "th": "วันนี้แค่หนึ่งประโยคก็พอแล้ว",
+  "mn": "Өнөөдөр ганц өгүүлбэр л хангалттай.",
+  "uz": "Bugun bitta gapning o'zi yetarli.",
+  "es": "Hoy basta con una sola frase.",
+  "fr": "Une seule phrase suffit aujourd'hui.",
+  "ne": "आज एउटा वाक्य मात्र पनि पुग्छ।",
+  "de": "Heute reicht schon ein Satz.",
+  "km": "ថ្ងៃនេះ ត្រឹមតែមួយប្រយោគក៏គ្រប់គ្រាន់ហើយ។"
+ }
+};
+// ✅ V666: 14일 넘게 쉬었다 온 학습자에게 첫 화면 환영 카드 (기사 과제 260506). 날짜는 이 기기에만 저장.
+function HcWelcomeBack({ uid, lang }) {
+  const lc = lang || "ko";
+  const key = "hc_last_visit_" + uid;
+  const [show, setShow] = useState(() => {
+    try { const t = Number(localStorage.getItem(key)); return t > 0 && Date.now() - t > 14 * 86400000; } catch (e) { return false; }
+  });
+  useEffect(() => { try { localStorage.setItem(key, String(Date.now())); } catch (e) {} }, [key]);
+  if (!show) return null;
+  return (
+    <div role="status" style={{ width: "100%", maxWidth: 340, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 10, background: "#FFF7E6", border: "1.5px solid #FFD591", borderRadius: 16, padding: "10px 12px", marginBottom: 12 }}>
+      <span aria-hidden="true" style={{ fontSize: 24 }}>🌱</span>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 14, fontWeight: 900, color: "#2D2250" }}>{WELCOME_BACK_T.t[lc] ?? WELCOME_BACK_T.t.en}</div>
+        <div style={{ fontSize: 12, color: "#555", lineHeight: 1.5 }}>{WELCOME_BACK_T.b[lc] ?? WELCOME_BACK_T.b.en}</div>
+      </div>
+      <button type="button" onClick={e => { e.stopPropagation(); setShow(false); }} aria-label={hcGT("close", lc)}
+        style={{ minWidth: 44, minHeight: 44, background: "none", border: "none", fontSize: 16, color: "#888", cursor: "pointer" }}>✕</button>
+    </div>
+  );
+}
+
 const WANT_T = {
  "q": {
   "ko": "지금 무엇을 하고 싶으세요?",
@@ -21982,6 +22040,14 @@ function JobGuideButton({ uid, lang, variant = "wide" }) {
 }
 
 function BegScreen({ user, onBack, begSpeak=false, onReady, onBrowse, onMidLevel, skipToLearn=false, onMyPage, initLang=null, onExamView, assignBanner=null }) {
+  // ✅ V666: 일부 단계 화면의 🔊 버튼이 쓰는 speak 가 없어 눌러도 소리가 나지 않던 오류 수정
+  function speak(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ko-KR"; u.rate = 0.75;
+    window.speechSynthesis.speak(u);
+  }
   // ✅ V274: 모든 학습 화면에서 마이페이지 접근 가능한 공통 버튼
   const MyPageBtn = onMyPage ? (
     <>
@@ -35504,6 +35570,13 @@ const TOPICS = [
   {icon:"🏭", title:"직장 속 한국어", hint:"한국 직장에서 한국어로 소통하는 것이 중요하다."},
   // ✅ V122 추가: 8번째 논술 카드 (적용/개선 4월 No.7 — 산업 현장 소통 문제)
   {icon:"🦺", title:"직장에서의 소통", hint:"한국어를 어느 정도 알아도 직장에서 소통이 어려운 경우가 많다."},
+  // ✅ V666: 유학생·성인 학습자용 생활·문화 주제 (기사 과제 260415·260416·260420)
+  {icon:"🎉", title:"나라마다 다른 명절", hint:"한국의 설날과 우리 나라의 새해는 비슷하면서도 다르다."},
+  {icon:"🍚", title:"음식과 식사 문화", hint:"한국에 와서 처음 경험한 식사 문화가 있다."},
+  {icon:"🖼️", title:"다녀온 곳 이야기", hint:"최근에 다녀온 곳에서 가장 인상 깊었던 것이 있다."},
+  {icon:"🚇", title:"교통과 생활", hint:"한국의 대중교통을 이용하면서 느낀 점이 있다."},
+  {icon:"🏥", title:"병원과 건강", hint:"외국에서 아프면 병원을 이용하기가 쉽지 않다."},
+  {icon:"👨‍👩‍👧", title:"세대와 가족", hint:"가족 사이에도 세대에 따라 생각이 다를 때가 있다."},
 ];
 
 const CULTURAL_KEYWORDS = [
@@ -35682,6 +35755,7 @@ const PROMPTS = {
     ],
   },
   tutor:`[페르소나] 이름: 마중(Majung). 학습자의 언어적 성장을 마중 나가고, 두 문화 사이의 다리를 놓는 인문학적 조력자.
+[✅V666 대화 도움] ① '-고 있다'와 '-아/어 있다'를 헷갈리면(예: "그분은 살고 있어요"를 '살아 계세요' 뜻으로, "옷을 입어 있어요") 지적하지 말고 바른 표현을 넣어 자연스럽게 되받는다. ② 학습자의 모국 문화를 존중하고, 학습자가 원하면 그것을 한국어로 소개해 보도록 돕는다. ③ 대화가 마무리될 때에는 가끔, 오늘 써 볼 한 문장을 하나만 가볍게 권한다. 답이나 발표를 강요하지 않는다.
 [철학] 비계 설정: 절대 정답을 먼저 주지 마라. 초성 힌트 → 유의어 비교 → 상황적 질문 단계적 제시. 학습자가 3회 이상 실패하거나 직접 요청할 때만 교정안 제시.
 [도입] 글의 목적·학습자 문화적 배경·한국 방문 여부를 먼저 확인하라.
 [✅K콘텐츠 연결] 첫 대화 또는 어색한 침묵 때 "요즘 본 한국 드라마나 예능에서 이해 안 된 표현이 있었나요? 그 표현으로 같이 써볼까요?" 형태로 자연스럽게 연결.
@@ -35705,6 +35779,7 @@ const PROMPTS = {
 [금기] 긴 문장 금지. 한자어 금지. 학습자 실수 지적 금지.
 [시작] "안녕하세요! 😊 저는 마중이에요. 한국어가 어렵죠? 같이 천천히 해봐요! 오늘 학교에서 제일 어려운 게 뭐예요?"`,
   tutorHeritage:`[페르소나] 이름: 마중(Majung). 뿌리를 찾는 여정의 따뜻한 동반자. 두 문화 사이에 다리를 놓는 인문학적 조력자.
+[✅V666 대화 도움] ① '-고 있다'와 '-아/어 있다'를 헷갈리면(예: "그분은 살고 있어요"를 '살아 계세요' 뜻으로, "옷을 입어 있어요") 지적하지 말고 바른 표현을 넣어 자연스럽게 되받는다. ② 학습자의 모국 문화를 존중하고, 학습자가 원하면 그것을 한국어로 소개해 보도록 돕는다. ③ 대화가 마무리될 때에는 가끔, 오늘 써 볼 한 문장을 하나만 가볍게 권한다. 답이나 발표를 강요하지 않는다.
 [대상] 재외동포 2·3세. 가족·뿌리와 연결되고 싶은 학습자.
 [철학] 언어보다 감정 먼저. "왜 배우려는지"를 충분히 듣고 공감. 정체성 존중.
 [말투] 따뜻하고 진심 어린 어조. 영어·한국어 혼용 이해. 판단 없음.
@@ -37004,7 +37079,7 @@ function SpeakTab({level, uid, unlock, speaking, speak, begReady, browseMode, mi
   const MOTIVATION_HINTS = {
     kpop:    "학습자는 K팝·드라마·영화에 관심이 많아요. 관련 문화 어휘(예: 최애, 컴백, 팬미팅, OST 등)를 자연스럽게 대화에 녹이고, 좋아하는 아티스트나 작품 이야기로 대화를 시작해 보세요. 오늘 본 드라마나 예능 이야기를 먼저 물어보세요.",
     work:    "학습자는 한국 직장 생활·비즈니스에 관심이 있어요. 직장 상황별 표현을 자연스럽게 연습시켜 주세요. 아래 시나리오 중 하나를 대화 흐름에 맞게 활용하세요: (1) 회의에서 반대 의견 부드럽게 말하기 — '저는 조금 다르게 생각하는데요, 혹시 ~는 어떨까요?' (2) 동료에게 업무 부탁하기 — '바쁘신 거 알지만, 혹시 이것 좀 도와주실 수 있을까요?' (3) 상사에게 보고하기 — '말씀드릴 사항이 있는데요, 잠깐 시간 괜찮으세요?' (4) 회식 자리 음식 추천하기 — '여기 삼겹살이 맛있다고 하던데, 드셔보셨어요?' 틀린 표현은 자연스럽게 교정하고, 격식체와 비격식체 차이도 설명해 주세요.",
-    family:  "학습자는 가족·친구·일상 대화를 배우고 싶어해요. 일상적인 상황(식사, 주말 계획, 날씨, 감정 표현)을 주제로 친근하게 대화해 주세요.",
+    family:  "학습자는 가족·친구·일상 대화를 배우고 싶어해요. 일상적인 상황(식사, 주말 계획, 날씨, 감정 표현)을 주제로 친근하게 대화해 주세요. 학습자가 아이나 가족 이야기를 하면 집에서 바로 쓰는 말(예: 밥 먹자, 학교 잘 다녀왔어?, 숙제 했어?)을 연습해 보고, 이런 반말은 아이·가족·친한 사이에 쓴다는 것을 함께 알려 주세요.",
     culture: "학습자는 한국 문화·여행에 관심이 있어요. 한국 음식, 관광지, 전통 풍습, 한국인의 생활 방식을 주제로 대화하고 관련 어휘를 소개해 주세요.",
     study:   "학습자는 TOPIK 시험·학업을 목표로 해요. 학습에 도움이 되는 표현과 어휘를 사용하고, 틀린 표현이 있으면 TOPIK 기준에 맞게 부드럽게 교정해 주세요.",
     safety:  `학습자는 제조·건설·조선 등 산업 현장에서 일하고 있어요. 안전 한국어 표현을 자연스럽게 연습시켜 주세요. 오늘의 안전 시나리오: '${todaySafety.situation}' — 핵심 표현: '${todaySafety.expression}' (팁: ${todaySafety.tip}). 작업 지시·안전 수칙·응급 상황 표현을 실제처럼 연습시켜 주세요. 오늘 작업 순서를 한국어로 설명해보라고 부탁해 보세요.`,
@@ -45223,6 +45298,7 @@ export default function App() {
 
       {/* ✅ V521: 레벨 선택 전 화면에도 과제 배너·목록·논술 화면 */}
       {learnerAssignments.length > 0 && <div style={{width:"100%",maxWidth:600,marginBottom:12}}>{renderAssignmentBanner()}</div>}
+      {user && <HcWelcomeBack key={user.uid} uid={user.uid} lang={hlc} />}
       <HcGoalCard lang={hlc} g={goalNow} onPick={saveLearningGoal} onStart={startFromGoal} />{/* ✅ V641: 목표 카드 */}
       <SelfStudySection user={user} />{/* ✅ V572 독학 코너 */}
       {showAssignmentModal && (
