@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "660";
+const APP_VERSION = "663";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -611,6 +611,7 @@ const UI_TRANSLATIONS = {
   "어휘 출력·화용 능력·다의어·담화 단위·사회언어학적 적절성":{ko:"어휘 출력·화용 능력·다의어·담화 단위·사회언어학적 적절성",vi:"Sản sinh từ vựng·Năng lực dụng học·Từ đa nghĩa·Đơn vị diễn ngôn·Tính phù hợp ngôn ngữ xã hội",en:"Vocabulary production·Pragmatics·Polysemy·Discourse units·Sociolinguistic appropriateness",zh:"词汇输出·语用能力·多义词·话语单位·社会语言学恰当性",ja:"語彙産出·語用能力·多義語·談話単位·社会言語学的適切性",id:"Produksi kosakata·Kompetensi pragmatik·Polisemi·Unit wacana·Kesesuaian sosiolinguistik",ru:"Продукция лексики·Прагматическая компетенция·Полисемия·Единицы дискурса·Социолингвистическая уместность",th:"การผลิตคำศัพท์·ความสามารถเชิงวัจนปฏิบัติ·คำหลายความหมาย·หน่วยวัจนกรรม·ความเหมาะสมทางสังคมภาษาศาสตร์",mn:"Үгсийн сангийн гаргалт·Прагматик чадвар·Олон утгат үг·Ярианы нэгж·Нийгэм хэл шинжлэлийн тохиромж",uz:"Lug'at ishlab chiqarish·Pragmatik kompetensiya·Ko'p ma'nolilik·Diskurs birliklari·Sotsiolingvistik moslik",es:"Producción de vocabulario·Competencia pragmática·Polisemia·Unidades del discurso·Adecuación sociolingüística",fr:"Production lexicale·Compétence pragmatique·Polysémie·Unités de discours·Adéquation sociolinguistique",ne:"शब्दावली उत्पादन·व्यावहारिक क्षमता·बहुअर्थी शब्द·प्रवचन एकाइ·समाजभाषिक उपयुक्तता",de:"Wortschatzproduktion·Pragmatische Kompetenz·Polysemie·Diskurseinheiten·Soziolinguistische Angemessenheit",km:"ការបង្កើតវាក្យសព្ទ · សមត្ថភាពប្រើភាសាតាមស្ថានភាព · ពាក្យច្រើនអត្ថន័យ · ឯកតាសន្ទនា · ភាពសមរម្យតាមសង្គម-ភាសា"},
   "TOPIK Ⅰ · Ⅱ":{ko:"TOPIK Ⅰ · Ⅱ",vi:"TOPIK Ⅰ · Ⅱ",en:"TOPIK Ⅰ · Ⅱ",zh:"TOPIK Ⅰ · Ⅱ",ja:"TOPIK Ⅰ · Ⅱ",id:"TOPIK Ⅰ · Ⅱ",ru:"TOPIK Ⅰ · Ⅱ",th:"TOPIK Ⅰ · Ⅱ",mn:"TOPIK Ⅰ · Ⅱ",uz:"TOPIK Ⅰ · Ⅱ",es:"TOPIK Ⅰ · Ⅱ",fr:"TOPIK Ⅰ · Ⅱ",ne:"TOPIK Ⅰ · Ⅱ",de:"TOPIK Ⅰ · Ⅱ",km:"TOPIK Ⅰ · Ⅱ"},
   "각 3회차 · AI 자동채점":{ko:"각 3회차 · AI 자동채점",vi:"Mỗi phần 3 lượt · AI tự động chấm điểm",en:"3 sessions each · AI auto-grading",zh:"各3次 · AI自动评分",ja:"各3回 · AI自動採点",id:"Masing-masing 3 sesi · Penilaian otomatis",ru:"По 3 попытки · Автопроверка ИИ",th:"อย่างละ 3 ครั้ง · ตรวจอัตโนมัติด้วย AI",mn:"Тус бүр 3 удаа · AI автомат үнэлгээ",uz:"Har biri 3 marta · AI avtomatik baholash",es:"3 sesiones cada uno · Calificación automática con IA",fr:"3 sessions chacun · Correction automatique par IA",ne:"प्रत्येक 3 पटक · AI स्वचालित मूल्याङ्कन",de:"Je 3 Durchgänge · KI-Auto-Bewertung",km:"៣ លើក ក្នុងមួយកម្រិត · AI ដាក់ពិន្ទុដោយស្វ័យប្រវត្តិ"},
+  "앱에서 공부한 것은 사회통합프로그램 이수로 인정되지 않아요.":{"ko":"앱에서 공부한 것은 사회통합프로그램 이수로 인정되지 않아요.","vi":"Việc học trên ứng dụng này không được công nhận là đã hoàn thành Chương trình hòa nhập xã hội (KIIP).","zh":"在本应用中学习,不会被认定为完成社会统合项目(KIIP)。","en":"Studying in this app does not count as completing the Social Integration Program (KIIP).","ja":"このアプリで学習しても、社会統合プログラム(KIIP)の履修とは認められません。","id":"Belajar di aplikasi ini tidak dihitung sebagai menyelesaikan Program Integrasi Sosial (KIIP).","ru":"Учёба в этом приложении не засчитывается как прохождение Программы социальной интеграции (KIIP).","th":"การเรียนในแอปนี้ไม่นับว่าผ่านโปรแกรมบูรณาการทางสังคม (KIIP)","mn":"Энэ апп дээр суралцсан нь Нийгмийн эв нэгдлийн хөтөлбөр (KIIP)-ийг дүүргэсэнд тооцогдохгүй.","uz":"Ushbu ilovada o'qish Ijtimoiy integratsiya dasturini (KIIP) tugatgan deb hisoblanmaydi.","es":"Estudiar en esta aplicación no cuenta como haber completado el Programa de Integración Social (KIIP).","fr":"Étudier dans cette application ne vaut pas validation du Programme d'intégration sociale (KIIP).","ne":"यो एपमा पढेको कुरा सामाजिक एकीकरण कार्यक्रम (KIIP) पूरा गरेको मानिँदैन।","de":"Das Lernen in dieser App gilt nicht als Abschluss des Sozialintegrationsprogramms (KIIP).","km":"ការសិក្សាក្នុងកម្មវិធីនេះ មិនត្រូវបានរាប់ថាបានបញ្ចប់កម្មវិធីសមាហរណកម្មសង្គម (KIIP) ទេ។"},
   "KIIP 5단계와 같은 길이에요":{ko:"KIIP 5단계와 같은 길이에요",vi:"Có độ dài tương đương KIIP cấp 5",en:"It's the same length as KIIP Level 5",zh:"与KIIP五级长度相同",ja:"KIIP5段階と同じ長さです",id:"Panjangnya sama dengan KIIP Tahap 5",ru:"По объёму это как 5-й уровень KIIP",th:"ความยาวเท่ากับ KIIP ระดับ 5",mn:"KIIP 5-р шаттай ижил урттай",uz:"KIIP 5-bosqich bilan bir xil uzunlikda",es:"Tiene la misma extensión que el Nivel 5 de KIIP",fr:"C'est la même durée que le niveau 5 du KIIP",ne:"यो KIIP चरण 5 जत्तिकै लामो छ",de:"Genauso lang wie KIIP Stufe 5",km:"មានរយៈពេលដូច KIIP កម្រិតទី ៥"},
   "KIIP 5단계":{ko:"KIIP 5단계",vi:"KIIP cấp 5",en:"KIIP Level 5",zh:"KIIP五级",ja:"KIIP5段階",id:"KIIP Tahap 5",ru:"KIIP уровень 5",th:"KIIP ระดับ 5",mn:"KIIP 5-р шат",uz:"KIIP 5-bosqich",es:"KIIP Nivel 5",fr:"KIIP niveau 5",ne:"KIIP चरण 5",de:"KIIP Stufe 5",km:"KIIP កម្រិតទី ៥"},
   "한국사회이해 50과":{ko:"한국사회이해 50과",vi:"Hiểu biết xã hội Hàn Quốc, 50 bài",en:"Understanding Korean Society, 50 lessons",zh:"韩国社会理解 50课",ja:"韓国社会理解 50課",id:"Pemahaman Masyarakat Korea, 50 pelajaran",ru:"Понимание корейского общества, 50 уроков",th:"ความเข้าใจสังคมเกาหลี 50 บท",mn:"Солонгосын нийгмийн ойлголт 50 хичээл",uz:"Koreya jamiyatini tushunish, 50 dars",es:"Comprensión de la sociedad coreana, 50 lecciones",fr:"Comprendre la société coréenne, 50 leçons",ne:"कोरियाली समाज बुझाइ, 50 पाठ",de:"Koreanische Gesellschaft verstehen, 50 Lektionen",km:"ការយល់ដឹងអំពីសង្គមកូរ៉េ ៥០មេរៀន"},
@@ -21160,7 +21161,7 @@ function HcHelpLine({ lang, onOpen }) {
     <div style={{ textAlign: "center", margin: "6px 0" }}>
       <style>{HC_FOCUS_CSS}</style>
       <button type="button" className="hc-goal-btn" onClick={e => { e.stopPropagation(); onOpen(); }} aria-haspopup="dialog"
-        style={{ minHeight: 44, padding: "8px 14px", background: "none", border: "none", color: "#555", fontSize: 12, fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}>{hcGT("helpq", lc)}</button>
+        style={{ minHeight: 44, padding: "8px 18px", background: "#fff", border: "1.5px solid #7C3AED", borderRadius: 50, color: "#5B21B6", fontSize: 14, fontWeight: 800, cursor: "pointer" }}>💬 {hcGT("helpT", lc)}</button>
     </div>
   );
 }
@@ -21633,6 +21634,88 @@ function checkAnswer(userInput, card) {
   const userAns = normalize(userInput);
   const answers = [card.full, ...(card.alts || [])].map(normalize).filter(Boolean);
   return answers.includes(userAns);
+}
+
+// ════════════════════════════════════════════════════════
+// ✅ V661: 「일하기 길 안내」 — 공식 사이트 안내만 함(직접 연결·추천 없음). 주소·전화 확인일 2026-12-30.
+// 번역은 원어민 검수 전.
+// ════════════════════════════════════════════════════════
+const JOB_GUIDE_NAMES = {"ko": "한국어", "vi": "Tiếng Việt", "zh": "中文", "en": "English", "ja": "日本語", "id": "Bahasa Indonesia", "ru": "Русский", "th": "ภาษาไทย", "mn": "Монгол", "uz": "O'zbek", "es": "Español", "fr": "Français", "ne": "नेपाली", "de": "Deutsch", "km": "ភាសាខ្មែរ"};
+// [제목, 안내 문구, 열기, 고용24, 유학생, 비자, 고용허가제, 닫기, 비자 변경 추진 알림, 사회통합정보망]
+const JOB_GUIDE_TEXT = {
+  "ko": ["일하기 길 안내", "이 화면은 안내만 해요. 한글 친구는 일자리를 구해 주지 않아요. 비자 조건은 꼭 공식 기관에 확인하세요.", "공식 사이트 열기", "일자리를 찾고 직업 훈련을 알아봐요.", "유학생을 위한 취업 정보를 봐요.", "비자와 체류를 물어봐요.", "고용허가제(E-9, H-2)로 일하는 분이 가는 곳이에요.", "닫기", "2026-12-30 법무부 발표: 유학생 비자 제도를 바꾸는 방안이 추진 중이에요. 아직 확정이 아니니 하이코리아(☎ 1345)에서 꼭 확인하세요.", "사회통합프로그램(KIIP)을 신청하고 확인해요."],
+  "en": ["Work in Korea", "This page only shows you where to go. Hangeul Chingu does not find jobs for you. Always check visa rules with the official office.", "Open official site", "Look for jobs and job training.", "Job information for international students.", "Ask about visas and stay.", "For workers under the Employment Permit System (E-9, H-2).", "Close", "Announced by the Ministry of Justice on 2026-12-30: changes to international student visas are being planned. They are not final yet, so please check with Hi Korea (☎ 1345).", "Apply for and check the Social Integration Program (KIIP)."],
+  "vi": ["Làm việc tại Hàn Quốc", "Trang này chỉ hướng dẫn nơi cần đến. Hangeul Chingu không tìm việc cho bạn. Hãy luôn xác nhận điều kiện visa với cơ quan chính thức.", "Mở trang chính thức", "Tìm việc làm và khóa đào tạo nghề.", "Thông tin việc làm cho du học sinh.", "Hỏi về visa và cư trú.", "Dành cho người lao động theo chế độ cấp phép việc làm (E-9, H-2).", "Đóng", "Bộ Tư pháp công bố ngày 30/12/2026: đang xúc tiến thay đổi chế độ visa du học sinh. Chưa được quyết định chính thức, hãy xác nhận tại Hi Korea (☎ 1345).", "Đăng ký và kiểm tra Chương trình hòa nhập xã hội (KIIP)."],
+  "zh": ["韩国就业指南", "本页面只告诉您去哪里查询。Hangeul Chingu 不为您找工作。签证条件请务必向官方机构确认。", "打开官方网站", "查找工作和职业培训。", "面向留学生的就业信息。", "咨询签证和居留问题。", "面向雇佣许可制（E-9、H-2）劳动者。", "关闭", "法务部2026年12月30日发布:正在推进留学生签证制度调整。尚未最终确定,请务必向 Hi Korea(☎ 1345)确认。", "申请并查询社会统合项目(KIIP)。"],
+  "ja": ["韓国で働くための案内", "このページは行き先を案内するだけです。Hangeul Chingu は仕事を探すことはしません。ビザの条件は必ず公式機関で確認してください。", "公式サイトを開く", "仕事と職業訓練を探します。", "留学生向けの就職情報です。", "ビザと在留について相談します。", "雇用許可制（E-9、H-2）で働く人向けです。", "閉じる", "2026年12月30日の法務部発表:留学生ビザ制度の変更が推進中です。まだ確定ではないため、Hi Korea(☎ 1345)で必ず確認してください。", "社会統合プログラム(KIIP)の申請と確認ができます。"],
+  "id": ["Panduan Bekerja di Korea", "Halaman ini hanya menunjukkan ke mana harus pergi. Hangeul Chingu tidak mencarikan pekerjaan. Selalu pastikan syarat visa ke kantor resmi.", "Buka situs resmi", "Cari pekerjaan dan pelatihan kerja.", "Info kerja untuk mahasiswa asing.", "Tanya soal visa dan izin tinggal.", "Untuk pekerja dengan sistem izin kerja (E-9, H-2).", "Tutup", "Diumumkan Kementerian Kehakiman pada 30-12-2026: perubahan visa mahasiswa asing sedang direncanakan. Belum final, jadi pastikan di Hi Korea (☎ 1345).", "Daftar dan periksa Program Integrasi Sosial (KIIP)."],
+  "ru": ["Работа в Корее", "Эта страница только подсказывает, куда обратиться. Hangeul Chingu не ищет для вас работу. Условия визы обязательно уточняйте в официальных органах.", "Открыть официальный сайт", "Поиск работы и профессионального обучения.", "Информация о работе для иностранных студентов.", "Вопросы о визе и пребывании.", "Для работников по системе разрешений на работу (E-9, H-2).", "Закрыть", "Министерство юстиции объявило 30.12.2026: готовятся изменения в визах для иностранных студентов. Они ещё не утверждены — уточняйте в Hi Korea (☎ 1345).", "Подача заявки и проверка по Программе социальной интеграции (KIIP)."],
+  "th": ["แนะนำการทำงานในเกาหลี", "หน้านี้บอกเพียงว่าควรไปที่ใด Hangeul Chingu ไม่ได้หางานให้ โปรดตรวจสอบเงื่อนไขวีซ่ากับหน่วยงานทางการเสมอ", "เปิดเว็บไซต์ทางการ", "หางานและการฝึกอาชีพ", "ข้อมูลงานสำหรับนักศึกษาต่างชาติ", "สอบถามเรื่องวีซ่าและการพำนัก", "สำหรับแรงงานในระบบใบอนุญาตจ้างงาน (E-9, H-2)", "ปิด", "ประกาศของกระทรวงยุติธรรมเมื่อ 30-12-2026: กำลังเตรียมปรับระบบวีซ่านักศึกษาต่างชาติ ยังไม่ได้ข้อสรุป โปรดตรวจสอบกับ Hi Korea (☎ 1345)", "สมัครและตรวจสอบโปรแกรมบูรณาการทางสังคม (KIIP)"],
+  "mn": ["Солонгост ажиллах заавар", "Энэ хуудас зөвхөн хаана хандахыг заана. Hangeul Chingu танд ажил олж өгдөггүй. Визийн нөхцөлийг албан байгууллагаас заавал лавлана уу.", "Албан ёсны сайтыг нээх", "Ажил болон мэргэжлийн сургалт хайх.", "Гадаад оюутанд зориулсан ажлын мэдээлэл.", "Виз, оршин суух талаар асуух.", "Хөдөлмөрийн зөвшөөрлийн системээр (E-9, H-2) ажиллагсдад.", "Хаах", "Хууль зүйн яам 2026-12-30-нд мэдэгдсэн: гадаад оюутны визийн журмыг өөрчлөхөөр төлөвлөж байна. Эцэслэн батлагдаагүй тул Hi Korea (☎ 1345)-аас заавал лавлана уу.", "Нийгмийн эв нэгдлийн хөтөлбөр (KIIP)-т бүртгүүлж, шалгана."],
+  "uz": ["Koreyada ishlash bo'yicha yo'l-yo'riq", "Bu sahifa faqat qayerga murojaat qilishni ko'rsatadi. Hangeul Chingu sizga ish topib bermaydi. Viza shartlarini albatta rasmiy idoradan aniqlang.", "Rasmiy saytni ochish", "Ish va kasbiy ta'lim izlash.", "Xorijlik talabalar uchun ish haqida ma'lumot.", "Viza va yashash masalalarini so'rash.", "Ishga ruxsat tizimi (E-9, H-2) bo'yicha ishchilar uchun.", "Yopish", "Adliya vazirligi 2026-12-30 kuni e'lon qildi: xorijiy talabalar vizasini o'zgartirish rejalashtirilmoqda. Hali tasdiqlanmagan, Hi Korea (☎ 1345) orqali aniqlang.", "Ijtimoiy integratsiya dasturiga (KIIP) ariza bering va tekshiring."],
+  "es": ["Guía para trabajar en Corea", "Esta página solo indica adónde acudir. Hangeul Chingu no le busca empleo. Confirme siempre las condiciones de visado en un organismo oficial.", "Abrir sitio oficial", "Buscar empleo y formación laboral.", "Información de empleo para estudiantes extranjeros.", "Consultas sobre visado y estancia.", "Para trabajadores del sistema de permisos de empleo (E-9, H-2).", "Cerrar", "Anuncio del Ministerio de Justicia del 30-12-2026: se preparan cambios en los visados de estudiantes extranjeros. Aún no son definitivos; confírmelo en Hi Korea (☎ 1345).", "Solicite y consulte el Programa de Integración Social (KIIP)."],
+  "fr": ["Guide pour travailler en Corée", "Cette page indique seulement où vous adresser. Hangeul Chingu ne vous trouve pas d'emploi. Vérifiez toujours les conditions de visa auprès d'un organisme officiel.", "Ouvrir le site officiel", "Chercher un emploi et une formation.", "Informations sur l'emploi pour les étudiants étrangers.", "Questions sur le visa et le séjour.", "Pour les travailleurs du système de permis de travail (E-9, H-2).", "Fermer", "Annonce du ministère de la Justice du 30-12-2026 : des changements des visas étudiants sont en préparation. Ils ne sont pas définitifs ; vérifiez auprès de Hi Korea (☎ 1345).", "Inscription et suivi du Programme d'intégration sociale (KIIP)."],
+  "ne": ["कोरियामा काम गर्ने मार्गदर्शन", "यो पृष्ठले कहाँ जाने भनेर मात्र देखाउँछ। Hangeul Chingu ले तपाईंलाई काम खोजिदिँदैन। भिसाका सर्त आधिकारिक निकायमा अवश्य बुझ्नुहोस्।", "आधिकारिक साइट खोल्नुहोस्", "काम र व्यावसायिक तालिम खोज्नुहोस्।", "विदेशी विद्यार्थीका लागि रोजगार जानकारी।", "भिसा र बसोबासबारे सोध्नुहोस्।", "रोजगार अनुमति प्रणाली (E-9, H-2) का कामदारका लागि।", "बन्द गर्नुहोस्", "न्याय मन्त्रालयको 2026-12-30 को घोषणा: विदेशी विद्यार्थीको भिसा प्रणाली परिवर्तन गर्ने योजना अघि बढाइँदै छ। अझै अन्तिम भएको छैन, Hi Korea (☎ 1345) मा पुष्टि गर्नुहोस्।", "सामाजिक एकीकरण कार्यक्रम (KIIP) मा आवेदन दिनुहोस् र जाँच गर्नुहोस्।"],
+  "de": ["Arbeiten in Korea", "Diese Seite zeigt nur, wohin Sie sich wenden können. Hangeul Chingu vermittelt keine Stellen. Klären Sie Visabedingungen immer bei einer offiziellen Stelle.", "Offizielle Website öffnen", "Stellen und Weiterbildung suchen.", "Job-Informationen für internationale Studierende.", "Fragen zu Visum und Aufenthalt.", "Für Beschäftigte im Arbeitserlaubnissystem (E-9, H-2).", "Schließen", "Ankündigung des Justizministeriums vom 30.12.2026: Änderungen bei Studentenvisa sind geplant. Sie sind noch nicht endgültig – bitte bei Hi Korea (☎ 1345) nachfragen.", "Anmeldung und Abfrage zum Sozialintegrationsprogramm (KIIP)."],
+  "km": ["ការណែនាំអំពីការងារនៅកូរ៉េ", "ទំព័រនេះគ្រាន់តែប្រាប់ថាត្រូវទៅទីណា។ Hangeul Chingu មិនរកការងារឱ្យអ្នកទេ។ សូមផ្ទៀងផ្ទាត់លក្ខខណ្ឌទិដ្ឋាការជាមួយស្ថាប័នផ្លូវការជានិច្ច។", "បើកគេហទំព័រផ្លូវការ", "រកការងារ និងវគ្គបណ្តុះបណ្តាលវិជ្ជាជីវៈ។", "ព័ត៌មានការងារសម្រាប់និស្សិតបរទេស។", "សួរអំពីទិដ្ឋាការ និងការស្នាក់នៅ។", "សម្រាប់កម្មករក្នុងប្រព័ន្ធអនុញ្ញាតការងារ (E-9, H-2)។", "បិទ", "សេចក្តីប្រកាសរបស់ក្រសួងយុត្តិធម៌ ថ្ងៃ 30-12-2026៖ កំពុងរៀបចំផ្លាស់ប្តូរប្រព័ន្ធទិដ្ឋាការនិស្សិតបរទេស។ មិនទាន់សម្រេចចុងក្រោយទេ សូមបញ្ជាក់ជាមួយ Hi Korea (☎ 1345)។", "ដាក់ពាក្យ និងពិនិត្យកម្មវិធីសមាហរណកម្មសង្គម (KIIP)។"],
+};
+const JOB_GUIDE_SITES = [
+  { emoji:"💼", name:"고용24", url:"https://www.work24.go.kr", tel:"1350", i:3 },
+  { emoji:"🎓", name:"Study in Korea", url:"https://studyinkorea.go.kr/ko/work/main.do", tel:"", i:4 },
+  { emoji:"🛂", name:"하이코리아 (Hi Korea)", url:"https://www.hikorea.go.kr", tel:"1345", i:5 },
+  { emoji:"🏭", name:"고용허가제 (EPS)", url:"https://www.eps.go.kr", tel:"1577-0071", i:6 },
+  { emoji:"🤝", name:"사회통합정보망 (Soci-Net)", url:"https://www.socinet.go.kr", tel:"1345", i:9 },
+];
+
+function jobGuideStoredLang(uid) {
+  try { const v = JSON.parse(localStorage.getItem(`hc_lang_${uid}`) || "null"); return v && v.code; } catch(e) { return null; }
+}
+
+function JobGuideButton({ uid, lang, variant = "wide" }) {
+  const [open, setOpen] = useState(false);
+  const [picked, setPicked] = useState(null);
+  const found = picked || lang || jobGuideStoredLang(uid) || "ko";
+  const code = JOB_GUIDE_TEXT[found] ? found : "en";
+  const ko = JOB_GUIDE_TEXT.ko, tr = JOB_GUIDE_TEXT[code];
+  // 언어를 아직 고르지 않은 화면에서는 영어를 함께 보여 줌
+  const sub = code === "ko" ? "Work in Korea" : tr[0];
+  const line = (i, style) => (<div style={style}>{ko[i]}{code !== "ko" && <div style={{opacity:.75, marginTop:2}}>{tr[i]}</div>}</div>);
+  return (
+    <>
+      {variant === "tile" ? (
+        <button type="button" onClick={()=>setOpen(true)} style={{padding:"16px 0 12px",border:"none",background:"white",cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",gap:6}}>
+          <div style={{width:52,height:52,borderRadius:"50%",background:"#E8F1FF",border:"2px solid #2E75B6",display:"flex",alignItems:"center",justifyContent:"center",fontSize:24}}>💼</div>
+          <span style={{fontSize:12,fontWeight:800,color:"#2E75B6"}}>일하기 길 안내</span>
+        </button>
+      ) : (
+        <button type="button" onClick={()=>setOpen(true)} style={{width:"100%",maxWidth:360,minHeight:48,margin:"0 auto 12px",display:"block",background:"#E8F1FF",border:"1.5px solid #2E75B6",borderRadius:14,padding:"10px 12px",cursor:"pointer",color:"#1F5A8C",fontSize:14,fontWeight:800}}>
+          💼 일하기 길 안내 · {sub}
+        </button>
+      )}
+      {open && (
+        <div role="dialog" aria-modal="true" aria-label={ko[0]} style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"rgba(0,0,0,.5)",zIndex:3000,overflowY:"auto",padding:"16px 12px",boxSizing:"border-box"}}>
+          <div style={{maxWidth:440,margin:"0 auto",background:"white",borderRadius:18,padding:"18px 16px",textAlign:"left",color:"#333"}}>
+            <select aria-label="Language" value={code} onChange={e=>setPicked(e.target.value)} style={{float:"right",fontSize:13,padding:"4px 6px",borderRadius:8}}>
+              {Object.keys(JOB_GUIDE_NAMES).map(k=><option key={k} value={k}>{JOB_GUIDE_NAMES[k]}</option>)}
+            </select>
+            <div style={{fontSize:18,fontWeight:900,color:"#2E75B6",marginBottom:10,clear:"both",display:"flex",gap:6}}><span>💼</span>{line(0)}</div>
+            {line(1, {fontSize:13,lineHeight:1.6,background:"#FFF8E1",borderRadius:12,padding:"10px 12px",marginBottom:12})}
+            {line(8, {fontSize:13,lineHeight:1.6,background:"#EEF5FF",border:"1px solid #BFD7F2",borderRadius:12,padding:"10px 12px",marginBottom:12})}
+            {JOB_GUIDE_SITES.map(s=>(
+              <div key={s.url} style={{border:"1.5px solid #E3E9F2",borderRadius:14,padding:"12px",marginBottom:10}}>
+                <div style={{fontSize:15,fontWeight:900,marginBottom:4}}>{s.emoji} {s.name}</div>
+                {line(s.i, {fontSize:13,lineHeight:1.6,marginBottom:8})}
+                <a href={s.url} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:"#2E75B6",color:"white",borderRadius:50,padding:"9px 16px",fontSize:13,fontWeight:800,textDecoration:"none"}}>{ko[2]}{code !== "ko" ? " · " + tr[2] : ""} ↗</a>
+                {s.tel && <a href={"tel:" + s.tel} style={{marginLeft:10,fontSize:13,fontWeight:800,color:"#2E75B6"}}>📞 {s.tel}</a>}
+              </div>
+            ))}
+            <div style={{fontSize:11,color:"#595959",marginBottom:10}}>주소·전화 확인일 (Checked): 2026-12-30</div>
+            <button type="button" onClick={()=>setOpen(false)} style={{width:"100%",minHeight:46,background:"#F3EEFF",border:"none",borderRadius:50,color:"#7C3AED",fontSize:14,fontWeight:900,cursor:"pointer"}}>{ko[7]}{code !== "ko" ? " · " + tr[7] : ""}</button>
+          </div>
+        </div>
+      )}
+    </>
+  );
 }
 
 function BegScreen({ user, onBack, begSpeak=false, onReady, onBrowse, onMidLevel, skipToLearn=false, onMyPage, initLang=null, onExamView, assignBanner=null }) {
@@ -22655,6 +22738,7 @@ ${vocabList}
       {/* ✅ V602: 언어 선택 화면에도 기존 과제 띠 — 로그인 직후 이 화면이 먼저 떠서 과제를 못 보는 문제(261025 대표님 확인).
           띠는 부모(renderAssignmentBanner)가 만든 것을 그대로 받아 표시만 함. 언어 선택·로그인 흐름은 바꾸지 않음. */}
       {!begSpeak && assignBanner && <div style={{width:"100%",maxWidth:360,marginBottom:12}}>{assignBanner}</div>}
+      {!begSpeak && <JobGuideButton uid={user?.uid} lang={lang?.code || initLang} />}
       <div style={{background:"white",borderRadius:18,padding:"18px 16px",boxShadow:"0 4px 18px rgba(0,0,0,.07)",marginBottom:14,textAlign:"center",width:"100%"}}>
         <div style={{fontSize:28,marginBottom:6}}>🌍</div>
         <div style={{fontSize:17,fontWeight:900,color:"#333",marginBottom:4}}>언어를 선택해 주세요</div>
@@ -22728,6 +22812,7 @@ ${vocabList}
           </div>
         </div>
 
+        <JobGuideButton uid={user?.uid} lang={lang?.code} />
         <button onClick={()=>setStep("preview")}
           style={{width:"100%",maxWidth:360,background:"linear-gradient(135deg,#9C6FDE,#C084FC)",color:"white",border:"none",borderRadius:50,padding:"15px 0",fontSize:16,fontWeight:900,cursor:"pointer",boxShadow:"0 4px 16px #9C6FDE44",WebkitTapHighlightColor:"transparent"}}>
           {txUI("학습 계획 세우기 →", lang)}
@@ -22914,7 +22999,8 @@ ${vocabList}
               <div style={{fontSize:16,fontWeight:900,color:"#9C6FDE",textAlign:"center",marginBottom:16}}>{txUI("KIIP 준비, 이렇게 안내해드려요", lang)}</div>
               <div style={{fontSize:13,color:"#555",lineHeight:1.7,marginBottom:10}}>{txUI("KIIP 5단계(한국사회이해)는 TOPIK 4급 이상의 한국어 실력이 필요해요.", lang)}</div>
               <div style={{fontSize:13,color:"#333",lineHeight:1.7,marginBottom:10,fontWeight:600}}>{txUI("한글친구는 이 경로를 TOPIK Ⅱ 과정으로 안내해드려요 — 완주하면 실제 KIIP 5단계 수준과 같아져요.", lang)}</div>
-              <div style={{fontSize:12,color:"#888",lineHeight:1.6,marginBottom:20,borderTop:"1px solid #eee",paddingTop:12}}>{txUI("단, 진짜 KIIP 프로그램 등록은 정부 사이트(사회통합정보망)에서 별도로 신청하셔야 해요.", lang)}</div>
+              <div style={{fontSize:12,color:"#888",lineHeight:1.6,marginBottom:8,borderTop:"1px solid #eee",paddingTop:12}}>{txUI("단, 진짜 KIIP 프로그램 등록은 정부 사이트(사회통합정보망)에서 별도로 신청하셔야 해요.", lang)}</div>
+              <div style={{fontSize:12,color:"#8A4B00",fontWeight:700,lineHeight:1.6,marginBottom:20}}>{txUI("앱에서 공부한 것은 사회통합프로그램 이수로 인정되지 않아요.", lang)}</div>
               <button onClick={()=>{setStudyGoal("kiip");setShowKiipNotice(false);}}
                 style={{width:"100%",background:"linear-gradient(135deg,#9C6FDE,#C084FC)",color:"white",border:"none",borderRadius:50,padding:"13px 0",fontSize:14,fontWeight:900,cursor:"pointer"}}>
                 {txUI("확인했어요", lang)}
@@ -38321,7 +38407,7 @@ const KIIP_DATA = {
         objective: [
           { qid:"U29-A-1", question:"한국의 일자리 상황에 대한 설명으로 옳지 않은 것은?", prebox:null, layout:"vert", choices:["한국의 실업률은 유럽 여러 나라보다 낮은 편이다.","자영업 비율이 높은 것이 실업률에 영향을 준다.","비정규직 근로자 비중이 늘어나는 추세다.","정규직과 비정규직의 근로 조건은 완전히 동일하다."], answer:3 },
           { qid:"U29-A-2", question:"보기가 공통으로 속하는 것은?", prebox:{type:"bogi", items:["취업성공패키지","구직 활동 지원금","시간선택제 근무"]}, layout:"grid", choices:["일자리 지원을 위한 정부 정책","소비자 보호 제도","금융기관 서비스","선거 제도"], answer:0 },
-          { qid:"U29-A-3", question:"( )에 알맞은 말은? 정부 부처와 산하 기관이 함께 운영하는, 구인·구직 정보를 모아 놓은 사이트를 ( )이라 한다.", prebox:null, layout:"grid", choices:["정부24","국민신문고","워크넷","홈택스"], answer:2 },
+          { qid:"U29-A-3", question:"( )에 알맞은 말은? 정부 부처와 산하 기관이 함께 운영하는, 구인·구직 정보를 모아 놓은 사이트를 ( )이라 한다.", prebox:null, layout:"grid", choices:["정부24","국민신문고","고용24(옛 워크넷)","홈택스"], answer:2 },
           { qid:"U29-A-4", question:"다음 지문의 내용과 일치하는 것을 고르시오.", prebox:{type:"jimun", text:"외국인이 한국에서 취업하려면 체류자격이 허용하는 범위 안에서 직업을 선택해야 한다. 한국어 실력을 키우고 사회 전반에 대한 이해를 넓혀 두면 채용 과정에서 강점이 될 수 있다."}, layout:"vert", choices:["외국인은 어떤 체류자격이든 모든 직업을 선택할 수 있다.","외국인의 취업 가능 범위는 체류자격에 따라 달라진다.","한국어 능력은 취업과 전혀 관계가 없다.","이 지문은 소비자 보호를 설명하고 있다."], answer:1 },
           { qid:"U29-A-5", question:"취업 시 자신의 자격증이나 경력을 정리해 기록하는 문서로 알맞은 것은?", prebox:null, layout:"vert", choices:["근로계약서","영수증","등본","이력서"], answer:3 },
           { qid:"U29-A-6", question:"외국인 근로자가 일자리 문제로 도움을 구할 수 있는 기관으로 알맞은 것은?", prebox:null, layout:"grid", choices:["외국인 근로자 지원센터","기상청","한국은행","한국소비자원"], answer:0 },
@@ -39169,6 +39255,7 @@ function KiipTab({ user, onFocusChange }) {
     return (
       <div style={{maxWidth:480,margin:"0 auto",padding:"24px 16px 60px"}}>
         <button onClick={()=>{setView("units");setErr(null);}} style={{background:"none",border:"none",fontSize:13,color:"#999",cursor:"pointer",marginBottom:10}}>← 뒤로</button>
+        {selUnit==="29" && <JobGuideButton uid={user?.uid} />}
         <div style={{fontSize:16,fontWeight:900,color:"#2E9E6B",marginBottom:14}}>{selUnit}과 「{KIIP_DATA[selUnit].unitTitle}」</div>
         {err && <div style={{fontSize:12,color:"#c0392b",marginBottom:12}}>{err}</div>}
         <div style={{display:"flex",gap:10}}>
@@ -39208,6 +39295,7 @@ function KiipTab({ user, onFocusChange }) {
           <div style={{fontSize:12,color:"#333",marginBottom:6}}>👍 {result.essay.good_point}</div>
           <div style={{fontSize:18,fontWeight:900,color:"#C0699A"}}>{result.essay.score}점</div>
         </div>
+        {(selUnit==="MOCK" || selUnit==="29") && <JobGuideButton uid={user?.uid} />}
         <button onClick={()=>setView("menu")} style={{width:"100%",background:"linear-gradient(135deg,#2E75B6,#1565C0)",color:"white",border:"none",borderRadius:50,padding:"13px 0",fontSize:14,fontWeight:900,cursor:"pointer"}}>처음으로</button>
       </div>
     );
@@ -39414,7 +39502,7 @@ function TopikCertTab({ user, onGoToKiip }) {
         <div style={{background:"#FFF8E1", border:"1px solid #FFD54F", borderRadius:16, padding:"16px 18px", marginTop:20, textAlign:"left"}}>
           <div style={{fontSize:13, fontWeight:800, color:"#B8860B", marginBottom:6}}>🏛️ KIIP 5단계</div>
           <div style={{fontSize:12, color:"#5D4E1F", lineHeight:1.7}}>
-            KIIP 5단계(한국사회이해)는 TOPIK 4급 이상의 한국어 실력이 필요해요. 단, 진짜 KIIP 프로그램 등록은 정부 사이트(사회통합정보망)에서 별도로 신청하셔야 해요.
+            KIIP 5단계(한국사회이해)는 TOPIK 4급 이상의 한국어 실력이 필요해요. 단, 진짜 KIIP 프로그램 등록은 정부 사이트(사회통합정보망)에서 별도로 신청하셔야 해요. 앱에서 공부한 것은 사회통합프로그램 이수로 인정되지 않아요.
           </div>
           {onGoToKiip && (
             <button onClick={onGoToKiip}
@@ -39495,7 +39583,7 @@ function TopikCertTab({ user, onGoToKiip }) {
             <div style={{background:"#FFF8E1", border:"1px solid #FFD54F", borderRadius:12, padding:"12px 16px", marginTop:10, textAlign:"left"}}>
               <div style={{fontSize:12, fontWeight:800, color:"#B8860B", marginBottom:6}}>🏛️ KIIP 5단계</div>
               <div style={{fontSize:11, color:"#5D4E1F", lineHeight:1.6}}>
-                KIIP 5단계(한국사회이해)는 TOPIK 4급 이상의 한국어 실력이 필요해요. 단, 진짜 KIIP 프로그램 등록은 정부 사이트(사회통합정보망)에서 별도로 신청하셔야 해요.
+                KIIP 5단계(한국사회이해)는 TOPIK 4급 이상의 한국어 실력이 필요해요. 단, 진짜 KIIP 프로그램 등록은 정부 사이트(사회통합정보망)에서 별도로 신청하셔야 해요. 앱에서 공부한 것은 사회통합프로그램 이수로 인정되지 않아요.
               </div>
               {onGoToKiip && (
                 <button onClick={onGoToKiip}
@@ -42320,6 +42408,7 @@ function TopikReadingExam({ uid, examId, onClose }) {
           ))}
         </div>
       )}
+      <JobGuideButton uid={uid} />
       <button onClick={onClose} style={{width:"100%",background:"linear-gradient(135deg,#9C6FDE,#7C3AED)",color:"white",border:"none",borderRadius:50,padding:"14px 0",fontSize:15,fontWeight:900,cursor:"pointer"}}>
         확인
       </button>
@@ -42503,6 +42592,7 @@ function TopikListeningExam({ uid, examId, onClose }) {
           ))}
         </div>
       )}
+      <JobGuideButton uid={uid} />
       <button onClick={onClose} style={{width:"100%",background:"linear-gradient(135deg,#9C6FDE,#7C3AED)",color:"white",border:"none",borderRadius:50,padding:"14px 0",fontSize:15,fontWeight:900,cursor:"pointer"}}>
         확인
       </button>
@@ -42885,6 +42975,7 @@ ${studentText}
         </div>
       ))}
       <div style={{textAlign:"center",fontSize:20,fontWeight:900,color:"#9C6FDE",margin:"20px 0"}}>총점 {result.score} / {result.maxScore}점</div>
+      <JobGuideButton uid={uid} />
       <button onClick={onClose} style={{width:"100%",background:"linear-gradient(135deg,#9C6FDE,#7C3AED)",color:"white",border:"none",borderRadius:50,padding:"14px 0",fontSize:15,fontWeight:900,cursor:"pointer"}}>
         확인
       </button>
@@ -45548,6 +45639,7 @@ export default function App() {
               <span style={{fontSize:12,fontWeight:tab===k?800:500,color:tab===k?col:"#aaa",transition:"all .2s"}}>{label}</span>
             </button>
           ))}
+          <JobGuideButton uid={user.uid} lang={jobGuideStoredLang(user.uid) || onboardingLang} variant="tile" />
         </div>
         {/* ✅ V616: "지금 보는 곳" 띠 — 위로 돌아왔을 때도 어느 탭인지 글자로 알려 주고, 누르면 내용 시작점으로 이동(다른 화면으로 가지 않음) */}
         {(()=>{
