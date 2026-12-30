@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "664";
+const APP_VERSION = "665";
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -21104,8 +21104,263 @@ function HcGoalCard({ lang, g, onPick, onStart }) {
   );
 }
 
+const WANT_T = {
+ "q": {
+  "ko": "지금 무엇을 하고 싶으세요?",
+  "vi": "Bây giờ bạn muốn làm gì?",
+  "zh": "现在想做什么？",
+  "en": "What do you want to do now?",
+  "ja": "今、何をしたいですか？",
+  "id": "Sekarang Anda ingin apa?",
+  "ru": "Что вы хотите сделать?",
+  "th": "ตอนนี้อยากทำอะไร",
+  "mn": "Одоо юу хийхийг хүсэж байна вэ?",
+  "uz": "Hozir nima qilmoqchisiz?",
+  "es": "¿Qué quieres hacer ahora?",
+  "fr": "Que voulez-vous faire ?",
+  "ne": "अहिले के गर्न चाहनुहुन्छ?",
+  "de": "Was möchtest du jetzt tun?",
+  "km": "ឥឡូវ អ្នកចង់ធ្វើអ្វី?"
+ },
+ "go": {
+  "ko": "바로 가기 →",
+  "vi": "Đi ngay →",
+  "zh": "直接前往 →",
+  "en": "Go there →",
+  "ja": "すぐ行く →",
+  "id": "Langsung ke sana →",
+  "ru": "Перейти →",
+  "th": "ไปเลย →",
+  "mn": "Шууд очих →",
+  "uz": "O'tish →",
+  "es": "Ir ahora →",
+  "fr": "Y aller →",
+  "ne": "सिधै जानुहोस् →",
+  "de": "Direkt dorthin →",
+  "km": "ទៅភ្លាម →"
+ },
+ "speak": {
+  "ko": "말하기 연습",
+  "vi": "Luyện nói",
+  "zh": "练习说话",
+  "en": "Practice speaking",
+  "ja": "話す練習",
+  "id": "Latihan berbicara",
+  "ru": "Практика речи",
+  "th": "ฝึกพูด",
+  "mn": "Ярих дасгал",
+  "uz": "Gapirish mashqi",
+  "es": "Practicar el habla",
+  "fr": "S'entraîner à parler",
+  "ne": "बोल्ने अभ्यास",
+  "de": "Sprechen üben",
+  "km": "ហាត់និយាយ"
+ },
+ "speak_s": {
+  "ko": "수준 고르기 → 「프리토킹」 → 한 문장부터 말해요. 틀려도 괜찮아요.",
+  "vi": "Chọn trình độ → 「프리토킹」 → bắt đầu từ một câu. Sai cũng không sao.",
+  "zh": "选择水平 → 「프리토킹」 → 从一句话开始说。说错也没关系。",
+  "en": "Pick your level → 「프리토킹」 → start with one sentence. Mistakes are OK.",
+  "ja": "レベルを選ぶ → 「프리토킹」 → 一文から話します。間違えても大丈夫。",
+  "id": "Pilih level → 「프리토킹」 → mulai dari satu kalimat. Salah tidak apa-apa.",
+  "ru": "Выберите уровень → 「프리토킹」 → начните с одного предложения. Ошибаться можно.",
+  "th": "เลือกระดับ → 「프리토킹」 → เริ่มจากหนึ่งประโยค ผิดได้ไม่เป็นไร",
+  "mn": "Түвшнээ сонгох → 「프리토킹」 → нэг өгүүлбэрээс эхэл. Алдсан ч зүгээр.",
+  "uz": "Darajani tanlang → 「프리토킹」 → bitta gapdan boshlang. Xato qilsa ham bo'ladi.",
+  "es": "Elige tu nivel → 「프리토킹」 → empieza con una frase. Equivocarse está bien.",
+  "fr": "Choisissez le niveau → 「프리토킹」 → commencez par une phrase. Les erreurs sont permises.",
+  "ne": "तह छान्नुहोस् → 「프리토킹」 → एक वाक्यबाट सुरु गर्नुहोस्। गल्ती भए पनि हुन्छ।",
+  "de": "Niveau wählen → 「프리토킹」 → mit einem Satz beginnen. Fehler sind okay.",
+  "km": "ជ្រើសកម្រិត → 「프리토킹」 → ចាប់ផ្ដើមពីមួយប្រយោគ។ ខុសក៏មិនអីដែរ។"
+ },
+ "write": {
+  "ko": "글쓰기 연습",
+  "vi": "Luyện viết",
+  "zh": "练习写作",
+  "en": "Practice writing",
+  "ja": "書く練習",
+  "id": "Latihan menulis",
+  "ru": "Практика письма",
+  "th": "ฝึกเขียน",
+  "mn": "Бичих дасгал",
+  "uz": "Yozish mashqi",
+  "es": "Practicar la escritura",
+  "fr": "S'entraîner à écrire",
+  "ne": "लेख्ने अभ्यास",
+  "de": "Schreiben üben",
+  "km": "ហាត់សរសេរ"
+ },
+ "write_s": {
+  "ko": "중급 또는 고급 고르기 → 「논술」 → 한 단계씩 써요.",
+  "vi": "Chọn trung cấp hoặc cao cấp → 「논술」 → viết từng bước.",
+  "zh": "选择中级或高级 → 「논술」 → 一步一步写。",
+  "en": "Pick Intermediate or Advanced → 「논술」 → write step by step.",
+  "ja": "中級か上級を選ぶ → 「논술」 → 一段階ずつ書きます。",
+  "id": "Pilih Menengah atau Mahir → 「논술」 → tulis selangkah demi selangkah.",
+  "ru": "Выберите средний или высокий уровень → 「논술」 → пишите по шагам.",
+  "th": "เลือกระดับกลางหรือสูง → 「논술」 → เขียนทีละขั้น",
+  "mn": "Дунд эсвэл ахисан түвшин → 「논술」 → алхам алхмаар бич.",
+  "uz": "O'rta yoki yuqori daraja → 「논술」 → bosqichma-bosqich yozing.",
+  "es": "Elige intermedio o avanzado → 「논술」 → escribe paso a paso.",
+  "fr": "Choisissez intermédiaire ou avancé → 「논술」 → écrivez étape par étape.",
+  "ne": "मध्यम वा उच्च तह → 「논술」 → एक-एक चरण लेख्नुहोस्।",
+  "de": "Mittelstufe oder Oberstufe → 「논술」 → Schritt für Schritt schreiben.",
+  "km": "ជ្រើសកម្រិតមធ្យម ឬខ្ពស់ → 「논술」 → សរសេរម្ដងមួយជំហាន។"
+ },
+ "topik": {
+  "ko": "TOPIK(한국어 시험) 준비",
+  "vi": "Chuẩn bị TOPIK (kỳ thi tiếng Hàn)",
+  "zh": "准备TOPIK（韩国语考试）",
+  "en": "Prepare for TOPIK (Korean test)",
+  "ja": "TOPIK（韓国語試験）の準備",
+  "id": "Persiapan TOPIK (ujian bahasa Korea)",
+  "ru": "Подготовка к TOPIK (экзамен по корейскому)",
+  "th": "เตรียมสอบ TOPIK (สอบภาษาเกาหลี)",
+  "mn": "TOPIK (солонгос хэлний шалгалт)-д бэлдэх",
+  "uz": "TOPIK (koreys tili imtihoni)ga tayyorlanish",
+  "es": "Preparar el TOPIK (examen de coreano)",
+  "fr": "Préparer le TOPIK (test de coréen)",
+  "ne": "TOPIK (कोरियन भाषा परीक्षा) को तयारी",
+  "de": "Auf TOPIK (Koreanisch-Test) vorbereiten",
+  "km": "ត្រៀមប្រឡង TOPIK (ប្រឡងភាសាកូរ៉េ)"
+ },
+ "topik_s": {
+  "ko": "초급 또는 중급으로 연습 → 「TOPIK인증」에서 모의고사(진도에 따라 열려요).",
+  "vi": "Luyện ở sơ cấp hoặc trung cấp → thi thử tại 「TOPIK인증」 (mở theo tiến độ).",
+  "zh": "先练初级或中级 → 在「TOPIK인증」做模拟考试（按进度开放）。",
+  "en": "Practice at Beginner or Intermediate → mock tests in 「TOPIK인증」 (unlock as you progress).",
+  "ja": "初級か中級で練習 → 「TOPIK인증」で模擬試験（進度に応じて開きます）。",
+  "id": "Latihan di Pemula atau Menengah → ujian simulasi di 「TOPIK인증」 (terbuka sesuai kemajuan).",
+  "ru": "Занимайтесь на начальном или среднем уровне → пробные тесты в 「TOPIK인증」 (открываются по мере прогресса).",
+  "th": "ฝึกระดับต้นหรือกลาง → ข้อสอบจำลองใน 「TOPIK인증」 (เปิดตามความก้าวหน้า)",
+  "mn": "Анхан эсвэл дунд түвшинд дасгал хий → 「TOPIK인증」-д туршилтын шалгалт (явцаар нээгдэнэ).",
+  "uz": "Boshlang'ich yoki o'rta darajada mashq → 「TOPIK인증」da sinov testi (natijaga qarab ochiladi).",
+  "es": "Practica en inicial o intermedio → simulacros en 「TOPIK인증」 (se abren según tu avance).",
+  "fr": "Entraînez-vous en débutant ou intermédiaire → examens blancs dans 「TOPIK인증」 (ouverts selon vos progrès).",
+  "ne": "सुरुवाती वा मध्यम तहमा अभ्यास → 「TOPIK인증」 मा नमुना परीक्षा (प्रगतिअनुसार खुल्छ)।",
+  "de": "Auf Anfänger- oder Mittelstufe üben → Probetests in 「TOPIK인증」 (je nach Fortschritt).",
+  "km": "ហាត់កម្រិតដំបូង ឬមធ្យម → ប្រឡងសាកល្បងក្នុង 「TOPIK인증」 (បើកតាមវឌ្ឍនភាព)។"
+ },
+ "kiip": {
+  "ko": "한국 생활 과정(KIIP) 준비",
+  "vi": "Chuẩn bị chương trình hội nhập (KIIP)",
+  "zh": "准备社会统合课程（KIIP）",
+  "en": "Prepare for KIIP (Korea's social integration program)",
+  "ja": "社会統合プログラム（KIIP）の準備",
+  "id": "Persiapan KIIP (program integrasi sosial)",
+  "ru": "Подготовка к KIIP (программа социальной интеграции)",
+  "th": "เตรียม KIIP (โปรแกรมบูรณาการสังคม)",
+  "mn": "KIIP (нийгэмд уусах хөтөлбөр)-д бэлдэх",
+  "uz": "KIIP (ijtimoiy moslashuv dasturi)ga tayyorlanish",
+  "es": "Preparar el KIIP (programa de integración)",
+  "fr": "Préparer le KIIP (programme d'intégration)",
+  "ne": "KIIP (सामाजिक एकीकरण कार्यक्रम) को तयारी",
+  "de": "Auf KIIP (Integrationsprogramm) vorbereiten",
+  "km": "ត្រៀម KIIP (កម្មវិធីសមាហរណកម្មសង្គម)"
+ },
+ "kiip_s": {
+  "ko": "「KIIP」 → 「한 문제 먼저 풀어보기」 → 내게 맞으면 연습해요.",
+  "vi": "「KIIP」 → thử trước một câu (「한 문제 먼저 풀어보기」) → hợp thì luyện tiếp.",
+  "zh": "「KIIP」 → 先做一道题（「한 문제 먼저 풀어보기」）→ 适合就继续练。",
+  "en": "「KIIP」 → try one question first (「한 문제 먼저 풀어보기」) → practice if it fits you.",
+  "ja": "「KIIP」 → まず1問（「한 문제 먼저 풀어보기」）→ 合えば練習します。",
+  "id": "「KIIP」 → coba satu soal dulu (「한 문제 먼저 풀어보기」) → lanjutkan jika cocok.",
+  "ru": "「KIIP」 → сначала один вопрос (「한 문제 먼저 풀어보기」) → если подходит, занимайтесь.",
+  "th": "「KIIP」 → ลองหนึ่งข้อก่อน (「한 문제 먼저 풀어보기」) → ถ้าเหมาะก็ฝึกต่อ",
+  "mn": "「KIIP」 → эхлээд нэг асуулт (「한 문제 먼저 풀어보기」) → тохирвол үргэлжлүүл.",
+  "uz": "「KIIP」 → avval bitta savol (「한 문제 먼저 풀어보기」) → mos kelsa davom eting.",
+  "es": "「KIIP」 → prueba una pregunta (「한 문제 먼저 풀어보기」) → si te sirve, practica.",
+  "fr": "「KIIP」 → essayez d'abord une question (「한 문제 먼저 풀어보기」) → si cela vous convient, continuez.",
+  "ne": "「KIIP」 → पहिले एउटा प्रश्न (「한 문제 먼저 풀어보기」) → मिल्यो भने अभ्यास गर्नुहोस्।",
+  "de": "「KIIP」 → erst eine Frage (「한 문제 먼저 풀어보기」) → wenn es passt, weiter üben.",
+  "km": "「KIIP」 → សាកមួយសំណួរមុន (「한 문제 먼저 풀어보기」) → បើសមស្រប ហាត់បន្ត។"
+ },
+ "class": {
+  "ko": "선생님 수업 들어가기",
+  "vi": "Vào lớp của giáo viên",
+  "zh": "进入老师的班级",
+  "en": "Join my teacher's class",
+  "ja": "先生のクラスに入る",
+  "id": "Masuk kelas guru",
+  "ru": "Войти в класс учителя",
+  "th": "เข้าชั้นเรียนของครู",
+  "mn": "Багшийн ангид орох",
+  "uz": "O'qituvchi sinfiga kirish",
+  "es": "Entrar en la clase del profesor",
+  "fr": "Rejoindre la classe du professeur",
+  "ne": "शिक्षकको कक्षामा जानुहोस्",
+  "de": "Zur Klasse der Lehrkraft",
+  "km": "ចូលថ្នាក់របស់គ្រូ"
+ },
+ "class_s": {
+  "ko": "선생님께 6자리 코드를 받아 아래 「선생님 클래스 코드」에 넣고 확인을 눌러요.",
+  "vi": "Xin giáo viên mã 6 ký tự, nhập vào ô mã lớp bên dưới rồi bấm xác nhận.",
+  "zh": "向老师要6位代码，填入下面的班级代码栏并点确认。",
+  "en": "Get the 6-character code from your teacher, enter it below, and confirm.",
+  "ja": "先生から6桁のコードをもらい、下の欄に入れて確認を押します。",
+  "id": "Minta kode 6 karakter dari guru, masukkan di bawah, lalu konfirmasi.",
+  "ru": "Получите у учителя код из 6 знаков, введите ниже и подтвердите.",
+  "th": "ขอรหัส 6 ตัวจากครู กรอกด้านล่างแล้วกดยืนยัน",
+  "mn": "Багшаас 6 тэмдэгтийн код аваад доор оруулж батал.",
+  "uz": "O'qituvchidan 6 belgili kod oling, pastga kiriting va tasdiqlang.",
+  "es": "Pide el código de 6 caracteres a tu profesor, escríbelo abajo y confirma.",
+  "fr": "Demandez le code à 6 caractères, saisissez-le ci-dessous et confirmez.",
+  "ne": "शिक्षकबाट ६ अक्षरको कोड लिनुहोस्, तल लेखेर पुष्टि गर्नुहोस्।",
+  "de": "Den 6-stelligen Code von der Lehrkraft holen, unten eingeben und bestätigen.",
+  "km": "សុំលេខកូដ 6 តួពីគ្រូ បញ្ចូលខាងក្រោម ហើយបញ្ជាក់។"
+ },
+ "wrong": {
+  "ko": "틀린 내용이나 이상한 점을 보면 「의견 보내기」로 알려 주세요. 어느 화면인지 함께 적어 주세요.",
+  "vi": "Nếu thấy nội dung sai, hãy báo qua 「Gửi ý kiến」 và ghi rõ màn hình nào.",
+  "zh": "发现错误内容，请用「提交意见」告诉我们，并写明是哪个画面。",
+  "en": "Found a mistake? Tell us with 「Send feedback」 and say which screen.",
+  "ja": "間違いを見つけたら「ご意見を送る」で、どの画面かと一緒に教えてください。",
+  "id": "Menemukan kesalahan? Beri tahu lewat 「Kirim masukan」 dan sebutkan layarnya.",
+  "ru": "Нашли ошибку? Напишите через 「Отправить отзыв」 и укажите экран.",
+  "th": "พบข้อผิดพลาด แจ้งผ่าน 「ส่งความคิดเห็น」 และบอกว่าหน้าจอไหน",
+  "mn": "Алдаа олбол 「Санал илгээх」-ээр аль дэлгэц болохыг бичиж хэлээрэй.",
+  "uz": "Xato topsangiz, 「Fikr yuborish」 orqali qaysi ekranligini yozib xabar bering.",
+  "es": "¿Ves un error? Avísanos con 「Enviar comentarios」 y di en qué pantalla.",
+  "fr": "Une erreur ? Signalez-la via 「Envoyer un avis」 en précisant l'écran.",
+  "ne": "गल्ती भेटे 「प्रतिक्रिया पठाउनुहोस्」 बाट कुन स्क्रिन हो लेखेर भन्नुहोस्।",
+  "de": "Fehler gefunden? Melde ihn über 「Feedback senden」 und nenne den Bildschirm.",
+  "km": "ឃើញកំហុស សូមប្រាប់តាម 「ផ្ញើមតិ」 ហើយសរសេរថាអេក្រង់ណា។"
+ }
+};
+// ✅ V665: 「도움이 필요해요」 안의 길 안내 — 고르면 순서를 보여 주고, 첫 화면에서만 「바로 가기」(학습 중 화면을 잃지 않게)
+function HcWantList({ lc, showClass, onGo }) {
+  const [open, setOpen] = useState(null);
+  const t = k => WANT_T[k][lc] ?? WANT_T[k].en;
+  const rows = [["speak","🗣️","daily"],["write","✍️",null],["topik","📝","topik2"],["kiip","🏛️","kiip"]].concat(showClass ? [["class","🔑",null]] : []);
+  return (
+    <div role="group" aria-label={t("q")} style={{ marginBottom: 14 }}>
+      <div style={{ fontSize: 14, fontWeight: 900, color: "#2D2250", marginBottom: 8 }}>{t("q")}</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        {rows.map(([k, emoji, goal]) => (
+          <div key={k} style={{ border: "1.5px solid #D9CFF0", borderRadius: 12, overflow: "hidden" }}>
+            <button type="button" className="hc-goal-btn" aria-expanded={open === k} onClick={() => setOpen(open === k ? null : k)}
+              style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", minHeight: 44, boxSizing: "border-box", padding: "8px 12px", background: open === k ? "#F3EEFF" : "#fff", border: "none", color: "#2D2250", fontSize: 13, fontWeight: 800, textAlign: "left", cursor: "pointer" }}>
+              <span aria-hidden="true">{emoji}</span><span style={{ flex: 1, minWidth: 0, lineHeight: 1.4 }}>{t(k)}</span><span aria-hidden="true">{open === k ? "▲" : "▼"}</span>
+            </button>
+            {open === k && (
+              <div style={{ padding: "8px 12px 10px", fontSize: 13, color: "#444", lineHeight: 1.7 }}>
+                {t(k + "_s")}
+                {k === "kiip" && <div style={{ marginTop: 4, fontSize: 12, color: "#8A5A00" }}>⚠️ {txUI("앱에서 공부한 것은 사회통합프로그램 이수로 인정되지 않아요.", { code: lc })}</div>}
+                {goal && onGo && (
+                  <button type="button" className="hc-goal-btn" onClick={() => onGo(goal)}
+                    style={{ display: "block", width: "100%", minHeight: 44, marginTop: 8, background: "#7C3AED", color: "#fff", border: "none", borderRadius: 10, fontSize: 13, fontWeight: 900, cursor: "pointer" }}>{t("go")}</button>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ✅ V641: 「선생님·기관이세요?」 한 줄 + 「도움이 필요해요」 작은 창 (문의·소개자료·사이트맵·클래스 코드)
-function HcHelpSheet({ lang, userRole, siteMapCurrent, browseMode, onJoin, onClose }) {
+function HcHelpSheet({ lang, userRole, siteMapCurrent, browseMode, onJoin, onClose, onGo }) {
   const lc = lang || "ko";
   const T = k => hcGT(k, lc);
   const [code, setCode] = useState("");
@@ -21136,7 +21391,9 @@ function HcHelpSheet({ lang, userRole, siteMapCurrent, browseMode, onJoin, onClo
       <div ref={dlgRef} role="dialog" aria-modal="true" aria-labelledby="hc-help-title" onClick={e => e.stopPropagation()}
         style={{ background: "#fff", borderRadius: 20, padding: "20px 18px", width: "100%", maxWidth: 400, maxHeight: "85dvh", overflowY: "auto", boxSizing: "border-box" }}>
         <div id="hc-help-title" style={{ fontSize: 17, fontWeight: 900, color: "#2D2250", marginBottom: 12 }}>{T("helpT")}</div>
+        <HcWantList lc={lc} showClass={userRole === "learner"} onGo={onGo} />
         <InquiryLinks lang={lc} />
+        <div style={{ fontSize: 11, color: "#666", lineHeight: 1.6, textAlign: "center", marginTop: 6 }}>{WANT_T.wrong[lc] ?? WANT_T.wrong.en}</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 12 }}>
           <a className="hc-goal-btn" href={HC_BROCHURE_URL} target="_blank" rel="noopener noreferrer" style={linkSt}>📄 {T("brochure")}</a>
           <SiteMapButton role="learner" current={siteMapCurrent} prev={siteMapCurrent} lang={lc} browseMode={browseMode} style={{ ...linkSt, width: "100%", cursor: "pointer", fontFamily: "inherit" }} />
@@ -35731,6 +35988,31 @@ const WRITE_HONORIFIC_RULE = `
 - 친구·동생·자기 자신이 주어이거나, 인용한 말이거나, 높임 관계가 분명하지 않으면 말하지 않는다.
 - (AI가 판단할 때만 쓰고 학습자에게는 먼저 말하지 않는다) 사람이 머무르거나 계실 때는 '계시다', 사람의 소유·시간·일정이 있을 때는 '있으시다'가 어울린다. 예: '선생님은 시간이 있으세요'.`;
 
+// ✅ V665: 쓰기 피드백의 근거·뜻 보존 규칙 (원우 발표 인사이트 2026-12-03, 팀장 검토 12-30)
+const WRITE_GROUND_RULE = `
+[근거와 뜻 지키기]
+- 고칠 점은 학습자가 실제로 쓴 말을 짚어서 말한다. 확실하지 않으면 지적하지 않는다.
+- 고친 문장은 학습자가 말하려는 뜻을 그대로 두고, 학습자가 쓰지 않은 내용을 덧붙이지 않으며, 필요한 만큼만 고친다.
+- 칭찬은 글에 실제로 있는 것만 말하고 부풀리지 않는다. 어려운 표현을 써 보려고 한 것은 알아봐 준다.
+- [잘한 점]의 첫 문장은 글에 담긴 생각이나 경험에 대한 짧은 반응으로 시작한다.
+- 위에 정한 문장 수와 개수 제한은 그대로 지킨다.`;
+const STEP_GROUND_RULE = "\n[근거와 뜻 지키기] 교정은 학습자가 쓴 말을 짚어서 하고, 뜻을 바꾸거나 쓰지 않은 내용을 덧붙이지 않습니다. 확실하지 않으면 고치지 않습니다. 칭찬은 글에 실제로 있는 것만 말합니다. 위의 문장 수 제한은 그대로 지킵니다.";
+
+// ✅ V665: AI 쓰기 도움말 아래 한 줄 (15개 언어 초안 — 원어민 검수 전)
+const AI_NOTE_T = {
+  note:{ko:"AI의 도움말은 틀릴 수 있어요. 이상하면 알려 주세요.",vi:"Gợi ý của AI có thể sai. Nếu thấy lạ, hãy báo cho chúng tôi.",en:"AI tips can be wrong. Tell us if something looks odd.",zh:"AI的建议可能有错。如果觉得奇怪，请告诉我们。",ja:"AIのアドバイスは間違うことがあります。おかしいと思ったら教えてください。",id:"Saran AI bisa salah. Beri tahu kami jika ada yang aneh.",ru:"Подсказки ИИ могут быть неверными. Сообщите нам, если что-то странно.",th:"คำแนะนำของ AI อาจผิดได้ หากพบสิ่งแปลก โปรดแจ้งเรา",mn:"AI-ийн зөвлөмж буруу байж болно. Сонин санагдвал бидэнд хэлээрэй.",uz:"AI maslahati xato bo'lishi mumkin. G'alati tuyulsa, bizga xabar bering.",es:"Las sugerencias de la IA pueden fallar. Avísanos si algo parece raro.",fr:"Les conseils de l'IA peuvent être faux. Signalez-nous ce qui semble bizarre.",ne:"AI को सुझाव गलत हुन सक्छ। अनौठो लागे हामीलाई भन्नुहोस्।",de:"KI-Tipps können falsch sein. Sag uns Bescheid, wenn etwas seltsam ist.",km:"ដំបូន្មានរបស់ AI អាចខុស។ ប្រសិនបើឃើញចម្លែក សូមប្រាប់យើង។"},
+  send:{ko:"의견 보내기",vi:"Gửi ý kiến",en:"Send feedback",zh:"提交意见",ja:"ご意見を送る",id:"Kirim masukan",ru:"Отправить отзыв",th:"ส่งความคิดเห็น",mn:"Санал илгээх",uz:"Fikr yuborish",es:"Enviar comentarios",fr:"Envoyer un avis",ne:"प्रतिक्रिया पठाउनुहोस्",de:"Feedback senden",km:"ផ្ញើមតិ"},
+};
+function AiNote({ lang }) {
+  const lc = consentLc(lang);
+  const t = k => AI_NOTE_T[k][lc] ?? AI_NOTE_T[k].en;
+  return (
+    <div style={{fontSize:11,color:"#777",lineHeight:1.6,margin:"6px 0 0"}}>
+      ⚠️ {t("note")} <a href={FEEDBACK_FORM_URL} target="_blank" rel="noopener noreferrer" style={{color:"#5B21B6",fontWeight:700,whiteSpace:"nowrap"}}>{t("send")}</a>
+    </div>
+  );
+}
+
 async function evaluateFile(file, level, depth = "normal") {
   if (!rateLimiter.check()) return "잠깐! 너무 빠르게 보내고 있어요. 잠시 후 다시 시도해줘! 😊";
   try {
@@ -35738,7 +36020,7 @@ async function evaluateFile(file, level, depth = "normal") {
     const isPDF = file.type === "application/pdf";
     // ✅ V545: 표 대신 한 줄 / ✅ V651: 힌트 규칙(간단히 제외) + 존댓말·안전 규칙(안전 규칙이 가장 마지막)
     const evalSys = buildWriteEvalSys(level, depth) + (depth === "simple" ? "" : WRITE_HINT_RULE)
-      + WRITE_ACCURACY_RULE + (depth === "simple" ? "" : WRITE_HONORIFIC_RULE)
+      + WRITE_ACCURACY_RULE + (depth === "simple" ? "" : WRITE_HONORIFIC_RULE) + WRITE_GROUND_RULE
       + FEEDBACK_FMT_GUARD + POLITENESS_GUARD + SAFETY_GUARD;
 
     let userContent;
@@ -40094,7 +40376,7 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
     let ctx = wStep > 0 ? `[현상] ${wText[0]}\n` : "";
     if (wStep > 1) ctx += `[생각] ${wText[1]}\n`;
     ctx += `[학생 입력] ${wText[wStep]}`;
-    const fb = await callClaude([{role:"user", content:ctx}], writeSys[wStep] + FEEDBACK_FMT_GUARD); // ✅ V545: 표 대신 한 줄
+    const fb = await callClaude([{role:"user", content:ctx}], writeSys[wStep] + STEP_GROUND_RULE + FEEDBACK_FMT_GUARD); // ✅ V545: 표 대신 한 줄
     const nf = [...wFeed]; nf[wStep] = fb; setWFeed(nf);
     const next = wStep < 2 ? wStep + 1 : 3;
     setWStep(next);
@@ -40619,6 +40901,7 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
             <div style={{fontSize:15,fontWeight:900,color:C.purple}}>AI 피드백 ({level==="adv"?"고급 5~6급":"중급 3~4급"} · {feedDepth==="simple"?"간단히":feedDepth==="detailed"?"꼼꼼하게":"보통"})</div>
           </div>
           <div style={{fontSize:14,color:"#444",lineHeight:1.85}}>{renderEvalFeedback(submitFeed, C.teal)}</div>
+          <AiNote lang={lang}/>
           <button onClick={()=>{setSubmitFile(null);setSubmitFeed(null);if(fileRef.current)fileRef.current.value="";}} style={{marginTop:14,width:"100%",background:`linear-gradient(135deg,${C.teal},${C.sky})`,color:"white",border:"none",borderRadius:50,padding:"12px 0",fontSize:14,fontWeight:900,cursor:"pointer",WebkitTapHighlightColor:"transparent"}}>다른 글 제출하기 ✨</button>
         </div>
       )}
@@ -40697,6 +40980,7 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
           <textarea maxLength={WRITE_MAX} value={wText[wStep]} onChange={e=>{const a=[...wText];a[wStep]=e.target.value.slice(0,WRITE_MAX);setWText(a);}} placeholder={STEPS[wStep].hint} rows={3} style={{width:"100%",padding:"11px 12px",borderRadius:12,border:`2px solid ${STEPS[wStep].color}55`,outline:"none",fontSize:14,resize:"none",boxSizing:"border-box",background:"#fafafa",lineHeight:1.65,WebkitAppearance:"none"}}/>
           {wText[wStep].length>=1200&&<div style={{fontSize:11,color:wText[wStep].length>=WRITE_MAX?"#E53935":"#999",textAlign:"right",marginTop:2}}>{wText[wStep].length}/{WRITE_MAX}</div>}
           {wStep>0&&wFeed[wStep-1]&&<div style={{background:`${STEPS[wStep-1].color}12`,borderRadius:10,padding:"10px 14px",marginTop:8,borderLeft:`3px solid ${STEPS[wStep-1].color}`}}><div style={{fontSize:11,color:STEPS[wStep-1].color,fontWeight:700,marginBottom:6}}>✨ AI 피드백</div>{renderFeedback(wFeed[wStep-1], STEPS[wStep-1].color)}</div>}
+          {wStep>0&&wFeed[wStep-1]&&<AiNote lang={lang}/>}
           {/* ✅ V633: 글 완성 전 점검 질문 3개(AI 없음, 안 해도 완성할 수 있음) */}
           {wStep===2&&(
             <div style={{background:"#FFFBE8",borderRadius:12,padding:"10px 14px",marginTop:12,fontSize:13,color:"#444",lineHeight:1.8}}>
@@ -40729,6 +41013,7 @@ function WriteTab({level, uid, lang, reviewModule, reviewNonce, preview=false}) 
               {wFeed[i]&&<div style={{marginTop:5,padding:"8px 12px",background:"#f5f5f5",borderRadius:8,lineHeight:1.6}}>{renderFeedback(wFeed[i], "#888")}</div>}
             </div>
           ))}
+          {wFeed.some(Boolean)&&<div style={{marginBottom:14}}><AiNote lang={lang}/></div>}
           {artLoading&&<div style={{textAlign:"center",padding:"24px 0",color:C.purple}}><div style={{fontSize:28,marginBottom:8}}>🎨</div><div style={{fontSize:13,fontWeight:700}}>감성 매핑 중...</div></div>}
           {artFeed&&!artLoading&&(
             <div style={{background:`linear-gradient(135deg,#1a1a2e,#2d1b69)`,borderRadius:16,padding:20,marginTop:8,marginBottom:16}}>
@@ -44566,6 +44851,7 @@ export default function App() {
   const goalNow = (goalState.uid && user && goalState.uid === user.uid) ? goalState : { loaded: false };
   const helpSheetEl = showHelp ? (
     <HcHelpSheet lang={hlc} userRole={userRole} siteMapCurrent={siteMapPrev} browseMode={browseMode}
+      onGo={!level ? (id) => { setShowHelp(false); startFromGoal(id); } : null}
       onJoin={(c) => { setJoinCode(c); setShowHelp(false); }} onClose={() => setShowHelp(false)} />
   ) : null;
   const helpLineEl = <HcHelpLine lang={hlc} onOpen={() => setShowHelp(true)} />;
