@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "669"; // V669: 교재와 겹치는 남은 예문·빈칸 문항·인물 이름 교체
+const APP_VERSION = "670"; // V670: 1단원 누적 테스트 4번 문항 교체
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -22435,7 +22435,7 @@ function BegScreen({ user, onBack, begSpeak=false, onReady, onBrowse, onMidLevel
       {id:1,  sentence:"저는 학생___.",              answers:["입니다"],      hint:"학생 → 받침 있어요 → 입니다"},
       {id:2,  sentence:"여기는 학교___.",             answers:["입니다"],      hint:"학교 → 받침 없어요 → 입니다"},
       {id:3,  sentence:"이분은 선생님___.",            answers:["이세요"],      hint:"이분 = 높여 부르는 말 → ??"},
-      {id:4,  sentence:"오늘은 월요일___.",            answers:["입니다"],      hint:"월요일 → 받침 있어요 → 입니다"},
+      {id:4,  sentence:"오늘은 제 생일___.",           answers:["입니다"],      hint:"생일 → 받침 있어요 → 입니다"},
       {id:5,  sentence:"저는 베트남 사람___.",         answers:["입니다"],      hint:"사람 → 받침 있어요 → 입니다"},
       {id:6,  sentence:"이것은 가방___.",              answers:["입니다"],      hint:"가방 → 받침 있어요 → 입니다"},
       {id:7,  sentence:"선생님___ 교실에 있습니다.",   answers:["은","이"],     hint:"선생님 → 받침 있어요 → ??"},
