@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "674"; // V674: 첫 화면에 언어 선택 화면 추가(고른 언어 기억)
+const APP_VERSION = "675"; // V675: 언어 안내 글 크게·움직임, 두 번째 화면은 큰 「언어 바꾸기」 버튼 하나
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -1431,6 +1431,7 @@ function FullMapScreen({ langCode, onNext, onSkip }) {
 // ✅ V674: 첫 화면 언어 선택 — 고른 언어를 이 기기에 기억하고, 휴대폰 언어를 맨 위에 추천함
 const HC_UI_LANG_KEY = "hc_ui_lang";
 const HC_PICK_LANG_T = {ko:"사용할 언어를 선택해 주세요",en:"Please choose your language",vi:"Vui lòng chọn ngôn ngữ của bạn",zh:"请选择您的语言",ja:"言語を選んでください",id:"Silakan pilih bahasa Anda",ru:"Выберите язык",th:"กรุณาเลือกภาษาของคุณ",mn:"Хэлээ сонгоно уу",uz:"Tilni tanlang",es:"Elige tu idioma",fr:"Choisissez votre langue",ne:"कृपया आफ्नो भाषा छान्नुहोस्",de:"Bitte wählen Sie Ihre Sprache",km:"សូមជ្រើសរើសភាសារបស់អ្នក"};
+const HC_CHANGE_LANG_T = {ko:"언어 바꾸기",en:"Change language",vi:"Đổi ngôn ngữ",zh:"更换语言",ja:"言語を変える",id:"Ganti bahasa",ru:"Сменить язык",th:"เปลี่ยนภาษา",mn:"Хэл солих",uz:"Tilni o'zgartirish",es:"Cambiar idioma",fr:"Changer de langue",ne:"भाषा बदल्नुहोस्",de:"Sprache ändern",km:"ប្តូរភាសា"};
 function hcReadUiLang() {
   try { const v = localStorage.getItem(HC_UI_LANG_KEY); return v && HC_PICK_LANG_T[v] ? v : null; } catch(e) { return null; }
 }
@@ -1630,8 +1631,10 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
       <div style={{minHeight:"100dvh",background:`linear-gradient(150deg,${C.bg},#FFF0F9 50%,#F0FFFE)`,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"24px 16px",boxSizing:"border-box",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"}}>
         <div style={{width:"100%",maxWidth:360,textAlign:"center"}}>
           <div aria-hidden="true" style={{fontSize:40,marginBottom:8}}>🌏</div>
-          <h1 lang={dev} style={{fontSize:20,fontWeight:900,color:"#333",margin:0,lineHeight:1.4}}>{HC_PICK_LANG_T[dev]}</h1>
-          {dev !== "en" && <div lang="en" style={{fontSize:14,color:C.muted,marginTop:4}}>{HC_PICK_LANG_T.en}</div>}
+          {/* ✅ V675: 영어 안내를 크게, 천천히 커졌다 작아지게(「동작 줄이기」를 켠 기기에서는 멈춤) */}
+          <style>{"@keyframes hcPickPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}@media (prefers-reduced-motion:no-preference){.hcPickPulse{animation:hcPickPulse 1.4s ease-in-out infinite}}"}</style>
+          {dev !== "en" && <h1 lang={dev} style={{fontSize:20,fontWeight:900,color:"#333",margin:0,lineHeight:1.4}}>{HC_PICK_LANG_T[dev]}</h1>}
+          <div lang="en" className="hcPickPulse" style={{display:"inline-block",fontSize:"clamp(18px,6vw,23px)",fontWeight:900,color:C.pinkText,marginTop:10,lineHeight:1.4}}>{HC_PICK_LANG_T.en}</div>
           <button lang={top.code} onClick={()=>chooseLang(top.code)}
             style={{width:"100%",minHeight:60,marginTop:20,background:C.pinkText,color:"white",border:"none",borderRadius:16,fontSize:22,fontWeight:900,cursor:"pointer",boxShadow:`0 4px 14px ${C.pinkText}40`}}>
             {nameOf(top)}
@@ -1667,28 +1670,13 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
             {tx("skip")} ›
           </button>
         </div>
-        {/* 언어 선택 — 플래그+이름 2줄 wrap */}
-        <div style={{display:"flex",flexWrap:"wrap",gap:6,justifyContent:"center"}}>
-          {LANGS.map(lg=>(
-            <button key={lg.code} onClick={()=>chooseLang(lg.code)}
-              aria-label={lg.label} aria-pressed={L===lg.code}
-              style={{
-                display:"flex",alignItems:"center",gap:5,
-                minHeight:44, // ✅ V409: 31px → 44px 이상(Apple HIG/Android 48dp 권장 충족)
-                background:L===lg.code?C.pinkText:"white", // ✅ V409: 흰 글자 대비 확보용 pinkText
-                border:`1.5px solid ${L===lg.code?C.pinkText:"#eee"}`,
-                borderRadius:20,padding:"8px 12px",
-                fontSize:13,fontWeight:L===lg.code?800:500,
-                color:L===lg.code?"white":"#555",
-                cursor:"pointer",transition:"all .2s",
-                boxShadow:L===lg.code?`0 2px 8px ${C.pinkText}40`:"none",
-                flexShrink:0,
-              }}>
-              <span style={{fontSize:18,lineHeight:1}}>{lg.flag}</span>
-              <span style={{fontSize:12,whiteSpace:"nowrap"}}>{lg.code==="ko"?"한국어":lg.label}</span>
-            </button>
-          ))}
-        </div>
+        {/* ✅ V675: 작은 버튼 15개 대신 큰 「언어 바꾸기」 버튼 하나 — 누르면 첫 화면의 언어 목록으로 */}
+        <style>{"@keyframes hcLangGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}@media (prefers-reduced-motion:no-preference){.hcLangGlow{animation:hcLangGlow 1s ease-in-out 3}}"}</style>
+        <button className="hcLangGlow" onClick={()=>setNeedLang(true)}
+          style={{display:"block",width:"100%",maxWidth:320,margin:"0 auto",minHeight:64,background:C.pinkText,color:"white",border:"none",borderRadius:18,padding:"10px 16px",cursor:"pointer",boxShadow:`0 6px 18px ${C.pinkText}55`}}>
+          <span style={{display:"block",fontSize:21,fontWeight:900,lineHeight:1.35}}>🌐 {L==="ko"?"한국어":LANGS.find(lg=>lg.code===L)?.label} ▾</span>
+          <span style={{display:"block",fontSize:13,fontWeight:700,lineHeight:1.4}}>{HC_CHANGE_LANG_T[L]}{L!=="en" && ` · ${HC_CHANGE_LANG_T.en}`}</span>
+        </button>
       </div>
 
       {/* 슬라이드 콘텐츠 */}
