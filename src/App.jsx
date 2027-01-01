@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "676"; // V676: 예문 규칙 표시 수정, 방침 v8.5(과정 소개 영상 안내)
+const APP_VERSION = "677"; // V677: 교수자 사용 안내 영상 연결
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -15506,7 +15506,11 @@ const INTRO_VIDEOS = [
   { id: "OSbj8MfnoZg", title: "고급 과정", time: "1분 16초", desc: "사자성어·속담·논술" },
   { id: "BPSTVHz3x6I", title: "말하기·논술", time: "2분 6초", desc: "직접 말하고 써 보는 연습" },
 ];
-function IntroVideoBox() {
+const TEACHER_GUIDE_VIDEOS = [
+  { id: "vRi_2srYa_M", title: "첫 수업 준비" },
+  { id: "HpWAon9Imb8", title: "과제 내고 확인하기" },
+];
+function IntroVideoBox({ title = "과정 소개 영상", description = "한글 친구에서 무엇을 배우는지 먼저 살펴봐요.", videos = INTRO_VIDEOS }) {
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(null);
   const openerRef = useRef(null);
@@ -15527,17 +15531,17 @@ function IntroVideoBox() {
   }, [playing]);
   return (
     <div style={{ width: "100%", maxWidth: 600, marginBottom: 12, background: "#fff", border: "1px solid #D6E4F5", borderRadius: 14, padding: "14px 16px", boxSizing: "border-box", textAlign: "left" }}>
-      <div style={{ fontSize: 15, fontWeight: 800, color: "#1F4E79" }}>📺 과정 소개 영상</div>
-      <div style={{ fontSize: 12, color: "#777", marginTop: 4, marginBottom: 10, lineHeight: 1.6 }}>한글 친구에서 무엇을 배우는지 먼저 살펴봐요.</div>
+      <div style={{ fontSize: 15, fontWeight: 800, color: "#1F4E79" }}>📺 {title}</div>
+      <div style={{ fontSize: 12, color: "#777", marginTop: 4, marginBottom: 10, lineHeight: 1.6 }}>{description}</div>
       <button type="button" aria-expanded={open} onClick={() => setOpen(x => !x)}
         style={{ width: "100%", background: "#fff", color: "#1F4E79", border: "1px solid #2E75B6", borderRadius: 10, padding: "10px 12px", fontWeight: 800, cursor: "pointer", wordBreak: "keep-all" }}>
         {open ? "영상 목록 접기 ▲" : "소개 영상 보기 ▼"}
       </button>
-      {open && INTRO_VIDEOS.map(v => (
+      {open && videos.map(v => (
         <button key={v.id} type="button" onClick={(e) => { openerRef.current = e.currentTarget; setPlaying(v); }}
           style={{ display: "block", width: "100%", textAlign: "left", marginTop: 8, background: "#EBF3FB", border: "1px solid #D6E4F5", borderRadius: 10, padding: "10px 12px", cursor: "pointer", wordBreak: "keep-all" }}>
-          <span style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#1F4E79" }}>▶ {v.title} <span style={{ fontSize: 11, fontWeight: 700, color: "#2E75B6" }}>{v.time}</span></span>
-          <span style={{ display: "block", fontSize: 12, color: "#666", marginTop: 3, lineHeight: 1.5 }}>{v.desc}</span>
+          <span style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#1F4E79" }}>▶ {v.title}{v.time && <span style={{ fontSize: 11, fontWeight: 700, color: "#2E75B6" }}> {v.time}</span>}</span>
+          {v.desc && <span style={{ display: "block", fontSize: 12, color: "#666", marginTop: 3, lineHeight: 1.5 }}>{v.desc}</span>}
         </button>
       ))}
       {open && <div style={{ fontSize: 11, color: "#999", marginTop: 6, lineHeight: 1.6 }}>재생하면 기기가 YouTube(Google) 서버와 연결돼요.</div>}
@@ -19517,6 +19521,7 @@ function InstructorDashboard({ user, onLogout, isAdmin=false, onEnterAdmin, onVi
 
         {/* ── ✅ V564: 오늘 현황 탭 (로드맵 T2) ── */}
         {tab === "today" && <IntroVideoBox />}{/* ✅ V672 */}
+        {tab === "today" && <IntroVideoBox title="선생님 사용 안내" description="" videos={TEACHER_GUIDE_VIDEOS} />}
         {tab === "today" && (
           <TodayBoard user={user} students={students} studentsError={studentsError} studentsLoaded={studentsLoaded}
             onGoAssign={() => setTab("assign")}
