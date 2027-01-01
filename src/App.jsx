@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "672"; // V672: 「과정 소개 영상」을 따로 상자로 만들어 맨 위에 둠
+const APP_VERSION = "673"; // V673: 클래스 참여 동의 창 15개 언어, 해제 안내·취소 버튼 수정
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -20195,7 +20195,12 @@ function QuoteTab({ teacherName }) {
 // ════════════════════════════════════════════════════════
 // ✅ V148: 학습자 → 교수자 클래스 참여 팝업
 // ════════════════════════════════════════════════════════
-function JoinClassModal({ user, code, onClose }) {
+// ✅ V667: 클래스 참여 창 15개 언어(초안 — 원어민 검수 전)
+const HC_JOIN_T = {"title": {"ko": "클래스 참여 요청", "vi": "Yêu cầu tham gia lớp", "zh": "申请加入班级", "en": "Join a class", "ja": "クラス参加リクエスト", "id": "Permintaan bergabung ke kelas", "ru": "Запрос на вступление в класс", "th": "คำขอเข้าร่วมชั้นเรียน", "mn": "Ангид нэгдэх хүсэлт", "uz": "Sinfga qo'shilish so'rovi", "es": "Solicitud para unirte a la clase", "fr": "Demande pour rejoindre la classe", "ne": "कक्षामा सामेल हुने अनुरोध", "de": "Anfrage zum Kursbeitritt", "km": "សំណើចូលរួមថ្នាក់"}, "loading": {"ko": "확인 중...", "vi": "Đang kiểm tra...", "zh": "确认中...", "en": "Checking...", "ja": "確認中...", "id": "Memeriksa...", "ru": "Проверка...", "th": "กำลังตรวจสอบ...", "mn": "Шалгаж байна...", "uz": "Tekshirilmoqda...", "es": "Comprobando...", "fr": "Vérification...", "ne": "जाँच गर्दै...", "de": "Wird geprüft...", "km": "កំពុងពិនិត្យ..."}, "close": {"ko": "닫기", "vi": "Đóng", "zh": "关闭", "en": "Close", "ja": "閉じる", "id": "Tutup", "ru": "Закрыть", "th": "ปิด", "mn": "Хаах", "uz": "Yopish", "es": "Cerrar", "fr": "Fermer", "ne": "बन्द गर्नुहोस्", "de": "Schließen", "km": "បិទ"}, "teacher": {"ko": "{name} 선생님", "vi": "Giáo viên {name}", "zh": "{name} 老师", "en": "Teacher {name}", "ja": "{name} 先生", "id": "Guru {name}", "ru": "Преподаватель {name}", "th": "ครู {name}", "mn": "{name} багш", "uz": "O'qituvchi {name}", "es": "Profesor/a {name}", "fr": "Professeur {name}", "ne": "शिक्षक {name}", "de": "Lehrkraft {name}", "km": "គ្រូ {name}"}, "ask": {"ko": "의 클래스에 참여하시겠습니까?", "vi": "Bạn có muốn tham gia lớp này không?", "zh": "要加入这位老师的班级吗？", "en": "Do you want to join this class?", "ja": "このクラスに参加しますか？", "id": "Apakah Anda ingin bergabung ke kelas ini?", "ru": "Хотите вступить в этот класс?", "th": "คุณต้องการเข้าร่วมชั้นเรียนนี้หรือไม่", "mn": "Энэ ангид нэгдэх үү?", "uz": "Bu sinfga qo'shilmoqchimisiz?", "es": "¿Quieres unirte a esta clase?", "fr": "Voulez-vous rejoindre cette classe ?", "ne": "के तपाईं यो कक्षामा सामेल हुन चाहनुहुन्छ?", "de": "Möchten Sie diesem Kurs beitreten?", "km": "តើអ្នកចង់ចូលរួមថ្នាក់នេះទេ?"}, "share": {"ko": "{name} 선생님에게 나의 학습 데이터(학습 기록, 대화 내용, 통계)를 공유하게 됩니다. 연결을 끊고 싶으면 선생님께 요청하세요.", "vi": "Dữ liệu học tập của bạn (lịch sử học, nội dung hội thoại, thống kê) sẽ được chia sẻ với giáo viên {name}. Nếu muốn ngắt kết nối, hãy yêu cầu giáo viên.", "zh": "您的学习数据（学习记录、对话内容、统计）将分享给 {name} 老师。如需解除连接，请向老师提出。", "en": "Your learning data (study records, conversation content, statistics) will be shared with teacher {name}. To disconnect, ask your teacher.", "ja": "あなたの学習データ（学習記録、会話内容、統計）は {name} 先生に共有されます。接続を解除したいときは、先生に依頼してください。", "id": "Data belajar Anda (riwayat belajar, isi percakapan, statistik) akan dibagikan kepada guru {name}. Untuk memutus sambungan, mintalah kepada guru Anda.", "ru": "Ваши учебные данные (история занятий, содержание разговоров, статистика) будут доступны преподавателю {name}. Чтобы отключить связь, обратитесь к преподавателю.", "th": "ข้อมูลการเรียนของคุณ (บันทึกการเรียน เนื้อหาการสนทนา สถิติ) จะถูกแชร์กับครู {name} หากต้องการยกเลิกการเชื่อมต่อ โปรดแจ้งครู", "mn": "Таны сургалтын мэдээлэл (суралцсан түүх, ярианы агуулга, статистик) {name} багшид харагдана. Холболтыг салгахыг хүсвэл багшаасаа хүсээрэй.", "uz": "O'quv ma'lumotlaringiz (o'qish tarixi, suhbat mazmuni, statistika) o'qituvchi {name} bilan ulashiladi. Ulanishni uzish uchun o'qituvchingizga murojaat qiling.", "es": "Tus datos de aprendizaje (historial de estudio, contenido de las conversaciones y estadísticas) se compartirán con el/la profesor/a {name}. Para desconectarte, pídeselo a tu profesor/a.", "fr": "Vos données d'apprentissage (historique, contenu des conversations, statistiques) seront partagées avec le professeur {name}. Pour vous déconnecter, demandez-le à votre professeur.", "ne": "तपाईंको सिकाइ डेटा (अध्ययन रेकर्ड, कुराकानीको सामग्री, तथ्याङ्क) शिक्षक {name} सँग साझा हुनेछ। जडान हटाउन आफ्नो शिक्षकलाई अनुरोध गर्नुहोस्।", "de": "Ihre Lerndaten (Lernverlauf, Gesprächsinhalte, Statistiken) werden mit der Lehrkraft {name} geteilt. Zum Trennen der Verbindung wenden Sie sich an Ihre Lehrkraft.", "km": "ទិន្នន័យសិក្សារបស់អ្នក (កំណត់ត្រាសិក្សា ខ្លឹមសារសន្ទនា ស្ថិតិ) នឹងត្រូវចែករំលែកជាមួយគ្រូ {name}។ ប្រសិនបើចង់ផ្តាច់ការភ្ជាប់ សូមស្នើទៅគ្រូរបស់អ្នក។"}, "joining": {"ko": "연결 중...", "vi": "Đang kết nối...", "zh": "连接中...", "en": "Connecting...", "ja": "接続中...", "id": "Menghubungkan...", "ru": "Подключение...", "th": "กำลังเชื่อมต่อ...", "mn": "Холбож байна...", "uz": "Ulanmoqda...", "es": "Conectando...", "fr": "Connexion...", "ne": "जडान गर्दै...", "de": "Verbindung wird hergestellt...", "km": "កំពុងភ្ជាប់..."}, "agree": {"ko": "✅ 동의하고 클래스 참여하기", "vi": "✅ Đồng ý và tham gia lớp", "zh": "✅ 同意并加入班级", "en": "✅ Agree and join the class", "ja": "✅ 同意してクラスに参加", "id": "✅ Setuju dan bergabung", "ru": "✅ Согласиться и вступить", "th": "✅ ยินยอมและเข้าร่วมชั้นเรียน", "mn": "✅ Зөвшөөрөөд нэгдэх", "uz": "✅ Roziman va qo'shilaman", "es": "✅ Aceptar y unirme", "fr": "✅ Accepter et rejoindre", "ne": "✅ सहमत भएर सामेल हुनुहोस्", "de": "✅ Zustimmen und beitreten", "km": "✅ យល់ព្រម ហើយចូលរួម"}, "cancel": {"ko": "취소", "vi": "Hủy", "zh": "取消", "en": "Cancel", "ja": "キャンセル", "id": "Batal", "ru": "Отмена", "th": "ยกเลิก", "mn": "Цуцлах", "uz": "Bekor qilish", "es": "Cancelar", "fr": "Annuler", "ne": "रद्द गर्नुहोस्", "de": "Abbrechen", "km": "បោះបង់"}, "invalid": {"ko": "유효하지 않은 코드예요", "vi": "Mã không hợp lệ", "zh": "代码无效", "en": "This code is not valid", "ja": "無効なコードです", "id": "Kode tidak valid", "ru": "Недействительный код", "th": "รหัสไม่ถูกต้อง", "mn": "Код буруу байна", "uz": "Kod noto'g'ri", "es": "El código no es válido", "fr": "Ce code n'est pas valide", "ne": "कोड मान्य छैन", "de": "Ungültiger Code", "km": "កូដមិនត្រឹមត្រូវ"}, "own": {"ko": "내가 만든 클래스에는 학습자로 참여할 수 없어요", "vi": "Bạn không thể tham gia lớp do chính mình tạo với vai trò học viên", "zh": "不能以学员身份加入自己创建的班级", "en": "You can't join your own class as a learner", "ja": "自分で作ったクラスには学習者として参加できません", "id": "Anda tidak bisa bergabung sebagai pelajar di kelas buatan sendiri", "ru": "Нельзя вступить учеником в собственный класс", "th": "ไม่สามารถเข้าร่วมชั้นเรียนของตัวเองในฐานะผู้เรียนได้", "mn": "Өөрийн үүсгэсэн ангид суралцагчаар нэгдэх боломжгүй", "uz": "O'zingiz yaratgan sinfga o'quvchi sifatida qo'shila olmaysiz", "es": "No puedes unirte como estudiante a tu propia clase", "fr": "Vous ne pouvez pas rejoindre votre propre classe comme apprenant", "ne": "आफूले बनाएको कक्षामा सिकारुको रूपमा सामेल हुन सकिँदैन", "de": "Dem eigenen Kurs können Sie nicht als Lernende beitreten", "km": "អ្នកមិនអាចចូលរួមថ្នាក់ដែលខ្លួនបង្កើតក្នុងនាមជាអ្នកសិក្សាបានទេ"}, "lookup": {"ko": "조회 중 오류가 발생했어요", "vi": "Đã xảy ra lỗi khi kiểm tra mã", "zh": "查询时出错", "en": "Something went wrong while checking the code", "ja": "確認中にエラーが発生しました", "id": "Terjadi kesalahan saat memeriksa kode", "ru": "Ошибка при проверке кода", "th": "เกิดข้อผิดพลาดขณะตรวจสอบรหัส", "mn": "Код шалгахад алдаа гарлаа", "uz": "Kodni tekshirishda xatolik yuz berdi", "es": "Hubo un error al comprobar el código", "fr": "Erreur lors de la vérification du code", "ne": "कोड जाँच गर्दा त्रुटि भयो", "de": "Fehler beim Prüfen des Codes", "km": "មានបញ្ហាពេលពិនិត្យកូដ"}, "fail": {"ko": "연결 중 오류가 발생했어요", "vi": "Đã xảy ra lỗi khi kết nối", "zh": "连接时出错", "en": "Something went wrong while connecting", "ja": "接続中にエラーが発生しました", "id": "Terjadi kesalahan saat menghubungkan", "ru": "Ошибка при подключении", "th": "เกิดข้อผิดพลาดขณะเชื่อมต่อ", "mn": "Холбоход алдаа гарлаа", "uz": "Ulanishda xatolik yuz berdi", "es": "Hubo un error al conectar", "fr": "Erreur lors de la connexion", "ne": "जडान गर्दा त्रुटि भयो", "de": "Fehler beim Verbinden", "km": "មានបញ្ហាពេលភ្ជាប់"}};
+function JoinClassModal({ user, code, onClose, lang }) {
+  // V673: 첫 안내에서 고른 언어 우선, 기본값(ko)이면 이 기기에 저장해 둔 학습 언어를 씀
+  const lc = (lang && lang !== "ko") ? lang : (jobGuideStoredLang(user?.uid) || "ko");
+  const T = (k, name) => (HC_JOIN_T[k][lc] || HC_JOIN_T[k].en).replace("{name}", () => name || "");
   const [teacherData, setTeacherData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [joining, setJoining] = useState(false);
@@ -20204,14 +20209,14 @@ function JoinClassModal({ user, code, onClose }) {
   useEffect(() => {
     // ✅ V547: 코드로 교수자 찾기 — classCodes/{코드} 문서 하나만 읽음(코드를 아는 사람만 읽을 수 있고 목록은 못 봄)
     const c = String(code || "").trim().toUpperCase();
-    if (!/^[A-Z0-9]{4,10}$/.test(c)) { setError("유효하지 않은 코드예요"); setLoading(false); return; }
+    if (!/^[A-Z0-9]{4,10}$/.test(c)) { setError("invalid"); setLoading(false); return; }
     getDoc(doc(db, "classCodes", c)).then(snap => {
-      if (!snap.exists()) { setError("유효하지 않은 코드예요"); setLoading(false); return; }
+      if (!snap.exists()) { setError("invalid"); setLoading(false); return; }
       // ✅ V516: 교수자가 자기 클래스 코드로 참여하는 것 차단("학습자 화면 보기" 테스트 중 발생 가능)
-      if (snap.data().teacherId === user?.uid) { setError("내가 만든 클래스에는 학습자로 참여할 수 없어요"); setLoading(false); return; }
+      if (snap.data().teacherId === user?.uid) { setError("own"); setLoading(false); return; }
       setTeacherData(snap.data());
       setLoading(false);
-    }).catch(() => { setError("조회 중 오류가 발생했어요"); setLoading(false); });
+    }).catch(() => { setError("lookup"); setLoading(false); });
   }, [code]);
 
   async function handleJoin() {
@@ -20226,41 +20231,41 @@ function JoinClassModal({ user, code, onClose }) {
       });
       onClose(true);
     } catch(e) {
-      setError("연결 중 오류가 발생했어요");
+      setError("fail");
     }
     setJoining(false);
   }
 
   return (
     <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.6)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:3000,padding:24,fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"}}>
-      <div style={{background:"white",borderRadius:24,width:"100%",maxWidth:360,overflow:"hidden",boxShadow:"0 16px 48px rgba(0,0,0,0.25)"}}>
+      <div style={{background:"white",borderRadius:24,width:"100%",maxWidth:360,maxHeight:"90vh",overflowY:"auto",boxShadow:"0 16px 48px rgba(0,0,0,0.25)"}}>
         <div style={{background:"linear-gradient(135deg,#2E75B6,#1A3A5C)",padding:"22px 24px 18px",textAlign:"center"}}>
           <div style={{fontSize:36,marginBottom:6}}>🏫</div>
-          <div style={{fontSize:17,fontWeight:900,color:"white"}}>클래스 참여 요청</div>
+          <div style={{fontSize:17,fontWeight:900,color:"white"}}>{T("title")}</div>
         </div>
         <div style={{padding:"24px"}}>
           {loading ? (
-            <div style={{textAlign:"center",padding:20,color:"#aaa"}}>확인 중...</div>
+            <div style={{textAlign:"center",padding:20,color:"#aaa"}}>{T("loading")}</div>
           ) : error ? (
             <>
-              <div style={{background:"#FFF0F0",border:"1px solid #FFCCCC",borderRadius:12,padding:"14px",fontSize:14,color:"#E53935",textAlign:"center",marginBottom:16}}>{error}</div>
-              <button onClick={()=>onClose(false)} style={{width:"100%",background:"#f5f5f5",border:"none",borderRadius:50,padding:"12px 0",fontSize:14,color:"#888",cursor:"pointer"}}>닫기</button>
+              <div style={{background:"#FFF0F0",border:"1px solid #FFCCCC",borderRadius:12,padding:"14px",fontSize:14,color:"#E53935",textAlign:"center",marginBottom:16}}>{T(error)}</div>
+              <button onClick={()=>onClose(false)} style={{width:"100%",background:"#f5f5f5",border:"none",borderRadius:50,padding:"12px 0",fontSize:14,color:"#888",cursor:"pointer"}}>{T("close")}</button>
             </>
           ) : (
             <>
               <div style={{background:"#F0F4FF",borderRadius:16,padding:18,textAlign:"center",marginBottom:20}}>
-                <div style={{fontSize:14,color:"#888",marginBottom:6}}>클래스 참여 요청</div>
-                <div style={{fontSize:20,fontWeight:900,color:"#1A3A5C"}}>{teacherData?.teacherName} 선생님</div>
-                <div style={{fontSize:12,color:"#aaa",marginTop:4}}>의 클래스에 참여하시겠습니까?</div>
+                <div style={{fontSize:14,color:"#888",marginBottom:6}}>{T("title")}</div>
+                <div style={{fontSize:20,fontWeight:900,color:"#1A3A5C"}}>{T("teacher", teacherData?.teacherName)}</div>
+                <div style={{fontSize:13,color:C.muted,marginTop:4}}>{T("ask")}</div>
               </div>
               <div style={{background:"#FFF8DC",border:"1px solid #F0D060",borderRadius:12,padding:"12px 14px",fontSize:12,color:"#7A6000",lineHeight:1.7,marginBottom:20}}>
-                ⚠️ <strong>{teacherData?.teacherName} 선생님</strong>에게 나의 학습 데이터(학습 기록, 대화 내용, 통계)를 공유하게 됩니다. 연결은 언제든지 해제할 수 있습니다.
+                ⚠️ {T("share", teacherData?.teacherName)}
               </div>
               <button onClick={handleJoin} disabled={joining} style={{width:"100%",background:"linear-gradient(135deg,#2E75B6,#1A3A5C)",color:"white",border:"none",borderRadius:50,padding:"14px 0",fontSize:15,fontWeight:900,cursor:"pointer",opacity:joining?0.5:1,marginBottom:10}}>
-                {joining ? "연결 중..." : "✅ 동의하고 클래스 참여하기"}
+                {joining ? T("joining") : T("agree")}
               </button>
-              <button onClick={()=>onClose(false)} style={{width:"100%",background:"none",border:"none",color:"#bbb",fontSize:12,cursor:"pointer",padding:"6px 0"}}>
-                취소
+              <button onClick={()=>onClose(false)} style={{width:"100%",background:"none",border:"none",color:C.muted,fontSize:14,cursor:"pointer",minHeight:44,padding:"6px 0"}}>
+                {T("cancel")}
               </button>
             </>
           )}
@@ -25137,7 +25142,7 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
     const uz = lc === "uz";
 
 
-    // 의문대명사 데이터 (놀라운 한국어 방식: 주어/부사어/간접목적어/목적어/서술어)
+    // 의문대명사 데이터 (주어/부사어/간접목적어/목적어/서술어)
     const QPRON = [
       { word:"누구", meaning:txUI("사람", lang),
         rows:[
@@ -25207,7 +25212,7 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
           </div>
 
 
-          {/* ── 의문대명사 섹션 (놀라운 한국어 방식) ── */}
+          {/* ── 의문대명사 섹션 ── */}
           <div style={{background:"white", borderRadius:14, border:"2px solid #FFE0B2", overflow:"hidden", marginBottom:14}}>
             <div style={{background:"#FFF3E0", padding:"12px 16px", borderBottom:"1px solid #FFE0B2"}}>
               <div style={{fontSize:14, fontWeight:900, color:"#E65100"}}>❓ {txUI("의문 대명사", lang)}</div>
@@ -44916,6 +44921,7 @@ export default function App() {
       {joinCode && (
         <JoinClassModal
           user={user}
+          lang={onboardingLang || "ko"}
           code={joinCode}
           onClose={(success)=>{
             setJoinCode(null);
@@ -45347,6 +45353,7 @@ export default function App() {
       {joinCode && userRole === "learner" && (
         <JoinClassModal
           user={user}
+          lang={onboardingLang || "ko"}
           code={joinCode}
           onClose={(success)=>{
             setJoinCode(null);
@@ -45765,6 +45772,7 @@ export default function App() {
         {joinCode && userRole === "learner" && (
           <JoinClassModal
             user={user}
+            lang={onboardingLang || "ko"}
             code={joinCode}
             onClose={(success)=>{
               setJoinCode(null);
@@ -46065,6 +46073,7 @@ export default function App() {
       {joinCode && userRole === "learner" && (
         <JoinClassModal
           user={user}
+          lang={onboardingLang || "ko"}
           code={joinCode}
           onClose={(success)=>{
             setJoinCode(null);
