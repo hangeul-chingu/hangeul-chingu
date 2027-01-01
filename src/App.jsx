@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "670"; // V670: 1단원 누적 테스트 4번 문항 교체
+const APP_VERSION = "671"; // V671: 과정 소개 영상 4편(학습자 「영상으로 배우기」·교수자 「오늘 현황」)
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -15461,6 +15461,66 @@ function UnitShorts({ unit, lang }) {
   );
 }
 
+// ✅ V671: 과정 소개 영상(유튜브 가로 16:9). 학습 영상(VIDEO_LESSONS)과 섞지 않는다. 누르기 전에는 유튜브를 불러오지 않고, 닫으면 보던 화면이 그대로다.
+const INTRO_VIDEOS = [
+  { id: "WdvRdqVys-U", title: "80시간 과정", time: "2분 36초", desc: "발음부터 TOPIK 2급 준비까지" },
+  { id: "n4V6lhpocCc", title: "중급 과정", time: "1분 25초", desc: "초급 다음, TOPIK Ⅱ 연습" },
+  { id: "OSbj8MfnoZg", title: "고급 과정", time: "1분 16초", desc: "사자성어·속담·논술" },
+  { id: "BPSTVHz3x6I", title: "말하기·논술", time: "2분 6초", desc: "직접 말하고 써 보는 연습" },
+];
+function IntroVideoList({ label }) {
+  const [open, setOpen] = useState(false);
+  const [playing, setPlaying] = useState(null);
+  const openerRef = useRef(null);
+  const closeRef = useRef(null);
+  const dialogRef = useRef(null);
+  const close = () => setPlaying(null);
+  useEffect(() => {
+    if (!playing) return;
+    try { closeRef.current && closeRef.current.focus({ preventScroll: true }); } catch (e) {}
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    const onFocusIn = (e) => { const d = dialogRef.current; if (d && e.target && !d.contains(e.target)) { try { closeRef.current && closeRef.current.focus(); } catch (er) {} } };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("focusin", onFocusIn);
+    return () => {
+      window.removeEventListener("keydown", onKey); document.removeEventListener("focusin", onFocusIn);
+      try { openerRef.current && openerRef.current.focus({ preventScroll: true }); } catch (e) {}
+    };
+  }, [playing]);
+  return (
+    <div style={{ marginTop: 10 }}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(x => !x)}
+        style={{ width: "100%", background: "#fff", color: "#1F4E79", border: "1px solid #2E75B6", borderRadius: 10, padding: "10px 12px", fontWeight: 800, cursor: "pointer", wordBreak: "keep-all" }}>
+        📺 {label} {INTRO_VIDEOS.length}편 {open ? "접기 ▲" : "보기 ▼"}
+      </button>
+      {open && INTRO_VIDEOS.map(v => (
+        <button key={v.id} type="button" onClick={(e) => { openerRef.current = e.currentTarget; setPlaying(v); }}
+          style={{ display: "block", width: "100%", textAlign: "left", marginTop: 8, background: "#EBF3FB", border: "1px solid #D6E4F5", borderRadius: 10, padding: "10px 12px", cursor: "pointer", wordBreak: "keep-all" }}>
+          <span style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#1F4E79" }}>▶ {v.title} <span style={{ fontSize: 11, fontWeight: 700, color: "#2E75B6" }}>{v.time}</span></span>
+          <span style={{ display: "block", fontSize: 12, color: "#666", marginTop: 3, lineHeight: 1.5 }}>{v.desc}</span>
+        </button>
+      ))}
+      {open && <div style={{ fontSize: 11, color: "#999", marginTop: 6, lineHeight: 1.6 }}>재생하면 기기가 YouTube(Google) 서버와 연결돼요.</div>}
+      {playing && (
+        <div role="dialog" aria-modal="true" aria-label={playing.title + " 소개 영상"} ref={dialogRef} onClick={(e) => { if (e.target === e.currentTarget) close(); }}
+          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.88)", zIndex: 9000, display: "flex", alignItems: "center", justifyContent: "center", padding: 12, boxSizing: "border-box" }}>
+          <div style={{ width: "100%", maxWidth: 720, maxHeight: "100%", overflowY: "auto", background: "#fff", borderRadius: 14 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", background: "linear-gradient(135deg,#2E75B6,#1A3A5C)", color: "#fff" }}>
+              <div style={{ flex: 1, fontSize: 14, fontWeight: 800, textAlign: "left", wordBreak: "keep-all" }}>📺 {playing.title}</div>
+              <button ref={closeRef} type="button" onClick={close}
+                style={{ background: "rgba(255,255,255,0.2)", border: "none", color: "#fff", borderRadius: 20, padding: "8px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>닫기</button>
+            </div>
+            <div style={{ position: "relative", width: "100%", paddingTop: "56.25%", background: "#000" }}>
+              <iframe key={playing.id} src={"https://www.youtube-nocookie.com/embed/" + playing.id + "?playsinline=1&rel=0"} title={playing.title + " 소개 영상"} allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} />
+            </div>
+            <a href={"https://youtu.be/" + playing.id} target="_blank" rel="noopener noreferrer" style={{ display: "block", fontSize: 12, color: "#666", textAlign: "center", padding: "10px 14px" }}>영상이 보이지 않으면 새 창에서 열기</a>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function VideoLearnSection({ onGoSpeak }) {
   const [expanded, setExpanded] = useState(false);
   const [level, setLevel] = useState(VIDEO_LEVELS[0].key);
@@ -15503,7 +15563,8 @@ function VideoLearnSection({ onGoSpeak }) {
     <div style={{ marginTop: 10, background: "#fff", border: "1px solid #D6E4F5", borderRadius: 14, padding: "14px 16px" }}>
       <div style={{ fontSize: 15, fontWeight: 800, color: "#1F4E79" }}>🎬 영상으로 배우기 <span style={{ fontSize: 11, fontWeight: 700, color: "#2E75B6" }}>골라서 보기</span></div>
       <div style={{ fontSize: 12, color: "#777", marginTop: 4, lineHeight: 1.6 }}>헷갈리는 표현을 짧은 영상으로 살펴봐요. 보고 싶은 것만 골라서, 몇 번이든 다시 봐도 돼요.</div>
-      <div style={{ fontSize: 11, color: "#999", marginTop: 4, lineHeight: 1.6 }}>초급 영상은 YouTube, 중급 영상은 Google Drive에서 재생돼요. 재생하는 동안 기기가 Google 서버와 직접 연결돼요.</div>{/* ✅ V609 */}
+      <div style={{ fontSize: 11, color: "#999", marginTop: 4, lineHeight: 1.6 }}>과정 소개·초급 영상은 YouTube, 중급 영상은 Google Drive에서 재생돼요. 재생하는 동안 기기가 Google 서버와 직접 연결돼요.</div>{/* ✅ V609 */}
+      <IntroVideoList label="과정 소개 영상" />{/* ✅ V671 */}
       <button type="button" aria-expanded={expanded} onClick={() => setExpanded(x => !x)}
         style={{ marginTop: 10, width: "100%", background: expanded ? "#EBF3FB" : "#2E75B6", color: expanded ? "#1F4E79" : "#fff", border: "none", borderRadius: 10, padding: "10px 12px", fontWeight: 800, cursor: "pointer" }}>
         {expanded ? "영상 목록 접기 ▲" : VIDEO_LEVELS.map(l => l.label + " " + VIDEO_LESSONS.filter(v => v.level === l.key).length + "편").join(" · ") + " 보기 ▼"}
@@ -19416,6 +19477,7 @@ function InstructorDashboard({ user, onLogout, isAdmin=false, onEnterAdmin, onVi
         )}
 
         {/* ── ✅ V564: 오늘 현황 탭 (로드맵 T2) ── */}
+        {tab === "today" && <div style={{marginBottom:14}}><IntroVideoList label="학생에게 보여 줄 과정 소개 영상" /></div>}{/* ✅ V671 */}
         {tab === "today" && (
           <TodayBoard user={user} students={students} studentsError={studentsError} studentsLoaded={studentsLoaded}
             onGoAssign={() => setTab("assign")}
