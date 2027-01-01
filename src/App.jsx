@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "673"; // V673: 클래스 참여 동의 창 15개 언어, 해제 안내·취소 버튼 수정
+const APP_VERSION = "674"; // V674: 첫 화면에 언어 선택 화면 추가(고른 언어 기억)
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -1428,8 +1428,30 @@ function FullMapScreen({ langCode, onNext, onSkip }) {
   );
 }
 
+// ✅ V674: 첫 화면 언어 선택 — 고른 언어를 이 기기에 기억하고, 휴대폰 언어를 맨 위에 추천함
+const HC_UI_LANG_KEY = "hc_ui_lang";
+const HC_PICK_LANG_T = {ko:"사용할 언어를 선택해 주세요",en:"Please choose your language",vi:"Vui lòng chọn ngôn ngữ của bạn",zh:"请选择您的语言",ja:"言語を選んでください",id:"Silakan pilih bahasa Anda",ru:"Выберите язык",th:"กรุณาเลือกภาษาของคุณ",mn:"Хэлээ сонгоно уу",uz:"Tilni tanlang",es:"Elige tu idioma",fr:"Choisissez votre langue",ne:"कृपया आफ्नो भाषा छान्नुहोस्",de:"Bitte wählen Sie Ihre Sprache",km:"សូមជ្រើសរើសភាសារបស់អ្នក"};
+function hcReadUiLang() {
+  try { const v = localStorage.getItem(HC_UI_LANG_KEY); return v && HC_PICK_LANG_T[v] ? v : null; } catch(e) { return null; }
+}
+function hcSaveUiLang(code) {
+  try { localStorage.setItem(HC_UI_LANG_KEY, code); } catch(e) {}
+}
+function hcDeviceLang() {
+  try {
+    const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (const l of list) {
+      const c = String(l || "").toLowerCase().split("-")[0];
+      if (HC_PICK_LANG_T[c]) return c;
+    }
+  } catch(e) {}
+  return "en";
+}
+
 function OnboardingScreen({ onDone, initLang, onLangChange }) {
   const [slide, setSlide] = useState(0);
+  const [needLang, setNeedLang] = useState(() => !hcReadUiLang()); // ✅ V674
+  const chooseLang = (code) => { hcSaveUiLang(code); onLangChange(code); setNeedLang(false); };
 
   // ✅ V329: LANGS → LANG_LIST와 동일하게 10개 언어로 확장 (my 제거)
 // ✅ V338: 스페인어(es) 추가 — 11번째 언어
@@ -1599,6 +1621,34 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
     ),
   ];
 
+  // ✅ V674: 저장된 언어가 없으면 언어만 고르는 화면을 먼저 보여 줌(건너뛰기 없음, 한 번 누르면 다음 화면)
+  if (needLang) {
+    const dev = hcDeviceLang();
+    const nameOf = (lg) => lg.code === "ko" ? "한국어" : lg.label;
+    const top = LANGS.find(lg => lg.code === dev);
+    return (
+      <div style={{minHeight:"100dvh",background:`linear-gradient(150deg,${C.bg},#FFF0F9 50%,#F0FFFE)`,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"24px 16px",boxSizing:"border-box",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"}}>
+        <div style={{width:"100%",maxWidth:360,textAlign:"center"}}>
+          <div aria-hidden="true" style={{fontSize:40,marginBottom:8}}>🌏</div>
+          <h1 lang={dev} style={{fontSize:20,fontWeight:900,color:"#333",margin:0,lineHeight:1.4}}>{HC_PICK_LANG_T[dev]}</h1>
+          {dev !== "en" && <div lang="en" style={{fontSize:14,color:C.muted,marginTop:4}}>{HC_PICK_LANG_T.en}</div>}
+          <button lang={top.code} onClick={()=>chooseLang(top.code)}
+            style={{width:"100%",minHeight:60,marginTop:20,background:C.pinkText,color:"white",border:"none",borderRadius:16,fontSize:22,fontWeight:900,cursor:"pointer",boxShadow:`0 4px 14px ${C.pinkText}40`}}>
+            {nameOf(top)}
+          </button>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginTop:16}}>
+            {LANGS.map(lg=>(
+              <button key={lg.code} lang={lg.code} onClick={()=>chooseLang(lg.code)}
+                style={{minHeight:46,background:"white",color:"#333",border:`1.5px solid ${lg.code===dev?C.pinkText:"#e5e5e5"}`,borderRadius:14,padding:"8px 6px",fontSize:15,fontWeight:700,cursor:"pointer",lineHeight:1.3}}>
+                {nameOf(lg)}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const isLast = slide === SLIDES.length - 1;
 
   function handleDone() {
@@ -1620,7 +1670,7 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
         {/* 언어 선택 — 플래그+이름 2줄 wrap */}
         <div style={{display:"flex",flexWrap:"wrap",gap:6,justifyContent:"center"}}>
           {LANGS.map(lg=>(
-            <button key={lg.code} onClick={()=>onLangChange(lg.code)}
+            <button key={lg.code} onClick={()=>chooseLang(lg.code)}
               aria-label={lg.label} aria-pressed={L===lg.code}
               style={{
                 display:"flex",alignItems:"center",gap:5,
@@ -1635,7 +1685,7 @@ function OnboardingScreen({ onDone, initLang, onLangChange }) {
                 flexShrink:0,
               }}>
               <span style={{fontSize:18,lineHeight:1}}>{lg.flag}</span>
-              <span style={{fontSize:12,whiteSpace:"nowrap"}}>{lg.label.split("로 시작할게요!")[0].split(" ")[0]}</span>
+              <span style={{fontSize:12,whiteSpace:"nowrap"}}>{lg.code==="ko"?"한국어":lg.label}</span>
             </button>
           ))}
         </div>
@@ -44028,7 +44078,7 @@ export default function App() {
   // ✅ V276: 비주얼 온보딩 — 매번 표시 (skip 버튼으로 개인 선택)
   const [showOnboarding, setShowOnboarding] = useState(true);
   const [showFullMap, setShowFullMap] = useState(false); // ✅ V490: 온보딩 직후~로그인 전 전체지도 화면
-  const [onboardingLang, setOnboardingLang] = useState("ko");
+  const [onboardingLang, setOnboardingLang] = useState(() => hcReadUiLang() || "ko"); // ✅ V674
   // ✅ V349: 캐시 버스팅 팝업
   const [showCacheBust, setShowCacheBust] = useState(false);
   // ✅ V336: PWA 설치 유도 팝업
