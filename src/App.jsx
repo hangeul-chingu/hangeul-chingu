@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "679"; // V679: 표현어휘 채점 상태 고정·오류 재시도, 짝 찾기 영어 뜻 보완
+const APP_VERSION = "680"; // V680: AI 비용 안내·표현어휘 학습자 직접 설명·크레딧 오류·게임 복귀
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -2770,6 +2770,15 @@ const VOCAB_VERIFY_SYSTEM = `당신은 한국어 원어민 검수자입니다. �
 // ✅ V533: 2차 검증으로 AI 호출이 늘어 분당 호출 제한(SEC.RPM)에 걸릴 수 있음 → 걸리면 5초씩 기다렸다가 다시(최대 약 1분)
 // ✅ V535: 어휘·문법 세트 전용 호출 — 실패하면 실제 이유(길이 제한·서버 오류·연결·형식)를 돌려줌(9/25 실기기: 실패 이유를 알 수 없었음)
 //   프록시가 model/max_tokens/system/messages 외 필드를 거부할 수 있어(V424) 이 네 가지만 보냄
+// ✅ V680: 크레딧 부족은 HTTP 400 본문으로도 온다 → 402와 같게 처리
+async function apiStatus(r) {
+  if (r.status === 400) {
+    const t = await r.clone().text().catch(() => "");
+    if (/credit balance is too low/i.test(t)) return 402;
+  }
+  return r.status;
+}
+
 async function vocabCallOnce(msgs, sys, maxTokens) {
   let r;
   try {
@@ -2778,7 +2787,7 @@ async function vocabCallOnce(msgs, sys, maxTokens) {
   } catch (e) {
     return { error: `연결 오류${typeof navigator !== "undefined" && navigator.onLine === false ? "(인터넷 끊김)" : ""}`, retry: true };
   }
-  if (!r.ok) return { error: r.status === 401 ? "로그인이 필요하거나 만료됨(다시 로그인)" : `서버 오류(${r.status})`, retry: r.status !== 401 && r.status !== 403 }; // ✅ V605: 로그인 문제는 재시도해도 소용없음
+  if (!r.ok) { const st = await apiStatus(r); return { error: st === 402 ? API_ERRORS[402] : st === 401 ? "로그인이 필요하거나 만료됨(다시 로그인)" : `서버 오류(${st})`, retry: st !== 401 && st !== 402 && st !== 403 }; } // ✅ V605 / V680: 로그인·크레딧 부족은 재시도하지 않음
   let d;
   try { d = await r.json(); } catch { return { error: "서버 응답을 읽지 못함", retry: true }; }
   if (d && d.error) return { error: `서버 오류(${typeof d.error === "string" ? d.error : d.error.type || d.error.message || "알 수 없음"})`, retry: true };
@@ -3038,7 +3047,12 @@ function VocabSetEditor({ form, setForm, essayExprs }) {
           for (let attempt = 0; attempt < 3 && !one; attempt++) {
             setBusy(`AI가 '${tg.expr}' ${d + 1}일째 문항을 ${attempt ? `다시 만들고 있어요 (${attempt + 1}/3)` : "만들고 있어요"}... (${i + 1}/${list.length})`);
             const res = await vocabCall([{ role: "user", content: vocabAiPrompt(tg, form.vLevel, d, others, [...items, ...cl], note) }], vocabAiSystemFor(form.vLevel), waitMsg);
-            if (!res.data) { why = res.error || "알 수 없는 오류"; if (/JSON/.test(why)) note = VOCAB_JSON_NOTE; continue; }
+            if (!res.data) {
+              why = res.error || "알 수 없는 오류";
+              if (why === API_ERRORS[402]) { setErr(why); setBusy(""); return; }
+              if (/JSON/.test(why)) note = VOCAB_JSON_NOTE;
+              continue;
+            }
             const w = {};
             one = vocabAiClean(res.data, d, d, tg.expr, w);
             if (!one) { why = `형식 검사 불합격 — ${w.r || "알 수 없음"}`; note = `직전 시도가 검사에서 거절됐습니다: ${w.r || "알 수 없음"}${w.h ? ` — ${w.h}` : ""}${w.o ? ` (문제가 된 보기: '${w.o}')` : ""}. 같은 실수를 하지 않고 처음부터 다시 만드세요.`; } // ✅ V557
@@ -3165,6 +3179,9 @@ function VocabSetEditor({ form, setForm, essayExprs }) {
                     style={{ background: "#F6F3FF", color: "#5E35B1", border: "1px solid #C9B8F0", borderRadius: 16, padding: "4px 10px", fontSize: 11, fontWeight: 800, cursor: "pointer" }}>🤖 {its.length ? "다시 만들기" : "AI로 만들기"}</button>
                   <button type="button" disabled={!!busy} onClick={() => manual(tg.expr)}
                     style={{ background: "white", color: "#2E75B6", border: "1px solid #C8DAF0", borderRadius: 16, padding: "4px 10px", fontSize: 11, fontWeight: 800, cursor: "pointer" }}>✏️ 직접 쓰기(빈 칸 채우기)</button>
+                </div>
+                <div style={{ fontSize: 11, color: "#C62828", lineHeight: 1.5, margin: "-2px 0 8px" }}>
+                  ⚠️ 비용이 드는 AI 기능이에요. 꼭 필요할 때만 눌러 주세요. 표현 1개에 AI를 여러 번 부릅니다.
                 </div>
                 {Array.from({ length: days }, (_, d) => shown.filter(x => x.it.day === d)).map((dayItems, d) => dayItems.length > 0 && (
                   <div key={d} style={{ borderTop: "1px dashed #D6E4F5", paddingTop: 6, marginTop: 6 }}>
@@ -36041,7 +36058,7 @@ function trimHistory(msgs) {
 
 const API_ERRORS = {
   401:"로그인이 필요하거나 만료됐어요. 다시 로그인한 뒤 시도해줘! 🔑",
-  402:"AI 사용 크레딧이 부족해요. 관리자에게 문의해주세요. 💳",
+  402:"지금은 AI 기능을 쓸 수 없어요. 잠시 후 다시 해 주세요.",
   404:"AI 모델 오류예요. 관리자에게 문의해주세요. 🔧",
   429:"요청이 너무 많아요. 잠시 후 다시 시도해줘! ⏳",
   500:"서버 오류가 발생했어요. 잠시 후 다시 시도해줘! 🔧",
@@ -36080,7 +36097,7 @@ async function callClaude(messages, system) {
         messages: trimHistory(messages),
       }),
     });
-    if (!r.ok) return API_ERRORS[r.status] || `오류가 발생했어요. (${r.status})`;
+    if (!r.ok) return API_ERRORS[await apiStatus(r)] || `오류가 발생했어요. (${r.status})`;
     const d = await r.json();
     if (d.error) return `오류: ${d.error.message}`;
     return d.content?.map(b => b.text || "").join("") || "응답을 받지 못했어요.";
@@ -36129,7 +36146,9 @@ async function callClaudeGrade(messages, system, maxTokens = 1000) {
     });
     if (!r.ok) {
       const bodyText = await r.text().catch(() => "");
-      throw new Error(`API 오류 (${r.status}) ${bodyText.slice(0,200)}`);
+      const err = new Error(`API 오류 (${r.status}) ${bodyText.slice(0,200)}`);
+      err.status = await apiStatus(r);
+      throw err;
     }
     const d = await r.json();
     if (d.error) throw new Error(d.error.message || "API 오류");
@@ -36148,6 +36167,7 @@ async function callClaudeGrade(messages, system, maxTokens = 1000) {
     return { error: "채점 결과를 읽는 데 실패했어요. 다시 시도해 주세요." };
   } catch (e) {
     console.error("[TOPIK2 쓰기 채점] API 호출 실패", e);
+    if (e?.status === 402) return { error: API_ERRORS[402] };
     return { error: `채점 중 오류가 발생했어요. 다시 시도해 주세요. (상세: ${e.message || e})` };
   }
 }
@@ -36167,7 +36187,8 @@ async function gradeExprVocab(word, def, userAnswer) {
    "재확인이 필요합니다"처럼 근거 없는 문구는 쓰지 마세요.
 4. 애매하다고 해서 무조건 정답으로 처리하지 마세요 — 확인 가능한 의미 차이가 있다면 명확히 지적하세요.
 5. 설명은 한국어 존댓말로, 3문장 이내로 간결하게 쓰세요.
-6. 반드시 아래 JSON 형식으로만 응답하세요.
+6. 설명은 학습자에게 직접 말하세요. "학습자의 답은..."처럼 제3자를 말하는 표현은 피하고, "잘했어요! 정확히 맞혔어요." 또는 "이 표현은 ...라는 뜻이에요."처럼 자연스럽게 알려 주세요.
+7. 반드시 아래 JSON 형식으로만 응답하세요.
 
 {"verdict":"correct|incorrect|ambiguous_correct|ambiguous_incorrect","explanation":"..."}`;
   const userMsg = `정답 단어(표현): "${word}"\n뜻풀이: "${def}"\n학습자가 입력한 답: "${userAnswer}"`;
@@ -36328,7 +36349,7 @@ async function evaluateFile(file, level, depth = "normal") {
         messages: [{ role:"user", content:userContent }],
       }),
     });
-    if (!r.ok) return API_ERRORS[r.status] || `오류 (${r.status})`;
+    if (!r.ok) return API_ERRORS[await apiStatus(r)] || `오류 (${r.status})`;
     const d = await r.json();
     return d.content?.map(b => b.text || "").join("") || "응답을 받지 못했어요.";
   } catch(e) {
@@ -41653,7 +41674,7 @@ function ExprVocabGame({level, uid, gradeRevealMode, onChangeGradeRevealMode, on
         const r = await gradeExprVocab(cur.word, cur.def, answer.trim());
         if (r?.error || !r?.data?.verdict) {
           const detail = typeof r?.error === "string" ? r.error : "채점 응답을 받지 못했어요.";
-          setResult({ error: `채점하지 못했어요. ${detail} 다시 제출해 주세요.` });
+          setResult({ error: detail === API_ERRORS[402] ? detail : `채점하지 못했어요. ${detail} 다시 제출해 주세요.` });
           return;
         }
         const verdict = r.data.verdict;
@@ -41681,7 +41702,7 @@ function ExprVocabGame({level, uid, gradeRevealMode, onChangeGradeRevealMode, on
         <div style={{fontSize:15,color:"#555",marginBottom:24}}>
           {order.length}문제 중 <span style={{color:"#00C896",fontWeight:900}}>{scoreOk}개</span> 정답
         </div>
-        <button onClick={onExit}
+        <button onClick={()=>onExit?.()}
           style={{background:"white",border:"2px solid #ddd",borderRadius:14,padding:"12px 24px",fontSize:14,color:"#888",cursor:"pointer"}}>
           게임 선택으로 돌아가기
         </button>
@@ -42640,7 +42661,7 @@ ${blanks.map((b,j)=>`${j+1}번 (idx=${b.idx}) — 참고 예시: "${b.example}" 
       {game === "flip" && <FlipGame />}
       {game === "match" && <MatchGame />}
       {game === "quiz" && <QuizGame />}
-      {game === "expr" && <ExprVocabGame onExit={()=>setGame(null)} level={level} uid={uid} gradeRevealMode={gradeRevealMode} onChangeGradeRevealMode={onChangeGradeRevealMode} />}
+      {game === "expr" && <ExprVocabGame level={level} uid={uid} gradeRevealMode={gradeRevealMode} onChangeGradeRevealMode={onChangeGradeRevealMode} onExit={()=>setGame(null)} />}
       {game === "polysemy" && <PolysemyGame />}
       {game === "drama" && <DramaGame />}
     </div>
