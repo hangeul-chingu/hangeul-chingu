@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "678"; // V678: 초급 「학교생활」 카드, 프리토킹 문화 키워드 선택 칩, 목표 「TOPIK 3급」 추가
+const APP_VERSION = "679"; // V679: 표현어휘 채점 상태 고정·오류 재시도, 짝 찾기 영어 뜻 보완
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -41632,6 +41632,129 @@ function TutorTab({level, uid}) {
   );
 }
 
+function ExprVocabGame({level, uid, gradeRevealMode, onChangeGradeRevealMode, onExit}) {
+    const pool = level === "adv" ? WORDDEF_ADV : level === "beg" ? WORDDEF_BEG : WORDDEF_MID;
+    const [order] = useState(() => [...pool].sort(() => Math.random() - 0.5));
+    const [idx, setIdx] = useState(0);
+    const [answer, setAnswer] = useState("");
+    const [grading, setGrading] = useState(false);
+    const [result, setResult] = useState(null); // {verdict, explanation}
+    const [scoreOk, setScoreOk] = useState(0);
+    // ✅ V506: gradeRevealMode==="hintFirst"일 때 "정답 보기"를 눌러야 정답 단어를 드러냄
+    const [answerRevealed, setAnswerRevealed] = useState(false);
+    const cur = order[idx];
+    const done = idx >= order.length;
+
+    async function handleSubmit() {
+      if (!answer.trim() || grading) return;
+      setGrading(true);
+      setResult(null);
+      try {
+        const r = await gradeExprVocab(cur.word, cur.def, answer.trim());
+        if (r?.error || !r?.data?.verdict) {
+          const detail = typeof r?.error === "string" ? r.error : "채점 응답을 받지 못했어요.";
+          setResult({ error: `채점하지 못했어요. ${detail} 다시 제출해 주세요.` });
+          return;
+        }
+        const verdict = r.data.verdict;
+        setResult({ verdict, explanation: r.data?.explanation || "" });
+        if (verdict === "correct" || verdict === "ambiguous_correct") setScoreOk(s => s + 1);
+        recordExprVocabResult(uid, level, verdict);
+      } catch (e) {
+        setResult({ error: "채점 중 오류가 발생했어요. 인터넷 연결을 확인하고 다시 제출해 주세요." });
+      } finally {
+        setGrading(false);
+      }
+    }
+
+    function handleNext() {
+      setIdx(i => i + 1);
+      setAnswer("");
+      setResult(null);
+      setAnswerRevealed(false);
+    }
+
+    if (done) return (
+      <div style={{textAlign:"center",padding:"30px 16px"}}>
+        <div style={{fontSize:48,marginBottom:12}}>📝</div>
+        <div style={{fontSize:20,fontWeight:900,color:"#2E75B6",marginBottom:8}}>표현어휘 훈련 완료!</div>
+        <div style={{fontSize:15,color:"#555",marginBottom:24}}>
+          {order.length}문제 중 <span style={{color:"#00C896",fontWeight:900}}>{scoreOk}개</span> 정답
+        </div>
+        <button onClick={onExit}
+          style={{background:"white",border:"2px solid #ddd",borderRadius:14,padding:"12px 24px",fontSize:14,color:"#888",cursor:"pointer"}}>
+          게임 선택으로 돌아가기
+        </button>
+      </div>
+    );
+
+    return (
+      <div style={{padding:"8px 0"}}>
+        {/* ✅ V507: 채점 결과 보기 방식 토글 — 마이페이지에만 있어 실제 훈련 화면에서
+            전혀 보이지 않던 문제(V506) 수정. 문제 화면에서 매번 바로 보이고 바꿀 수 있게
+            이 자리에도 노출. 마이페이지 설정과 동일한 gradeRevealMode를 공유. */}
+        <div style={{display:"flex",gap:6,marginBottom:10}}>
+          {[
+            {v:"full", label:"한번에 보기"},
+            {v:"hintFirst", label:"힌트 먼저"},
+          ].map(opt => (
+            <button key={opt.v} onClick={()=>onChangeGradeRevealMode?.(opt.v)}
+              style={{padding:"5px 10px",borderRadius:50,border:"none",fontSize:11,fontWeight:800,cursor:"pointer",
+                background: gradeRevealMode===opt.v ? "#2E75B6" : "#F0F4FF",
+                color: gradeRevealMode===opt.v ? "white" : "#2E75B6"}}>
+              {opt.label}
+            </button>
+          ))}
+        </div>
+        <div style={{fontSize:12,color:"#2E75B6",fontWeight:700,marginBottom:8}}>문제 {idx+1} / {order.length}</div>
+        <div style={{background:"#F0F4FF",borderRadius:16,padding:"20px",marginBottom:16,border:"2px solid #2E75B633"}}>
+          <div style={{fontSize:12,color:"#888",marginBottom:6}}>이 뜻을 가진 표현은 무엇일까요?</div>
+          <div style={{fontSize:16,fontWeight:700,color:"#333",lineHeight:1.6}}>{cur.def}</div>
+        </div>
+        {(!result || result.error) && (
+          <>
+            {result?.error && <div role="alert" style={{background:"#FFF8E1",border:"1px solid #FFB347",borderRadius:10,padding:"10px 12px",marginBottom:10,fontSize:12,color:"#8A5A00"}}>{result.error}</div>}
+            <input value={answer} onChange={e=>setAnswer(e.target.value)}
+              onKeyDown={e=>{ if (e.key === "Enter") handleSubmit(); }}
+              placeholder="답을 입력해 보세요"
+              style={{width:"100%",boxSizing:"border-box",padding:"14px",borderRadius:12,border:"2px solid #ddd",fontSize:15,marginBottom:12}}/>
+            <button onClick={handleSubmit} disabled={!answer.trim()||grading}
+              style={{width:"100%",background:"linear-gradient(90deg,#2E75B6,#4E9AE0)",color:"white",border:"none",borderRadius:12,padding:"14px",fontSize:15,fontWeight:900,cursor:answer.trim()?"pointer":"default",opacity:answer.trim()?1:0.5}}>
+              {grading ? "채점 중..." : "제출하기"}
+            </button>
+          </>
+        )}
+        {result && !result.error && (
+          <div style={{background: result.verdict==="correct" ? "#E8F8F0" : result.verdict==="incorrect" ? "#FFF0F0" : "#FFF8E1",
+              border: `2px solid ${result.verdict==="correct" ? "#00C896" : result.verdict==="incorrect" ? "#FF5C5C" : "#FFB347"}`,
+              borderRadius:14,padding:"16px",marginBottom:12}}>
+            <div style={{fontSize:14,fontWeight:900,marginBottom:6,
+                color: result.verdict==="correct" ? "#007A5E" : result.verdict==="incorrect" ? "#CC0000" : "#B8720A"}}>
+              {result.verdict==="correct" ? "✅ 정답이에요!" :
+               result.verdict==="incorrect" ? "❌ 아쉬워요" :
+               result.verdict==="ambiguous_correct" ? "🔶 비슷해요 (정답으로 인정)" : "🔶 비슷하지만 조금 달라요"}
+            </div>
+            <div style={{fontSize:13,color:"#555",lineHeight:1.6,marginBottom:4}}>{result.explanation}</div>
+            {/* ✅ V506: 힌트 먼저 보기 모드 — "정답 보기"를 눌러야 정답 단어가 드러남 */}
+            {gradeRevealMode === "hintFirst" && !answerRevealed ? (
+              <button onClick={()=>setAnswerRevealed(true)}
+                style={{marginTop:8,background:"none",border:"1.5px solid #2E75B6",color:"#2E75B6",borderRadius:10,padding:"6px 12px",fontSize:12,fontWeight:800,cursor:"pointer"}}>
+                정답 보기 👀
+              </button>
+            ) : (
+              <div style={{fontSize:12,color:"#999",marginTop:8}}>정답: <strong>{cur.word}</strong></div>
+            )}
+            <button onClick={handleNext}
+              style={{width:"100%",marginTop:12,background:"white",border:"2px solid #2E75B6",color:"#2E75B6",borderRadius:12,padding:"10px",fontSize:14,fontWeight:800,cursor:"pointer"}}>
+              {idx < order.length-1 ? "다음 문제 →" : "결과 보기 →"}
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+
 // ✅ V130: 게임 탭
 function GameTab({level, midLevel, uid, reviewModule, reviewNonce, midModulesFirestore, gradeRevealMode, onChangeGradeRevealMode}) {
   const [game, setGame] = useState(null); // null | "flip" | "match" | "quiz" | "polysemy" | "drama"
@@ -41747,22 +41870,28 @@ function GameTab({level, midLevel, uid, reviewModule, reviewNonce, midModulesFir
     const [topicIdx, setTopicIdx] = useState(0);
     const topicId = topicKeys[topicIdx];
 
-    // 뜻 매핑 (간단한 영어/한자 힌트)
+    // BEG_VOCAB 전체 낱말을 영어로 표시한다. 한 판 안에서 뜻 카드가 중복되지 않도록
+    // makeMatchCards에서 뜻이 고유한 낱말만 골라 6쌍을 만든다.
     const MEANINGS = {
-      "안녕하세요":"hello","감사합니다":"thank you","이름":"name","저":"I/me","나이":"age",
-      "직업":"job","학생":"student","선생님":"teacher","회사원":"office worker","의사":"doctor",
-      "아버지":"father","어머니":"mother","형":"older brother","언니":"older sister","동생":"younger sibling",
-      "아이":"child","남편":"husband","아내":"wife","친구":"friend","가족":"family",
-      "밥":"rice/meal","물":"water","커피":"coffee","빵":"bread","고기":"meat",
-      "채소":"vegetable","과일":"fruit","음식":"food","맵다":"spicy","달다":"sweet",
-      "학교":"school","집":"home","병원":"hospital","마트":"market","공원":"park",
-      "역":"station","길":"road","왼쪽":"left","오른쪽":"right","앞":"front",
-      "옷":"clothes","신발":"shoes","가방":"bag","얼마":"how much","할인":"discount",
-      "일하다":"to work","회의":"meeting","점심시간":"lunch break","퇴근":"leave work","월급":"salary"
+      "이름":"name","나이":"age","나라":"country","직업":"occupation","학생":"student","대학생":"university student","고등학생":"high school student","중학생":"middle school student","회사원":"office worker","선생님":"teacher","의사":"doctor","간호사":"nurse","요리사":"cook","외국인":"foreigner","외국":"foreign country","한국":"South Korea","친구":"friend","남자":"man","여자":"woman","누나":"older sister (for a male speaker)","언니":"older sister (for a female speaker)","오빠":"older brother (for a female speaker)","형":"older brother (for a male speaker)","형제":"siblings","소개하다":"to introduce","살다":"to live","일하다":"to work","공부하다":"to study","반갑다":"to be glad to meet","누구":"who","어디":"where","우리":"we / our","저":"I (humble)","나":"I (casual)","저희":"we / our (humble)",
+      "가족":"family","부모님":"parents","아버지":"father","어머니":"mother","아빠":"dad","엄마":"mom","남편":"husband","아내":"wife","아들":"son","딸":"daughter","남동생":"younger brother","여동생":"younger sister","동생":"younger sibling","아기":"baby","아이":"child","할머니":"grandmother","할아버지":"grandfather","친척":"relative","부부":"married couple","결혼":"marriage","결혼식":"wedding","손녀":"granddaughter",
+      "밥":"cooked rice / meal","국":"soup","국수":"noodles","냉면":"cold noodles","라면":"ramen","떡볶이":"spicy rice cakes","김치":"kimchi","김치찌개":"kimchi stew","된장":"soybean paste","된장찌개":"soybean paste stew","순두부찌개":"soft tofu stew","갈비":"ribs","갈비탕":"short rib soup","불고기":"marinated beef","비빔밥":"mixed rice","삼겹살":"pork belly","삼계탕":"ginseng chicken soup","칼국수":"knife-cut noodle soup","빵":"bread","과일":"fruit","고기":"meat","채소":"vegetables","간식":"snack","물":"water","주스":"juice","커피":"coffee","차":"tea","맛":"taste","맛있다":"to be delicious","맛없다":"to taste bad","맵다":"to be spicy","달다":"to be sweet","짜다":"to be salty","시다":"to be sour","싱겁다":"to be bland","먹다":"to eat","마시다":"to drink","요리하다":"to cook","끓이다":"to boil","굽다":"to grill / bake","볶다":"to stir-fry","메뉴":"menu","식당":"restaurant","음식점":"restaurant","커피숍":"coffee shop","빵집":"bakery","냉장고":"refrigerator","배고프다":"to be hungry","배부르다":"to be full","주문하다":"to order",
+      "여기":"here","거기":"there","저기":"over there","앞":"front","뒤":"back","옆":"beside","위":"above","아래":"below","오른쪽":"right side","왼쪽":"left side","이쪽":"this way","저쪽":"that way","근처":"nearby","건너편":"across from","집":"home","학교":"school","병원":"hospital","약국":"pharmacy","은행":"bank","시장":"market","마트":"grocery store","공원":"park","도서관":"library","역":"station","지하철역":"subway station","주차장":"parking lot","수영장":"swimming pool","카페":"cafe","편의점":"convenience store","화장실":"restroom","체육관":"gymnasium","입구":"entrance","출구":"exit","층":"floor / story","계단":"stairs","엘리베이터":"elevator","건물":"building","버스":"bus","지하철":"subway","택시":"taxi","가깝다":"to be near","멀다":"to be far","찾다":"to find / look for","가다":"to go","오다":"to come","있다":"to exist / have","없다":"to not exist / not have","위치":"location",
+      "가게":"shop","백화점":"department store","돈":"money","원":"won","가격":"price","얼마":"how much","싸다":"to be inexpensive","비싸다":"to be expensive","사다":"to buy","팔다":"to sell","영수증":"receipt","카드":"card","계산":"payment / calculation","할인":"discount","교환":"exchange","옷":"clothes","신발":"shoes","가방":"bag","사이즈":"size","크기":"size","크다":"to be big","작다":"to be small","색":"color","색깔":"color","빨간색":"red","파란색":"blue","노란색":"yellow","초록색":"green","흰색":"white","검은색":"black","갈색":"brown","회색":"gray","예쁘다":"to be pretty","입다":"to wear (clothes)","신다":"to wear (shoes)",
+      "회사":"company","직장":"workplace","사무실":"office","직원":"employee","사장":"company president / boss","부장":"department manager","동료":"coworker","월급":"monthly salary","출근":"going to work","퇴근":"leaving work","바쁘다":"to be busy","휴가":"vacation / leave","아르바이트":"part-time job","전화":"telephone call","전화기":"telephone","전화번호":"phone number","일주일":"one week","일요일":"Sunday","점심시간":"lunch break","출장":"business trip",
+      "교실":"classroom","시간표":"class schedule","교과서":"textbook","공책":"notebook","칠판":"blackboard","숙제":"homework","질문":"question","물어보다":"to ask","도와주다":"to help","운동장":"school playground","천천히":"slowly"
     };
 
     function makeMatchCards(pool) {
-      const pick = [...pool].sort(()=>Math.random()-0.5).slice(0,6);
+      const candidates = [...new Set(pool)].filter(w => MEANINGS[w] && MEANINGS[w].trim() && MEANINGS[w].trim() !== w);
+      const seenLabels = new Set();
+      const uniqueCandidates = candidates.filter(w => {
+        const label = MEANINGS[w].trim().toLocaleLowerCase();
+        if (seenLabels.has(label)) return false;
+        seenLabels.add(label);
+        return true;
+      });
+      const pick = uniqueCandidates.sort(()=>Math.random()-0.5).slice(0,6);
       const koCards = pick.map((w,i)=>({id:`ko-${i}`,word:w,pair:i,type:"ko"}));
       const enCards = pick.map((w,i)=>({id:`en-${i}`,word:MEANINGS[w]||w,pair:i,type:"en"}));
       return [...koCards,...enCards].sort(()=>Math.random()-0.5);
@@ -41797,7 +41926,7 @@ function GameTab({level, midLevel, uid, reviewModule, reviewNonce, midModulesFir
     }
 
     const done = matched.length === 6;
-    const topicLbls = {intro:"인사",family:"가족",food:"음식",place:"장소",shop:"쇼핑",work:"직장"};
+    const topicLbls = {intro:"인사",family:"가족",food:"음식",place:"장소",shop:"쇼핑",shopping:"쇼핑",work:"직장",school:"학교생활"};
 
     return (
       <div style={{padding:"8px 0"}}>
@@ -42438,117 +42567,6 @@ ${blanks.map((b,j)=>`${j+1}번 (idx=${b.idx}) — 참고 예시: "${b.example}" 
   // 배치처는 GameTab이 아닌 "독립 화면"으로 확정됐으나(Firestore 이력 저장 필요, 기존
   // GameTab 게임들은 이력 저장 로직이 전혀 없음), 실현가능성을 위해 GameTab과 동일한
   // 컴포넌트 트리 안에 두되 별도 game 모드("expr")로 분리해 이력만 독립적으로 기록한다.
-  function ExprVocabGame() {
-    const pool = level === "adv" ? WORDDEF_ADV : level === "beg" ? WORDDEF_BEG : WORDDEF_MID;
-    const [order] = useState(() => [...pool].sort(() => Math.random() - 0.5));
-    const [idx, setIdx] = useState(0);
-    const [answer, setAnswer] = useState("");
-    const [grading, setGrading] = useState(false);
-    const [result, setResult] = useState(null); // {verdict, explanation}
-    const [scoreOk, setScoreOk] = useState(0);
-    // ✅ V506: gradeRevealMode==="hintFirst"일 때 "정답 보기"를 눌러야 정답 단어를 드러냄
-    const [answerRevealed, setAnswerRevealed] = useState(false);
-    const cur = order[idx];
-    const done = idx >= order.length;
-
-    async function handleSubmit() {
-      if (!answer.trim() || grading) return;
-      setGrading(true);
-      const r = await gradeExprVocab(cur.word, cur.def, answer.trim());
-      setGrading(false);
-      if (r.error) { setResult({ verdict: "incorrect", explanation: "채점 중 오류가 발생했어요. 다시 시도해 주세요." }); return; }
-      const verdict = r.data?.verdict || "incorrect";
-      setResult({ verdict, explanation: r.data?.explanation || "" });
-      if (verdict === "correct" || verdict === "ambiguous_correct") setScoreOk(s => s + 1);
-      recordExprVocabResult(uid, level, verdict);
-    }
-
-    function handleNext() {
-      setIdx(i => i + 1);
-      setAnswer("");
-      setResult(null);
-      setAnswerRevealed(false);
-    }
-
-    if (done) return (
-      <div style={{textAlign:"center",padding:"30px 16px"}}>
-        <div style={{fontSize:48,marginBottom:12}}>📝</div>
-        <div style={{fontSize:20,fontWeight:900,color:"#2E75B6",marginBottom:8}}>표현어휘 훈련 완료!</div>
-        <div style={{fontSize:15,color:"#555",marginBottom:24}}>
-          {order.length}문제 중 <span style={{color:"#00C896",fontWeight:900}}>{scoreOk}개</span> 정답
-        </div>
-        <button onClick={()=>setGame(null)}
-          style={{background:"white",border:"2px solid #ddd",borderRadius:14,padding:"12px 24px",fontSize:14,color:"#888",cursor:"pointer"}}>
-          게임 선택으로 돌아가기
-        </button>
-      </div>
-    );
-
-    return (
-      <div style={{padding:"8px 0"}}>
-        {/* ✅ V507: 채점 결과 보기 방식 토글 — 마이페이지에만 있어 실제 훈련 화면에서
-            전혀 보이지 않던 문제(V506) 수정. 문제 화면에서 매번 바로 보이고 바꿀 수 있게
-            이 자리에도 노출. 마이페이지 설정과 동일한 gradeRevealMode를 공유. */}
-        <div style={{display:"flex",gap:6,marginBottom:10}}>
-          {[
-            {v:"full", label:"한번에 보기"},
-            {v:"hintFirst", label:"힌트 먼저"},
-          ].map(opt => (
-            <button key={opt.v} onClick={()=>onChangeGradeRevealMode?.(opt.v)}
-              style={{padding:"5px 10px",borderRadius:50,border:"none",fontSize:11,fontWeight:800,cursor:"pointer",
-                background: gradeRevealMode===opt.v ? "#2E75B6" : "#F0F4FF",
-                color: gradeRevealMode===opt.v ? "white" : "#2E75B6"}}>
-              {opt.label}
-            </button>
-          ))}
-        </div>
-        <div style={{fontSize:12,color:"#2E75B6",fontWeight:700,marginBottom:8}}>문제 {idx+1} / {order.length}</div>
-        <div style={{background:"#F0F4FF",borderRadius:16,padding:"20px",marginBottom:16,border:"2px solid #2E75B633"}}>
-          <div style={{fontSize:12,color:"#888",marginBottom:6}}>이 뜻을 가진 표현은 무엇일까요?</div>
-          <div style={{fontSize:16,fontWeight:700,color:"#333",lineHeight:1.6}}>{cur.def}</div>
-        </div>
-        {!result && (
-          <>
-            <input value={answer} onChange={e=>setAnswer(e.target.value)}
-              onKeyDown={e=>{ if (e.key === "Enter") handleSubmit(); }}
-              placeholder="답을 입력해 보세요"
-              style={{width:"100%",boxSizing:"border-box",padding:"14px",borderRadius:12,border:"2px solid #ddd",fontSize:15,marginBottom:12}}/>
-            <button onClick={handleSubmit} disabled={!answer.trim()||grading}
-              style={{width:"100%",background:"linear-gradient(90deg,#2E75B6,#4E9AE0)",color:"white",border:"none",borderRadius:12,padding:"14px",fontSize:15,fontWeight:900,cursor:answer.trim()?"pointer":"default",opacity:answer.trim()?1:0.5}}>
-              {grading ? "채점 중..." : "제출하기"}
-            </button>
-          </>
-        )}
-        {result && (
-          <div style={{background: result.verdict==="correct" ? "#E8F8F0" : result.verdict==="incorrect" ? "#FFF0F0" : "#FFF8E1",
-              border: `2px solid ${result.verdict==="correct" ? "#00C896" : result.verdict==="incorrect" ? "#FF5C5C" : "#FFB347"}`,
-              borderRadius:14,padding:"16px",marginBottom:12}}>
-            <div style={{fontSize:14,fontWeight:900,marginBottom:6,
-                color: result.verdict==="correct" ? "#007A5E" : result.verdict==="incorrect" ? "#CC0000" : "#B8720A"}}>
-              {result.verdict==="correct" ? "✅ 정답이에요!" :
-               result.verdict==="incorrect" ? "❌ 아쉬워요" :
-               result.verdict==="ambiguous_correct" ? "🔶 비슷해요 (정답으로 인정)" : "🔶 비슷하지만 조금 달라요"}
-            </div>
-            <div style={{fontSize:13,color:"#555",lineHeight:1.6,marginBottom:4}}>{result.explanation}</div>
-            {/* ✅ V506: 힌트 먼저 보기 모드 — "정답 보기"를 눌러야 정답 단어가 드러남 */}
-            {gradeRevealMode === "hintFirst" && !answerRevealed ? (
-              <button onClick={()=>setAnswerRevealed(true)}
-                style={{marginTop:8,background:"none",border:"1.5px solid #2E75B6",color:"#2E75B6",borderRadius:10,padding:"6px 12px",fontSize:12,fontWeight:800,cursor:"pointer"}}>
-                정답 보기 👀
-              </button>
-            ) : (
-              <div style={{fontSize:12,color:"#999",marginTop:8}}>정답: <strong>{cur.word}</strong></div>
-            )}
-            <button onClick={handleNext}
-              style={{width:"100%",marginTop:12,background:"white",border:"2px solid #2E75B6",color:"#2E75B6",borderRadius:12,padding:"10px",fontSize:14,fontWeight:800,cursor:"pointer"}}>
-              {idx < order.length-1 ? "다음 문제 →" : "결과 보기 →"}
-            </button>
-          </div>
-        )}
-      </div>
-    );
-  }
-
   // ── 게임 선택 화면 ──
   if (!game) return (
     <div style={{padding:"16px 0"}}>
@@ -42622,7 +42640,7 @@ ${blanks.map((b,j)=>`${j+1}번 (idx=${b.idx}) — 참고 예시: "${b.example}" 
       {game === "flip" && <FlipGame />}
       {game === "match" && <MatchGame />}
       {game === "quiz" && <QuizGame />}
-      {game === "expr" && <ExprVocabGame />}
+      {game === "expr" && <ExprVocabGame onExit={()=>setGame(null)} level={level} uid={uid} gradeRevealMode={gradeRevealMode} onChangeGradeRevealMode={onChangeGradeRevealMode} />}
       {game === "polysemy" && <PolysemyGame />}
       {game === "drama" && <DramaGame />}
     </div>
