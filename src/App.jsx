@@ -227,7 +227,7 @@ const DEV_EMAIL = "csyager@hanmail.net";
 //          매 버전(Vxxx) 작업 끝낼 때마다 이 숫자를 반드시 그 버전 번호로 갱신할 것!
 //          (V381에서 누락 → V382에서 1차 수정 + 경고주석 추가했으나, V385~386에서 또 누락됨.
 //           "384"로 2버전 연속 배포되어 사용자가 업데이트 알림을 못 받는 문제 발생했음 — 반드시 확인!)
-const APP_VERSION = "677"; // V677: 교수자 사용 안내 영상 연결
+const APP_VERSION = "678"; // V678: 초급 「학교생활」 카드, 프리토킹 문화 키워드 선택 칩, 목표 「TOPIK 3급」 추가
 
 // ✅ V627: 문의·의견은 구글 폼으로 받음 — 화면과 메일 작성창에 운영자 개인 이메일이 드러나지 않게 함.
 //   폼 A(교수자·기관 문의)는 「문의 종류」 칸을 미리 채워 열고, 폼 B(개선 의견·오류 알림)는 푸터에서 연다.
@@ -952,6 +952,7 @@ const UI_TRANSLATIONS = {
   "한글 친구와 함께 목표일을 정해요!":{ko:"한글 친구와 함께 목표일을 정해요!",vi:"Cùng Hangeul Chingu đặt ngày mục tiêu nhé!",en:"Let's set your goal date with Hangeul Chingu!",zh:"和韩文朋友一起定下目标日期吧!",ja:"한글친구と一緒に目標日を決めましょう!",id:"Ayo tentukan tanggal target bersama Hangeul Chingu!",ru:"Давай установим дату цели вместе с Hangeul Chingu!",th:"ให้ฮันกึลชิงงูช่วยกำหนดวันเป้าหมายกันเถอะ!",mn:"Hangeul Chingu-той хамт зорилтот огноогоо тогтооцгооё!",uz:"Hangeul Chingu bilan birga maqsad sanasini belgilaylik!",es:"¡Definamos juntos tu fecha objetivo con Hangeul Chingu!",fr:"Fixons votre date d'objectif avec Hangeul Chingu !",ne:"ह्यांगुल छिङ्गुसँगै आफ्नो लक्ष्य मिति तय गरौं!",de:"Legen wir gemeinsam mit Hangeul Chingu Ihr Zieldatum fest!",km:"ចូរកំណត់ថ្ងៃគោលដៅជាមួយ Hangeul Chingu!"},
   "나의 목표를 선택해요!":{ko:"나의 목표를 선택해요!",vi:"Chọn mục tiêu của bạn!",en:"Choose your goal!",zh:"选择我的目标!",ja:"私の目標を選びましょう!",id:"Pilih tujuanmu!",ru:"Выбери свою цель!",th:"เลือกเป้าหมายของฉัน!",mn:"Зорилгоо сонгоё!",uz:"Maqsadingizni tanlang!",es:"¡Elige tu objetivo!",fr:"Choisissez votre objectif !",ne:"आफ्नो लक्ष्य छान्नुहोस्!",de:"Wählen Sie Ihr Ziel!",km:"ជ្រើសរើសគោលដៅរបស់ខ្ញុំ!"},
   "TOPIK 2급 달성하기":{ko:"TOPIK 2급 달성하기",vi:"Đạt TOPIK cấp 2",en:"Achieve TOPIK Level 2",zh:"达成TOPIK 2级",ja:"TOPIK 2級を達成する",id:"Mencapai TOPIK level 2",ru:"Достичь TOPIK 2 уровня",th:"บรรลุ TOPIK ระดับ 2",mn:"TOPIK 2-р түвшинд хүрэх",uz:"TOPIK 2-darajaga erishish",es:"Lograr el nivel 2 de TOPIK",fr:"Atteindre le TOPIK niveau 2",ne:"TOPIK तह 2 हासिल गर्ने",de:"TOPIK Stufe 2 erreichen",km:"សម្រេចបាន TOPIK កម្រិត ២"},
+  "TOPIK 3급 달성하기":{ko:"TOPIK 3급 달성하기",vi:"Đạt TOPIK cấp 3",en:"Achieve TOPIK Level 3",zh:"达成TOPIK 3级",ja:"TOPIK 3級を達成する",id:"Mencapai TOPIK level 3",ru:"Достичь TOPIK 3 уровня",th:"บรรลุ TOPIK ระดับ 3",mn:"TOPIK 3-р түвшинд хүрэх",uz:"TOPIK 3-darajaga erishish",es:"Lograr el nivel 3 de TOPIK",fr:"Atteindre le TOPIK niveau 3",ne:"TOPIK तह 3 हासिल गर्ने",de:"TOPIK Stufe 3 erreichen",km:"សម្រេចបាន TOPIK កម្រិត ៣"}, // ✅ V678 초안(원어민 검수 전)
   "TOPIK 4급 달성하기":{ko:"TOPIK 4급 달성하기",vi:"Đạt TOPIK cấp 4",en:"Achieve TOPIK Level 4",zh:"达成TOPIK 4级",ja:"TOPIK 4級を達成する",id:"Mencapai TOPIK level 4",ru:"Достичь TOPIK 4 уровня",th:"บรรลุ TOPIK ระดับ 4",mn:"TOPIK 4-р түвшинд хүрэх",uz:"TOPIK 4-darajaga erishish",es:"Lograr el nivel 4 de TOPIK",fr:"Atteindre le TOPIK niveau 4",ne:"TOPIK तह 4 हासिल गर्ने",de:"TOPIK Stufe 4 erreichen",km:"សម្រេចបាន TOPIK កម្រិត ៤"},
   "일상 한국어 자유롭게 말하기":{ko:"일상 한국어 자유롭게 말하기",vi:"Nói tiếng Hàn hàng ngày tự do",en:"Speak everyday Korean freely",zh:"自由地说日常韩语",ja:"日常韓国語を自由に話す",id:"Berbicara bahasa Korea sehari-hari dengan bebas",ru:"Свободно говорить на бытовом корейском",th:"พูดภาษาเกาหลีในชีวิตประจำวันได้อย่างเป็นธรรมชาติ",mn:"Өдөр тутмын солонгос хэлээр чөлөөтэй ярих",uz:"Kundalik koreys tilida erkin gaplashish",es:"Hablar coreano cotidiano con libertad",fr:"Parler couramment le coréen au quotidien",ne:"दैनिक कोरियाली स्वतन्त्र रूपमा बोल्ने",de:"Alltagskoreanisch frei sprechen",km:"និយាយភាសាកូរ៉េប្រចាំថ្ងៃដោយសេរី"},
   "직장·현장 한국어 익히기":{ko:"직장·현장 한국어 익히기",vi:"Học tiếng Hàn nơi làm việc",en:"Learn workplace Korean",zh:"学习职场·现场韩语",ja:"職場·現場の韓国語を学ぶ",id:"Belajar bahasa Korea tempat kerja",ru:"Изучить корейский для работы",th:"เรียนภาษาเกาหลีสำหรับที่ทำงาน",mn:"Ажлын байрны солонгос хэл сурах",uz:"Ish joyidagi koreys tilini o'rganish",es:"Aprender coreano para el trabajo",fr:"Apprendre le coréen professionnel",ne:"कार्यस्थल कोरियाली सिक्ने",de:"Berufskoreanisch lernen",km:"រៀនភាសាកូរ៉េនៅកន្លែងធ្វើការ"},
@@ -1227,6 +1228,7 @@ function FullMapScreen({ langCode, onNext, onSkip }) {
   });
   const needsGoals = [
     {id:"topik2", emoji:"🏆", label:txUI("TOPIK 2급 달성하기", lang)},
+    {id:"topik3", emoji:"🏆", label:txUI("TOPIK 3급 달성하기", lang)}, // ✅ V678
     {id:"kiip",   emoji:"🏛️", label:txUI("KIIP(사회통합프로그램) 준비하기", lang)},
     {id:"topik4", emoji:"🏆", label:txUI("TOPIK 4급 달성하기", lang)},
     {id:"daily",  emoji:"💬", label:txUI("일상 한국어 자유롭게 말하기", lang)},
@@ -1238,7 +1240,7 @@ function FullMapScreen({ langCode, onNext, onSkip }) {
     setNeedsGoal(id);
     try { sessionStorage.setItem("hc_needs_diag_goal", id); } catch(e) {}
   };
-  const highlightIntermediate = !!needsGoal && ["topik2","kiip","topik4","work"].includes(needsGoal);
+  const highlightIntermediate = !!needsGoal && ["topik2","topik3","kiip","topik4","work"].includes(needsGoal);
   const highlightKiip = needsGoal === "kiip";
   const withEmphasis = (baseStyle, active, theme) => {
     if (!needsGoal) return baseStyle;
@@ -15506,11 +15508,7 @@ const INTRO_VIDEOS = [
   { id: "OSbj8MfnoZg", title: "고급 과정", time: "1분 16초", desc: "사자성어·속담·논술" },
   { id: "BPSTVHz3x6I", title: "말하기·논술", time: "2분 6초", desc: "직접 말하고 써 보는 연습" },
 ];
-const TEACHER_GUIDE_VIDEOS = [
-  { id: "vRi_2srYa_M", title: "첫 수업 준비" },
-  { id: "HpWAon9Imb8", title: "과제 내고 확인하기" },
-];
-function IntroVideoBox({ title = "과정 소개 영상", description = "한글 친구에서 무엇을 배우는지 먼저 살펴봐요.", videos = INTRO_VIDEOS }) {
+function IntroVideoBox() {
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(null);
   const openerRef = useRef(null);
@@ -15531,17 +15529,17 @@ function IntroVideoBox({ title = "과정 소개 영상", description = "한글 �
   }, [playing]);
   return (
     <div style={{ width: "100%", maxWidth: 600, marginBottom: 12, background: "#fff", border: "1px solid #D6E4F5", borderRadius: 14, padding: "14px 16px", boxSizing: "border-box", textAlign: "left" }}>
-      <div style={{ fontSize: 15, fontWeight: 800, color: "#1F4E79" }}>📺 {title}</div>
-      <div style={{ fontSize: 12, color: "#777", marginTop: 4, marginBottom: 10, lineHeight: 1.6 }}>{description}</div>
+      <div style={{ fontSize: 15, fontWeight: 800, color: "#1F4E79" }}>📺 과정 소개 영상</div>
+      <div style={{ fontSize: 12, color: "#777", marginTop: 4, marginBottom: 10, lineHeight: 1.6 }}>한글 친구에서 무엇을 배우는지 먼저 살펴봐요.</div>
       <button type="button" aria-expanded={open} onClick={() => setOpen(x => !x)}
         style={{ width: "100%", background: "#fff", color: "#1F4E79", border: "1px solid #2E75B6", borderRadius: 10, padding: "10px 12px", fontWeight: 800, cursor: "pointer", wordBreak: "keep-all" }}>
         {open ? "영상 목록 접기 ▲" : "소개 영상 보기 ▼"}
       </button>
-      {open && videos.map(v => (
+      {open && INTRO_VIDEOS.map(v => (
         <button key={v.id} type="button" onClick={(e) => { openerRef.current = e.currentTarget; setPlaying(v); }}
           style={{ display: "block", width: "100%", textAlign: "left", marginTop: 8, background: "#EBF3FB", border: "1px solid #D6E4F5", borderRadius: 10, padding: "10px 12px", cursor: "pointer", wordBreak: "keep-all" }}>
-          <span style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#1F4E79" }}>▶ {v.title}{v.time && <span style={{ fontSize: 11, fontWeight: 700, color: "#2E75B6" }}> {v.time}</span>}</span>
-          {v.desc && <span style={{ display: "block", fontSize: 12, color: "#666", marginTop: 3, lineHeight: 1.5 }}>{v.desc}</span>}
+          <span style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#1F4E79" }}>▶ {v.title} <span style={{ fontSize: 11, fontWeight: 700, color: "#2E75B6" }}>{v.time}</span></span>
+          <span style={{ display: "block", fontSize: 12, color: "#666", marginTop: 3, lineHeight: 1.5 }}>{v.desc}</span>
         </button>
       ))}
       {open && <div style={{ fontSize: 11, color: "#999", marginTop: 6, lineHeight: 1.6 }}>재생하면 기기가 YouTube(Google) 서버와 연결돼요.</div>}
@@ -15556,6 +15554,66 @@ function IntroVideoBox({ title = "과정 소개 영상", description = "한글 �
             </div>
             <div style={{ position: "relative", width: "100%", paddingTop: "56.25%", background: "#000" }}>
               <iframe key={playing.id} src={"https://www.youtube-nocookie.com/embed/" + playing.id + "?playsinline=1&rel=0"} title={playing.title + " 소개 영상"} allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} />
+            </div>
+            <a href={"https://youtu.be/" + playing.id} target="_blank" rel="noopener noreferrer" style={{ display: "block", fontSize: 12, color: "#666", textAlign: "center", padding: "10px 14px" }}>영상이 보이지 않으면 새 창에서 열기</a>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ✅ V677: 교수자 화면 전용 「선생님 사용 안내」 영상 2편(유튜브 가로 16:9). 학습자 화면에는 넣지 않는다.
+const TEACHER_GUIDE_VIDEOS = [
+  { id: "vRi_2srYa_M", title: "첫 수업 준비", desc: "클래스 만들기와 학생 초대 안내" },
+  { id: "HpWAon9Imb8", title: "과제 내고 확인하기", desc: "과제 내기와 완료 현황 확인 안내" },
+];
+function TeacherGuideVideoBox() {
+  const [open, setOpen] = useState(false);
+  const [playing, setPlaying] = useState(null);
+  const openerRef = useRef(null);
+  const closeRef = useRef(null);
+  const dialogRef = useRef(null);
+  const close = () => setPlaying(null);
+  useEffect(() => {
+    if (!playing) return;
+    try { closeRef.current && closeRef.current.focus({ preventScroll: true }); } catch (e) {}
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    const onFocusIn = (e) => { const d = dialogRef.current; if (d && e.target && !d.contains(e.target)) { try { closeRef.current && closeRef.current.focus(); } catch (er) {} } };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("focusin", onFocusIn);
+    return () => {
+      window.removeEventListener("keydown", onKey); document.removeEventListener("focusin", onFocusIn);
+      try { openerRef.current && openerRef.current.focus({ preventScroll: true }); } catch (e) {}
+    };
+  }, [playing]);
+  return (
+    <div style={{ width: "100%", maxWidth: 600, marginBottom: 12, background: "#fff", border: "1px solid #D6E4F5", borderRadius: 14, padding: "14px 16px", boxSizing: "border-box", textAlign: "left" }}>
+      <div style={{ fontSize: 15, fontWeight: 800, color: "#1F4E79" }}>👩‍🏫 선생님 사용 안내</div>
+      <div style={{ fontSize: 12, color: "#777", marginTop: 4, marginBottom: 10, lineHeight: 1.6 }}>클래스 준비와 과제 확인 방법을 짧은 영상으로 살펴보세요.</div>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(x => !x)}
+        style={{ width: "100%", background: "#fff", color: "#1F4E79", border: "1px solid #2E75B6", borderRadius: 10, padding: "10px 12px", fontWeight: 800, cursor: "pointer", wordBreak: "keep-all" }}>
+        {open ? "영상 목록 접기 ▲" : "안내 영상 보기 ▼"}
+      </button>
+      {open && TEACHER_GUIDE_VIDEOS.map(v => (
+        <button key={v.id} type="button" onClick={(e) => { openerRef.current = e.currentTarget; setPlaying(v); }}
+          style={{ display: "block", width: "100%", textAlign: "left", marginTop: 8, background: "#EBF3FB", border: "1px solid #D6E4F5", borderRadius: 10, padding: "10px 12px", cursor: "pointer", wordBreak: "keep-all" }}>
+          <span style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#1F4E79" }}>▶ {v.title}</span>
+          <span style={{ display: "block", fontSize: 12, color: "#666", marginTop: 3, lineHeight: 1.5 }}>{v.desc}</span>
+        </button>
+      ))}
+      {open && <div style={{ fontSize: 11, color: "#999", marginTop: 6, lineHeight: 1.6 }}>재생하면 기기가 YouTube(Google) 서버와 연결돼요.</div>}
+      {playing && (
+        <div role="dialog" aria-modal="true" aria-label={playing.title + " 안내 영상"} ref={dialogRef} onClick={(e) => { if (e.target === e.currentTarget) close(); }}
+          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.88)", zIndex: 9000, display: "flex", alignItems: "center", justifyContent: "center", padding: 12, boxSizing: "border-box" }}>
+          <div style={{ width: "100%", maxWidth: 720, maxHeight: "100%", overflowY: "auto", background: "#fff", borderRadius: 14 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", background: "linear-gradient(135deg,#2E75B6,#1A3A5C)", color: "#fff" }}>
+              <div style={{ flex: 1, fontSize: 14, fontWeight: 800, textAlign: "left", wordBreak: "keep-all" }}>👩‍🏫 {playing.title}</div>
+              <button ref={closeRef} type="button" onClick={close}
+                style={{ background: "rgba(255,255,255,0.2)", border: "none", color: "#fff", borderRadius: 20, padding: "8px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>닫기</button>
+            </div>
+            <div style={{ position: "relative", width: "100%", paddingTop: "56.25%", background: "#000" }}>
+              <iframe key={playing.id} src={"https://www.youtube-nocookie.com/embed/" + playing.id + "?playsinline=1&rel=0"} title={playing.title + " 안내 영상"} allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} />
             </div>
             <a href={"https://youtu.be/" + playing.id} target="_blank" rel="noopener noreferrer" style={{ display: "block", fontSize: 12, color: "#666", textAlign: "center", padding: "10px 14px" }}>영상이 보이지 않으면 새 창에서 열기</a>
           </div>
@@ -19521,7 +19579,7 @@ function InstructorDashboard({ user, onLogout, isAdmin=false, onEnterAdmin, onVi
 
         {/* ── ✅ V564: 오늘 현황 탭 (로드맵 T2) ── */}
         {tab === "today" && <IntroVideoBox />}{/* ✅ V672 */}
-        {tab === "today" && <IntroVideoBox title="선생님 사용 안내" description="" videos={TEACHER_GUIDE_VIDEOS} />}
+        {tab === "today" && <TeacherGuideVideoBox />}{/* ✅ V677 */}
         {tab === "today" && (
           <TodayBoard user={user} students={students} studentsError={studentsError} studentsLoaded={studentsLoaded}
             onGoAssign={() => setTab("assign")}
@@ -21114,6 +21172,7 @@ function InquiryLinks({ lang }) {
 // ✅ V641: 학습 목표 저장·시작 카드·도움 창 (번역은 초안 — 원어민 검수 전)
 const HC_GOALS = [
   {id:"topik2", emoji:"🏆", ko:"TOPIK 2급 달성하기"},
+  {id:"topik3", emoji:"🏆", ko:"TOPIK 3급 달성하기"}, // ✅ V678
   {id:"kiip",   emoji:"🏛️", ko:"KIIP(사회통합프로그램) 준비하기"},
   {id:"topik4", emoji:"🏆", ko:"TOPIK 4급 달성하기"},
   {id:"daily",  emoji:"💬", ko:"일상 한국어 자유롭게 말하기"},
@@ -21152,7 +21211,7 @@ const HC_GT = (() => {
 function hcGT(k, lc) { const o = HC_GT[k] || {}; return o[lc] ?? o.en ?? o.ko ?? ""; }
 const HC_FOCUS_CSS = ".hc-goal-btn:focus-visible{outline:3px solid #7C3AED;outline-offset:2px}";
 // 목표 시작 버튼 문구 키 (기존 입구만 사용)
-function hcGoalStartKey(id) { return id === "topik2" ? "go_beg" : id === "topik4" ? "go_mid" : id === "kiip" ? "go_kiip" : "go_speak"; }
+function hcGoalStartKey(id) { return id === "topik2" ? "go_beg" : (id === "topik3" || id === "topik4") ? "go_mid" : id === "kiip" ? "go_kiip" : "go_speak"; }
 
 function HcGoalList({ lc, selId, onPick }) {
   return (
@@ -21685,7 +21744,7 @@ function HcScenarioTaste({ lc, goal }) {
 function HcPreSignupTaste({ langCode, goal, onDone }) {
   const lc = langCode || "ko";
   const T = k => hcTS(k, lc);
-  const track = { topik2: "topik1", topik4: "topik2", kiip: "kiip" }[goal];
+  const track = { topik2: "topik1", topik3: "topik2", topik4: "topik2", kiip: "kiip" }[goal];
   const g = HC_GOALS.find(x => x.id === goal);
   return (
     <div style={{ minHeight: "100dvh", background: "linear-gradient(150deg,#FAF5FF,#F3EEFF)", display: "flex", flexDirection: "column", alignItems: "center", padding: "20px 20px 40px", boxSizing: "border-box" }}>
@@ -21990,6 +22049,7 @@ const BEG_TOPICS = [
   {id:"place",    emoji:"🏪", ko:"장소·위치",      en:"Places & directions",    vi:"Địa điểm & hướng đi",  hint:"어디예요? 여기, 저기"},
   {id:"shopping", emoji:"🛍️", ko:"쇼핑·가격",      en:"Shopping & prices",      vi:"Mua sắm & giá cả",     hint:"얼마예요? 주세요"},
   {id:"work",     emoji:"💼", ko:"직장·일상",      en:"Work & daily life",      vi:"Công việc & cuộc sống", hint:"회사, 일해요, 바빠요"},
+  {id:"school",   emoji:"🏫", ko:"학교생활",      en:"School life",            vi:"Đời sống học đường",    hint:"교실, 시간표, 질문, 숙제"}, // ✅ V678
 ];
 
 async function callClaudeSimple(prompt, sys) {
@@ -22055,8 +22115,30 @@ const BEG_VOCAB = {
       "전화", "전화기", "전화번호",
       "일하다", "일주일", "일요일", "점심시간", "출장",
       "회사원", "직업"
+    ],
+    // ✅ V678: 초급 「학교생활」 인증 어휘 15개 (261231_초급어휘_1-2급.csv 대조 확인)
+    "school": [
+      "학교", "교실", "선생님", "학생", "시간표",
+      "교과서", "공책", "칠판", "숙제", "질문",
+      "물어보다", "도와주다", "화장실", "운동장", "천천히"
     ]
 };
+
+// ✅ V678: 초급 「학교생활」 카드에서 바로 보는 1~2급 표현 12개 (새 AI 호출·저장 없음)
+const BEG_SCHOOL_EXPRS = [
+  "안녕하세요, 선생님.",
+  "교실이 어디예요?",
+  "화장실 어디예요?",
+  "시간표를 보여 주세요.",
+  "교과서 몇 쪽을 봐요?",
+  "공책에 쓰면 돼요?",
+  "칠판이 안 보여요.",
+  "질문이 있어요.",
+  "천천히 말해 주세요.",
+  "다시 물어봐도 돼요?",
+  "도와주실 수 있어요?",
+  "숙제가 뭐예요?",
+];
 
 
 // ✅ V313: 복수 정답 헬퍼 — card.full 외에 card.alts 배열도 정답으로 허용
@@ -22698,6 +22780,7 @@ function BegScreen({ user, onBack, begSpeak=false, onReady, onBrowse, onMidLevel
   // ⚠️ V142: 근거 탐색 중 — 추후 수정 가능
   const GOAL_HOURS = {
     topik2: 80,   // 초급 완성 (저자 80시간 기준)
+    topik3: 120,  // ✅ V678: 중급 입문·전반 (근거 탐색 중)
     kiip:   160,  // ✅ V487: KIIP 5단계 자격은 TOPIK4~5급 수준 필요 — topik4와 동일 가중치(근거 탐색 중)
     topik4: 160,  // 중급 완성 (근거 탐색 중)
     daily:  80,   // 일상 한국어 (초급 완성으로 충분)
@@ -22726,7 +22809,7 @@ function BegScreen({ user, onBack, begSpeak=false, onReady, onBrowse, onMidLevel
     setGoalDate(calcGoalDate(daysPerWeek, minPerDay, studyGoal));
     // ✅ V641: 목표 확정 시 계정에 저장(실패해도 화면은 그대로)
     try { if (user?.uid && HC_GOAL_IDS.includes(studyGoal)) setDoc(doc(db, "users", user.uid), { learningGoal: studyGoal }, { merge: true }).catch(() => {}); } catch (e) {}
-    const groupA = ["topik2", "life", "family", "topik4", "work", "kiip"]; // ✅ V487: topik4·work·kiip 편입 — 라벨 정직성 원칙(선택한 목표 라벨을 그대로 유지한 채 구조화 트랙으로 연결)
+    const groupA = ["topik2", "topik3", "life", "family", "topik4", "work", "kiip"]; // ✅ V487: topik4·work·kiip 편입 — 라벨 정직성 원칙(선택한 목표 라벨을 그대로 유지한 채 구조화 트랙으로 연결) / ✅ V678: topik3 추가
     if (groupA.includes(studyGoal) || (studyGoal==="daily" && dailyOptedStructured)) {
       setStep("pronContents"); // ✅ V268: 발음 목차 화면 먼저
     } else {
@@ -23332,6 +23415,7 @@ ${vocabList}
               const familyItem = {id:"family", emoji:"👨‍👩‍👧", label:txUI("가족과 소통하기", lang), badge:"80h", heritage: true};
               const baseGoals = [
                 {id:"topik2", emoji:"🏆", label:txUI("TOPIK 2급 달성하기", lang),  badge:"80h"},
+                {id:"topik3", emoji:"🏆", label:txUI("TOPIK 3급 달성하기", lang),  badge:"~120h"}, // ✅ V678 (임시 추정치)
                 {id:"kiip",   emoji:"🏛️", label:txUI("KIIP(사회통합프로그램) 준비하기", lang), badge:"160h"}, // ✅ V487: 신규 — 2번째 자리(상단) 배치, groupA 편입으로 80h→TOPIK Ⅱ 경로 재사용. badge는 GOAL_HOURS.kiip(160h)와 일치
                 {id:"topik4", emoji:"🏆", label:txUI("TOPIK 4급 달성하기", lang),  badge:"160h"}, // ✅ V487: disabled 해제 — groupA 편입으로 활성화. badge를 GOAL_HOURS.topik4(160h)와 일치시킴(기존 80h는 불일치 버그였음)
                 {id:"daily", emoji:"💬", label:txUI("일상 한국어 자유롭게 말하기", lang), warn:true},
@@ -23490,7 +23574,7 @@ ${vocabList}
             </div>
             <div style={{fontSize:20,fontWeight:900,color:"#9C6FDE"}}>{fmtDateL(preview, lang?.code)}</div>
             {studyGoal&&<div style={{fontSize:12,color:"#9C6FDE",fontWeight:700,marginTop:6,background:"#9C6FDE18",borderRadius:8,padding:"4px 10px",display:"inline-block"}}>
-              {txUI([{id:"topik2",label:"TOPIK 2급 달성"},{id:"kiip",label:"KIIP 준비"},{id:"topik4",label:"TOPIK 4급 달성"},{id:"daily",label:"일상 한국어 말하기"},{id:"work",label:"직장 한국어 익히기"},{id:"life",label:"한국 생활 적응"},{id:"family",label:"가족과 소통하기"}].find(g=>g.id===studyGoal)?.label, lang)} 🎯
+              {txUI([{id:"topik2",label:"TOPIK 2급 달성"},{id:"topik3",label:"TOPIK 3급 달성"},{id:"kiip",label:"KIIP 준비"},{id:"topik4",label:"TOPIK 4급 달성"},{id:"daily",label:"일상 한국어 말하기"},{id:"work",label:"직장 한국어 익히기"},{id:"life",label:"한국 생활 적응"},{id:"family",label:"가족과 소통하기"}].find(g=>g.id===studyGoal)?.label, lang)} 🎯
             </div>}
             <div style={{fontSize:11,color:"#bbb",marginTop:4}}>
               {txUI("80시간 = 새로운 세상! 🌏", lang)}
@@ -35525,12 +35609,24 @@ JSON: {"pass":true또는false,"coaching":"코칭 멘트"}
         <button onClick={onBack} style={{background:"rgba(255,255,255,.22)",border:"1.5px solid rgba(255,255,255,.6)",borderRadius:20,padding:"4px 12px",cursor:"pointer",color:"white",fontSize:11,fontWeight:700}}>✕</button>
       </div>
 
+      {/* ✅ V678: 초급 「학교생활」 선택 시 1~2급 기본 표현 12개 접이식 안내 (새 AI 호출·저장 없음) */}
+      {topic?.id === "school" && (
+        <details style={{background:"#FFF9F0",borderBottom:"1px solid #F0DFC2",padding:"8px 16px",flexShrink:0}}>
+          <summary style={{fontSize:12,fontWeight:800,color:"#7C3AED",cursor:"pointer",listStyle:"none"}}>📋 학교생활 기본 표현 12개 보기 ▾</summary>
+          <div style={{display:"flex",flexWrap:"wrap",gap:6,marginTop:8}}>
+            {BEG_SCHOOL_EXPRS.map((ex, idx) => (
+              <span key={idx} style={{fontSize:12,color:"#333",background:"white",border:"1px solid #E6D8FA",borderRadius:10,padding:"4px 9px",lineHeight:1.4}}>{ex}</span>
+            ))}
+          </div>
+        </details>
+      )}
+
       {/* ✅ V131: D-Day 뱃지 + 리셋 버튼 + V650 남은 날짜 */}
       {goalDate && (()=>{
         const now = new Date();
         // ✅ V650: 날짜만으로 계산하던 %·막대·응원 문구를 없애고 남은 날짜만 표시
         const dLeft = Math.max(0, Math.ceil((goalDate-now)/(1000*60*60*24)));
-        const goalLabel = [{id:"topik2",label:"TOPIK 2급"},{id:"kiip",label:"KIIP"},{id:"topik4",label:"TOPIK 4급"},{id:"daily",label:"일상 말하기"},{id:"work",label:"직장 한국어"},{id:"life",label:"한국 생활 적응"},{id:"family",label:"가족과 소통"}].find(g=>g.id===studyGoal)?.label||"목표";
+        const goalLabel = [{id:"topik2",label:"TOPIK 2급"},{id:"topik3",label:"TOPIK 3급"},{id:"kiip",label:"KIIP"},{id:"topik4",label:"TOPIK 4급"},{id:"daily",label:"일상 말하기"},{id:"work",label:"직장 한국어"},{id:"life",label:"한국 생활 적응"},{id:"family",label:"가족과 소통"}].find(g=>g.id===studyGoal)?.label||"목표";
         return (
           <div style={{background:"white",padding:"10px 16px",borderBottom:"1px solid #f0eaff",flexShrink:0}}>
             <div style={{display:"flex",alignItems:"center",gap:8}}>
@@ -37111,6 +37207,9 @@ function SpeakTab({level, uid, unlock, speaking, speak, begReady, browseMode, mi
   const [loading,   setLoading]   = useState(false);
   const [recorded,  setRecorded]  = useState(false);
   const [motivation, setMotivation] = useState(null);
+  // ✅ V678: 프리토킹 문화 키워드 선택 칩 (기기 내 일시 상태 — 저장·새 AI 호출 없음)
+  const [selectedKeyword, setSelectedKeyword] = useState(null);
+  const [kwLevelFilter, setKwLevelFilter] = useState("전체");
   // ✅ V505: 프리토킹 의사소통전략 힌트 5종 — 접이식 패널 상태
   const [hintsOpen, setHintsOpen] = useState(false);
   const [hintCat,   setHintCat]   = useState(null);
@@ -37219,7 +37318,8 @@ function SpeakTab({level, uid, unlock, speaking, speak, begReady, browseMode, mi
   const safetyCtx = (motivation === 'safety' && todaySafety)
     ? '\n[오늘의 안전 시나리오] 반드시 첫 대화 시작 시 오늘의 안전 표현을 꺼내주세요. 오늘 상황: \''+todaySafety.situation+'\'. 핵심 표현: \''+todaySafety.expression+'\'. 팁: '+todaySafety.tip+'. 예시: "오늘은 \''+todaySafety.situation+'\' 상황을 같이 연습해봐요! \''+todaySafety.expression+'\' — 이 표현 알아요?" 형태로 자연스럽게 시작하세요.'
     : '';
-  const sys = basePrompt + motivationCtx + contextCtx + (todayKeyword ? '\n[오늘의 문화 어휘] 오늘 대화에서 \''+todayKeyword.word+'\' 라는 표현을 자연스럽게 소개해 보세요. 뜻: '+todayKeyword.meaning+'. 관련 주제: '+todayKeyword.topic+'.' : '') + workplaceCtx + safetyCtx;
+  const activeKeyword = selectedKeyword || todayKeyword;
+  const sys = basePrompt + motivationCtx + contextCtx + (activeKeyword ? '\n[오늘의 문화 어휘] 오늘 대화에서 \''+activeKeyword.word+'\' 라는 표현을 자연스럽게 소개해 보세요. 뜻: '+activeKeyword.meaning+'. 관련 주제: '+activeKeyword.topic+'.' : '') + workplaceCtx + safetyCtx;
 
   useEffect(() => { chatEnd.current?.scrollIntoView({behavior:"smooth"}); }, [chatUI, loading]);
 
@@ -37333,7 +37433,10 @@ function SpeakTab({level, uid, unlock, speaking, speak, begReady, browseMode, mi
 
   function selectChar(ch) {
     setCharacter(ch.key);
-    const msg = getInitMsg(ch, motivation);
+    const kwNote = selectedKeyword
+      ? `\n\n📌 오늘 고른 문화 어휘: "${selectedKeyword.word}" (${selectedKeyword.level}) — ${selectedKeyword.meaning}`
+      : "";
+    const msg = getInitMsg(ch, motivation) + kwNote;
     const showImage = ch.key === 'jake' || ch.key === 'jake_vietnam';
     setChatUI([{role:'assistant', text:msg, image:showImage}]);
     setApiMsgs([{role:'assistant', content:msg}]);
@@ -37514,6 +37617,46 @@ function SpeakTab({level, uid, unlock, speaking, speak, begReady, browseMode, mi
           <div style={{fontSize:28,marginBottom:6}}>💬</div>
           <div style={{fontSize:17,fontWeight:900,color:"#333",marginBottom:4}}>누구와 대화할까요?</div>
           <div style={{fontSize:13,color:"#999"}}>원하는 친구를 선택해 주세요!</div>
+        </div>
+        {/* ✅ V678: 프리토킹 CULTURAL_KEYWORDS 선택 칩 (급수 표시, 저장·새 AI 호출 없음) */}
+        <div style={{background:"white",borderRadius:16,padding:"12px 14px",boxShadow:"0 2px 12px rgba(0,0,0,.05)",marginBottom:14}}>
+          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8,gap:8}}>
+            <div style={{fontSize:13,fontWeight:800,color:"#2D2250"}}>✨ 오늘의 문화 키워드 고르기 (선택)</div>
+            {selectedKeyword && (
+              <button type="button" onClick={()=>setSelectedKeyword(null)} style={{background:"none",border:"1px solid #D9CFF0",borderRadius:12,padding:"2px 8px",fontSize:11,color:"#7C3AED",fontWeight:700,cursor:"pointer"}}>
+                선택 해제
+              </button>
+            )}
+          </div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:6,marginBottom:8}}>
+            {["전체", ...Array.from(new Set(CULTURAL_KEYWORDS.map(k => k.level)))].map(lv => {
+              const active = kwLevelFilter === lv;
+              return (
+                <button key={lv} type="button" aria-pressed={active} onClick={()=>setKwLevelFilter(lv)}
+                  style={{padding:"3px 9px",borderRadius:12,border:`1px solid ${active?"#7C3AED":"#E0D7F5"}`,background:active?"#7C3AED":"#F8F5FF",color:active?"#fff":"#5B4B8A",fontSize:11,fontWeight:700,cursor:"pointer"}}>
+                  {lv}
+                </button>
+              );
+            })}
+          </div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:6,maxHeight:140,overflowY:"auto"}}>
+            {CULTURAL_KEYWORDS.filter(k => kwLevelFilter === "전체" || k.level === kwLevelFilter).map(k => {
+              const picked = selectedKeyword?.word === k.word;
+              return (
+                <button key={k.word} type="button" aria-pressed={picked}
+                  onClick={()=>setSelectedKeyword(picked ? null : k)}
+                  style={{display:"inline-flex",alignItems:"center",gap:4,padding:"5px 10px",borderRadius:14,border:`1.5px solid ${picked?"#7C3AED":"#E3E0EC"}`,background:picked?"#F3EAFF":"#FAFAFC",color:"#2D2250",fontSize:12,fontWeight:picked?800:600,cursor:"pointer"}}>
+                  <span>{k.word}</span>
+                  <span style={{fontSize:10,fontWeight:700,color:picked?"#6D28D9":"#666",background:picked?"#E6D8FA":"#ECEAF2",borderRadius:8,padding:"1px 5px"}}>{k.level}</span>
+                </button>
+              );
+            })}
+          </div>
+          {selectedKeyword && (
+            <div style={{marginTop:8,fontSize:11,color:"#555",background:"#F8F5FF",borderRadius:10,padding:"6px 10px",lineHeight:1.5}}>
+              <b>{selectedKeyword.word}</b> ({selectedKeyword.level}) · {selectedKeyword.topic} — {selectedKeyword.meaning}
+            </div>
+          )}
         </div>
         {availableChars.map(ch => (
           <button key={ch.key} onClick={() => selectChar(ch)} style={{width:"100%",marginBottom:12,background:ch.bg,border:`2px solid ${ch.color}55`,borderRadius:18,padding:"16px 18px",cursor:"pointer",textAlign:"left",display:"flex",alignItems:"center",gap:14,WebkitTapHighlightColor:"transparent",touchAction:"manipulation"}}>
@@ -40204,7 +40347,7 @@ const WRITE_MAX = 1500;           // 단계마다 글 길이(입력칸 제한과
 const WRITE_FB_MAX = 2000;        // AI 피드백 저장 길이
 const WRITE_ART_MAX = 300;        // 감정·칭찬 저장 길이
 const WRITE_PAGE = 20;            // 내 글 모음 한 번에 불러오는 개수
-const ESSAY_RESEARCH_VERSIONS = ["v8.1", "v8.2", "v8.3"]; // 논술 탭 글을 연구 ①에 넣을 수 있는 동의 버전(버전이 늘면 추가)
+const ESSAY_RESEARCH_VERSIONS = ["v8.1", "v8.2", "v8.3", "v8.4", "v8.5"]; // 논술 탭 글을 연구 ①에 넣을 수 있는 동의 버전(버전이 늘면 추가)
 // callClaude가 실패할 때 돌려주는 문장(공용 함수는 고치지 않고 여기서 알아봄)
 function writeIsAiErr(s) {
   const t = String(s || "").trim();
@@ -41507,7 +41650,7 @@ function GameTab({level, midLevel, uid, reviewModule, reviewNonce, midModulesFir
     const topicId = topicKeys[topicIdx];
     const topicLabel = {
       intro: "인사·소개", family: "가족", food: "음식·주문",
-      place: "장소·위치", shop: "쇼핑", work: "직장·일상"
+      place: "장소·위치", shop: "쇼핑", work: "직장·일상", school: "학교생활"
     }[topicId] || topicId;
 
     const pool = BEG_VOCAB[topicId] || [];
@@ -44622,7 +44765,7 @@ export default function App() {
     setShowMyPage(false);
     // ✅ V645: 둘러보기 상태가 남아 있으면 끄고 들어감(topik2는 초급 안내가 보이도록 begReady도 함께, kiip은 begReady true 유지)
     if (id === "topik2") { if (browseMode) { setBrowseMode(false); setBegReady(false); } setLevel("beg"); }
-    else if (id === "topik4") { if (browseMode) setBrowseMode(false); setLevel("mid"); }
+    else if (id === "topik3" || id === "topik4") { if (browseMode) setBrowseMode(false); setLevel("mid"); }
     else if (id === "kiip") { if (browseMode) setBrowseMode(false); setLevel("beg"); setBegReady(true); setTab("kiip"); }
     else { setLevel("beg"); setBrowseMode(true); setBegReady(true); setTab("speak"); hcScrollToTabContent(); /* ✅ V645: 말하기 주제 선택이 첫 화면에 보이게 */ }
   }
